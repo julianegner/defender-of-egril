@@ -2738,4 +2738,22 @@ Abbattilo in fretta prima che la sua orda travolga le vostre difese!</string>
     <string name="level_not_on_worldmap">Livelli non presenti sulla mappa del mondo</string>
     <string name="unreachable_create_location">Crea posizione dalla selezione</string>
     <string name="place_location_hint">Fai clic sulla mappa del mondo per posizionare la nuova posizione.</string>
+    <string name="place_levels_title">Posiziona i nuovi livelli</string>
+    <string name="place_levels_intro">Posizionamento proposto: ogni livello riceve una posizione e segue il suo prerequisito. Conferma per applicare.</string>
+    <string name="place_levels_none">Tutti i livelli sono già posizionati sulla mappa del mondo.</string>
+    <string name="place_levels_prerequisite">Segue</string>
+    <string name="place_levels_no_prerequisite">(inizio)</string>
+    <string name="place_levels_location">Posizione</string>
+    <string name="place_levels_new_marker">(nuova)</string>
+    <string name="place_levels_move_up">Su</string>
+    <string name="place_levels_move_down">Giù</string>
+    <string name="place_levels_already_placed">Già posizionato</string>
+    <string name="place_levels_hide_test_levels">Nascondi livelli di test</string>
+    <string name="place_levels_highlight_toggle">Evidenzia sulla mappa la voce della lista su cui passi il mouse</string>
+    <string name="place_levels_drag_hint">Trascina una nuova posizione sulla mappa per spostarla.</string>
+    <string name="place_levels_map_legend">Grigio: posizioni esistenti - Colorato: nuove posizioni</string>
+    <string name="place_levels_tooltip_new_location">Nuova posizione</string>
+    <string name="place_levels_tooltip_existing_location">Posizione esistente</string>
+    <string name="place_levels_tooltip_levels">Livelli</string>
+    <string name="place_levels_tooltip_no_levels">Nessun livello visibile</string>
 </resources>

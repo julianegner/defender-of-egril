@@ -2736,4 +2736,22 @@
     <string name="level_not_on_worldmap">Niveles fuera del mapa del mundo</string>
     <string name="unreachable_create_location">Crear ubicación con la selección</string>
     <string name="place_location_hint">Haz clic en el mapa del mundo para colocar la nueva ubicación.</string>
+    <string name="place_levels_title">Colocar nuevos niveles</string>
+    <string name="place_levels_intro">Colocación propuesta: cada nivel recibe una ubicación y sigue a su requisito. Confirma para aplicar.</string>
+    <string name="place_levels_none">Todos los niveles ya están colocados en el mapa del mundo.</string>
+    <string name="place_levels_prerequisite">Sigue a</string>
+    <string name="place_levels_no_prerequisite">(inicio)</string>
+    <string name="place_levels_location">Ubicación</string>
+    <string name="place_levels_new_marker">(nueva)</string>
+    <string name="place_levels_move_up">Subir</string>
+    <string name="place_levels_move_down">Bajar</string>
+    <string name="place_levels_already_placed">Ya colocado</string>
+    <string name="place_levels_hide_test_levels">Ocultar niveles de prueba</string>
+    <string name="place_levels_highlight_toggle">Resaltar en el mapa la entrada de la lista sobre la que se pasa el cursor</string>
+    <string name="place_levels_drag_hint">Arrastra una nueva ubicación en el mapa para moverla.</string>
+    <string name="place_levels_map_legend">Gris: ubicaciones existentes - Color: nuevas ubicaciones</string>
+    <string name="place_levels_tooltip_new_location">Nueva ubicación</string>
+    <string name="place_levels_tooltip_existing_location">Ubicación existente</string>
+    <string name="place_levels_tooltip_levels">Niveles</string>
+    <string name="place_levels_tooltip_no_levels">No hay niveles visibles</string>
 </resources>

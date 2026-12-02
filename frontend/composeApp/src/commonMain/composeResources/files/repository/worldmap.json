@@ -163,6 +163,69 @@
       "position": {"x": 237, "y": 482},
       "levelIds": ["the_tower_of_the_hermit"],
       "iconResourceName": "round_tower"
+    },
+    {
+      "id": "the_volcano",
+      "name": "The Volcano",
+      "position": {"x": 546, "y": 281},
+      "levelIds": ["the_volcano"],
+      "iconResourceName": "volcano"
+    },
+    {
+      "id": "shadows_over_the_path",
+      "name": "Shadows over the Path",
+      "position": {"x": 452, "y": 357},
+      "levelIds": ["shadows_over_the_path", "the_dark_protector"],
+      "iconResourceName": "shadows_over_the_path"
+    },
+    {
+      "id": "flotsam_city",
+      "name": "Flotsam City",
+      "position": {"x": 526, "y": 828},
+      "levelIds": ["flotsam_city"],
+      "iconResourceName": "flotsam_city"
+    },
+    {
+      "id": "portals",
+      "name": "Portals",
+      "position": {"x": 474, "y": 181},
+      "levelIds": ["portals"],
+      "iconResourceName": "portals"
+    },
+    {
+      "id": "the_witches_swamp",
+      "name": "The Witches Swamp",
+      "position": {"x": 147, "y": 395},
+      "levelIds": ["the_witches_swamp"],
+      "iconResourceName": "the_witches_swamp"
+    },
+    {
+      "id": "the_lighthouse",
+      "name": "The Lighthouse",
+      "position": {"x": 207, "y": 755},
+      "levelIds": ["the_pirates_are_coming"],
+      "iconResourceName": "the_lighthouse"
+    },
+    {
+      "id": "the_lighthouse_island",
+      "name": "The Lighthouse Island",
+      "position": {"x": 696, "y": 806},
+      "levelIds": ["the_lighthouse_island"],
+      "iconResourceName": "the_lighthouse_island"
+    },
+    {
+      "id": "the_gate",
+      "name": "The Gate",
+      "position": {"x": 941, "y": 675},
+      "levelIds": ["hold_the_gate"],
+      "iconResourceName": "the_gate"
+    },
+    {
+      "id": "islands",
+      "name": "Islands",
+      "position": {"x": 942, "y": 633},
+      "levelIds": ["islands_fall_dry"],
+      "iconResourceName": "island_low_tide"
     }
   ],
   "paths": [
@@ -235,7 +298,7 @@
     {
       "fromLocationId": "the_island",
       "toLocationId": "creek_valley",
-      "controlPoints": [{"x": 701, "y": 771}, {"x": 630, "y": 746}, {"x": 589, "y": 727}, {"x": 567, "y": 715}, {"x": 519, "y": 694}, {"x": 499, "y": 628}, {"x": 469, "y": 599}, {"x": 458, "y": 574}],
+      "controlPoints": [{"x": 708, "y": 798}, {"x": 701, "y": 771}, {"x": 630, "y": 746}, {"x": 589, "y": 727}, {"x": 567, "y": 715}, {"x": 519, "y": 694}, {"x": 499, "y": 628}, {"x": 469, "y": 599}, {"x": 458, "y": 574}],
       "type": "ROAD",
       "segmentTypes": ["SEA_ROUTE", "SEA_ROUTE", "SEA_ROUTE", "ROAD", "ROAD", "ROAD", "ROAD", "ROAD", "ROAD"]
     },

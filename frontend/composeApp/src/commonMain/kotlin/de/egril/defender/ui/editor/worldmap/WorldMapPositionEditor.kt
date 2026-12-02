@@ -22,6 +22,7 @@ import de.egril.defender.editor.WorldMapPoint
 import de.egril.defender.editor.getAllLevels
 import de.egril.defender.editor.getLevelSequence
 import de.egril.defender.editor.getWorldMapData
+import de.egril.defender.editor.applyLevelPlacement
 import de.egril.defender.editor.saveWorldMapData
 import de.egril.defender.ui.icon.CheckmarkIcon
 import de.egril.defender.ui.settings.AppSettings
@@ -43,6 +44,7 @@ fun WorldMapPositionEditorContent() {
     var showEditPathDialog by remember { mutableStateOf<WorldMapPathData?>(null) }
     var showAddConnectionDialog by remember { mutableStateOf(false) }
     var showUnreachableLevelsDialog by remember { mutableStateOf(false) }
+    var showPlaceLevelsDialog by remember { mutableStateOf(false) }
     var levelSequence by remember { mutableStateOf<List<String>>(emptyList()) }
     var showEditLocationDialog by remember { mutableStateOf<WorldMapLocationData?>(null) }
     // Location created in a dialog, waiting for the user to click its position on the map
@@ -440,6 +442,13 @@ fun WorldMapPositionEditorContent() {
                         Text(if (waypointEditMode) "Waypoint Edit Mode: ON" else "Waypoint Edit Mode: OFF")
                     }
 
+                    OutlinedButton(
+                        onClick = { showPlaceLevelsDialog = true },
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                    ) {
+                        Text(stringResource(Res.string.place_levels_title))
+                    }
+
                     // Auto-connect based on dependencies button
                     Button(
                         onClick = {
@@ -592,6 +601,20 @@ fun WorldMapPositionEditorContent() {
                 addLocationPreselectedIds = levelIds
                 showUnreachableLevelsDialog = false
                 showAddLocationDialog = true
+            },
+        )
+    }
+
+    if (showPlaceLevelsDialog) {
+        PlaceNewLevelsDialog(
+            levels = allLevels,
+            worldMap = worldMapData,
+            onDismiss = { showPlaceLevelsDialog = false },
+            onConfirm = { proposal ->
+                EditorStorage.applyLevelPlacement(proposal)
+                worldMapData = EditorStorage.getWorldMapData()
+                allLevels = EditorStorage.getAllLevels()
+                showPlaceLevelsDialog = false
             },
         )
     }
