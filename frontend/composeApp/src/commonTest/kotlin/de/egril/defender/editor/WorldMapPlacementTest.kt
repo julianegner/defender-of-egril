@@ -208,4 +208,39 @@ class WorldMapPlacementTest {
         val newLocation = proposal.updatedWorldMap.locations.single { it.levelIds == listOf("b") }
         assertEquals(override, newLocation.position)
     }
+
+    @Test
+    fun restrictToBothKeepsWholeProposal() {
+        val levels = listOf(level("a"), level("b"))
+        val map = WorldMapData(locations = listOf(location("loc_a", 100, 100, "a")))
+        val proposal = proposeLevelPlacement(levels, map)
+
+        val restricted = proposal.restrictTo(LevelPlacementMode.BOTH, map)
+
+        assertEquals(proposal, restricted)
+    }
+
+    @Test
+    fun restrictToLocationsOnlyDoesNotWriteLevels() {
+        val levels = listOf(level("a"), level("b"))
+        val map = WorldMapData(locations = listOf(location("loc_a", 100, 100, "a")))
+        val proposal = proposeLevelPlacement(levels, map)
+
+        val restricted = proposal.restrictTo(LevelPlacementMode.LOCATIONS_ONLY, map)
+
+        assertTrue(restricted.updatedLevels.isEmpty())
+        assertEquals(proposal.updatedWorldMap, restricted.updatedWorldMap)
+    }
+
+    @Test
+    fun restrictToOrderOnlyKeepsOriginalWorldMap() {
+        val levels = listOf(level("a"), level("b"))
+        val map = WorldMapData(locations = listOf(location("loc_a", 100, 100, "a")))
+        val proposal = proposeLevelPlacement(levels, map)
+
+        val restricted = proposal.restrictTo(LevelPlacementMode.ORDER_ONLY, map)
+
+        assertEquals(map, restricted.updatedWorldMap)
+        assertEquals(proposal.updatedLevels, restricted.updatedLevels)
+    }
 }

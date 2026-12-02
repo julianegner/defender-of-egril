@@ -2749,6 +2749,10 @@ Abattez-le vite avant que sa horde ne submerge vos défenses !</string>
     <string name="place_levels_already_placed">Déjà placé</string>
     <string name="place_levels_hide_test_levels">Masquer les niveaux de test</string>
     <string name="place_levels_highlight_toggle">Mettre en évidence sur la carte l\'entrée de la liste survolée</string>
+    <string name="place_levels_mode_label">Appliquer :</string>
+    <string name="place_levels_mode_both">Les deux</string>
+    <string name="place_levels_mode_locations">Lieux uniquement</string>
+    <string name="place_levels_mode_order">Ordre uniquement</string>
     <string name="place_levels_drag_hint">Faites glisser un nouvel emplacement sur la carte pour le déplacer.</string>
     <string name="place_levels_map_legend">Gris : emplacements existants - Couleur : nouveaux emplacements</string>
     <string name="place_levels_tooltip_new_location">Nouvel emplacement</string>

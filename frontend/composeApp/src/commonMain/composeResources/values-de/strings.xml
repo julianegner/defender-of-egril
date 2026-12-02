@@ -2747,6 +2747,10 @@ Streckt ihn schnell nieder, bevor seine Horde eure Verteidigung überrollt!</str
     <string name="place_levels_already_placed">Bereits platziert</string>
     <string name="place_levels_hide_test_levels">Testlevel ausblenden</string>
     <string name="place_levels_highlight_toggle">Eintrag der Liste beim Hovern auf der Karte hervorheben</string>
+    <string name="place_levels_mode_label">Übernehmen:</string>
+    <string name="place_levels_mode_both">Beides</string>
+    <string name="place_levels_mode_locations">Nur Standorte</string>
+    <string name="place_levels_mode_order">Nur Reihenfolge</string>
     <string name="place_levels_drag_hint">Neue Standorte auf der Karte ziehen, um sie zu verschieben.</string>
     <string name="place_levels_map_legend">Grau: vorhandene Standorte - Farbig: neue Standorte</string>
     <string name="place_levels_tooltip_new_location">Neuer Standort</string>

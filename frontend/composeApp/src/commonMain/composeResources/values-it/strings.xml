@@ -2750,6 +2750,10 @@ Abbattilo in fretta prima che la sua orda travolga le vostre difese!</string>
     <string name="place_levels_already_placed">Già posizionato</string>
     <string name="place_levels_hide_test_levels">Nascondi livelli di test</string>
     <string name="place_levels_highlight_toggle">Evidenzia sulla mappa la voce della lista su cui passi il mouse</string>
+    <string name="place_levels_mode_label">Applica:</string>
+    <string name="place_levels_mode_both">Entrambi</string>
+    <string name="place_levels_mode_locations">Solo posizioni</string>
+    <string name="place_levels_mode_order">Solo sequenza</string>
     <string name="place_levels_drag_hint">Trascina una nuova posizione sulla mappa per spostarla.</string>
     <string name="place_levels_map_legend">Grigio: posizioni esistenti - Colorato: nuove posizioni</string>
     <string name="place_levels_tooltip_new_location">Nuova posizione</string>

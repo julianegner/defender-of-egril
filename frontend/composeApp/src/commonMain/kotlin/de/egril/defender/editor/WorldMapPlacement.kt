@@ -155,6 +155,27 @@ fun proposeLevelPlacement(
     )
 }
 
+/** Which part of a [LevelPlacementProposal] is written: locations and positions, the sequence, or both. */
+enum class LevelPlacementMode {
+    BOTH,
+    LOCATIONS_ONLY,
+    ORDER_ONLY,
+}
+
+/**
+ * Restricts [this] proposal to the changes selected by [mode].
+ * [originalMap] is the world map before the proposal; it is kept unchanged for [LevelPlacementMode.ORDER_ONLY].
+ */
+fun LevelPlacementProposal.restrictTo(
+    mode: LevelPlacementMode,
+    originalMap: WorldMapData,
+): LevelPlacementProposal =
+    when (mode) {
+        LevelPlacementMode.BOTH -> this
+        LevelPlacementMode.LOCATIONS_ONLY -> copy(updatedLevels = emptyList())
+        LevelPlacementMode.ORDER_ONLY -> copy(updatedWorldMap = originalMap)
+    }
+
 /** Writes the levels and world map of [proposal] to storage. */
 fun EditorStorage.applyLevelPlacement(proposal: LevelPlacementProposal) {
     proposal.updatedLevels.forEach { saveLevel(it) }

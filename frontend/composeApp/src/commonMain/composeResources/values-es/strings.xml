@@ -2748,6 +2748,10 @@
     <string name="place_levels_already_placed">Ya colocado</string>
     <string name="place_levels_hide_test_levels">Ocultar niveles de prueba</string>
     <string name="place_levels_highlight_toggle">Resaltar en el mapa la entrada de la lista sobre la que se pasa el cursor</string>
+    <string name="place_levels_mode_label">Aplicar:</string>
+    <string name="place_levels_mode_both">Ambos</string>
+    <string name="place_levels_mode_locations">Solo ubicaciones</string>
+    <string name="place_levels_mode_order">Solo orden</string>
     <string name="place_levels_drag_hint">Arrastra una nueva ubicación en el mapa para moverla.</string>
     <string name="place_levels_map_legend">Gris: ubicaciones existentes - Color: nuevas ubicaciones</string>
     <string name="place_levels_tooltip_new_location">Nueva ubicación</string>

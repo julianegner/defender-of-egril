@@ -18,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -36,11 +37,13 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.EditorLevel
+import de.egril.defender.editor.LevelPlacementMode
 import de.egril.defender.editor.LevelPlacementProposal
 import de.egril.defender.editor.LevelPlacementSuggestion
 import de.egril.defender.editor.WorldMapData
 import de.egril.defender.editor.WorldMapPoint
 import de.egril.defender.editor.proposeLevelPlacement
+import de.egril.defender.editor.restrictTo
 import defender_of_egril.composeapp.generated.resources.*
 import defender_of_egril.composeapp.generated.resources.Res
 
@@ -63,6 +66,7 @@ fun PlaceNewLevelsDialog(
     var highlightOnHover by remember { mutableStateOf(true) }
     var hoveredLevelId by remember { mutableStateOf<String?>(null) }
     var positionOverrides by remember(levels) { mutableStateOf(emptyMap<String, WorldMapPoint>()) }
+    var mode by remember { mutableStateOf(LevelPlacementMode.BOTH) }
     val levelsById = remember(levels) { levels.associateBy { it.id } }
     val testLevelIds = remember(levels) { levels.filter { it.testingOnly }.map { it.id }.toSet() }
     val visibleOrder = order.filter { !hideTestLevels || it !in testLevelIds }
@@ -72,15 +76,24 @@ fun PlaceNewLevelsDialog(
         remember(levels, worldMap, order, effectiveExcluded, positionOverrides) {
             proposeLevelPlacement(levels, worldMap, order, effectiveExcluded, positionOverrides)
         }
+    val selectedChanges = remember(proposal, worldMap, mode) { proposal.restrictTo(mode, worldMap) }
+    val hasChanges = selectedChanges.updatedLevels.isNotEmpty() || selectedChanges.updatedWorldMap != worldMap
+    val displayedMap = if (mode == LevelPlacementMode.ORDER_ONLY) worldMap else proposal.updatedWorldMap
     val suggestionsByLevel = remember(proposal) { proposal.suggestions.associateBy { it.levelId } }
     val newLocationLevelIds =
-        remember(proposal) { proposal.suggestions.filter { it.isNewLocation }.associate { it.locationId to it.levelId } }
+        remember(proposal, mode) {
+            if (mode == LevelPlacementMode.ORDER_ONLY) {
+                emptyMap()
+            } else {
+                proposal.suggestions.filter { it.isNewLocation }.associate { it.locationId to it.levelId }
+            }
+        }
     val existingLocationIds = remember(worldMap) { worldMap.locations.map { it.id }.toSet() }
 
     val levelTitles = remember(levels) { levels.associate { it.id to it.title } }
     val highlightedLocationId =
         if (highlightOnHover) {
-            hoveredLevelId?.let { id -> proposal.updatedWorldMap.locations.firstOrNull { id in it.levelIds }?.id }
+            hoveredLevelId?.let { id -> displayedMap.locations.firstOrNull { id in it.levelIds }?.id }
         } else {
             null
         }
@@ -110,8 +123,25 @@ fun PlaceNewLevelsDialog(
                             text = stringResource(Res.string.place_levels_intro),
                             style = MaterialTheme.typography.bodySmall,
                         )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                text = stringResource(Res.string.place_levels_mode_label),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            LevelPlacementMode.entries.forEach { option ->
+                                FilterChip(
+                                    selected = mode == option,
+                                    onClick = { mode = option },
+                                    label = { Text(modeLabel(option)) },
+                                )
+                            }
+                        }
                         PlaceLevelsMapPreview(
-                            proposedMap = proposal.updatedWorldMap,
+                            proposedMap = displayedMap,
                             existingLocationIds = existingLocationIds,
                             newLocationLevelIds = newLocationLevelIds,
                             levelTitles = levelTitles,
@@ -163,6 +193,7 @@ fun PlaceNewLevelsDialog(
                                 isPlaced = id in placedIds,
                                 included = id !in effectiveExcluded,
                                 suggestion = suggestionsByLevel[id],
+                                mode = mode,
                                 canMoveUp = index > 0,
                                 canMoveDown = index < visibleOrder.lastIndex,
                                 onIncludedChange = { checked ->
@@ -183,8 +214,8 @@ fun PlaceNewLevelsDialog(
                     }
                     Spacer(Modifier.width(8.dp))
                     Button(
-                        onClick = { onConfirm(proposal) },
-                        enabled = proposal.suggestions.isNotEmpty(),
+                        onClick = { onConfirm(selectedChanges) },
+                        enabled = hasChanges,
                     ) {
                         Text(stringResource(Res.string.apply))
                     }
@@ -193,6 +224,14 @@ fun PlaceNewLevelsDialog(
         }
     }
 }
+
+@Composable
+private fun modeLabel(mode: LevelPlacementMode): String =
+    when (mode) {
+        LevelPlacementMode.BOTH -> stringResource(Res.string.place_levels_mode_both)
+        LevelPlacementMode.LOCATIONS_ONLY -> stringResource(Res.string.place_levels_mode_locations)
+        LevelPlacementMode.ORDER_ONLY -> stringResource(Res.string.place_levels_mode_order)
+    }
 
 /**
  * Moves [id] one step up (-1) or down (+1) among [visibleOrder], swapping it with its visible neighbour.
@@ -219,6 +258,7 @@ private fun LevelOrderRow(
     isPlaced: Boolean,
     included: Boolean,
     suggestion: LevelPlacementSuggestion?,
+    mode: LevelPlacementMode,
     canMoveUp: Boolean,
     canMoveDown: Boolean,
     onIncludedChange: (Boolean) -> Unit,
@@ -252,13 +292,15 @@ private fun LevelOrderRow(
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = title, style = MaterialTheme.typography.bodyMedium)
                 if (included && suggestion != null) {
-                    Text(
-                        text = "${stringResource(Res.string.place_levels_prerequisite)}: " +
-                            (suggestion.predecessorTitle ?: stringResource(Res.string.place_levels_no_prerequisite)),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
+                    if (mode != LevelPlacementMode.LOCATIONS_ONLY) {
+                        Text(
+                            text = "${stringResource(Res.string.place_levels_prerequisite)}: " +
+                                (suggestion.predecessorTitle ?: stringResource(Res.string.place_levels_no_prerequisite)),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (mode != LevelPlacementMode.ORDER_ONLY) Text(
                         text = "${stringResource(Res.string.place_levels_location)}: ${suggestion.locationName}" +
                             if (suggestion.isNewLocation) " ${stringResource(Res.string.place_levels_new_marker)}" else "",
                         style = MaterialTheme.typography.bodySmall,
