@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.vicart.compose.material.symbols.FilledSymbol
 import dev.vicart.compose.material.symbols.MaterialSymbols
+import dev.vicart.compose.material.symbols.SymbolIcon
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -90,7 +91,7 @@ fun ControlPad(
  */
 @Composable
 private fun DirectionalButton(
-    iconName: String,
+    iconName: SymbolIcon,
     contentDescription: String,
     onAction: () -> Unit,
     modifier: Modifier = Modifier,
@@ -160,7 +161,7 @@ fun ZoomControls(
  */
 @Composable
 private fun ZoomButton(
-    iconName: String,
+    iconName: SymbolIcon,
     contentDescription: String,
     onAction: () -> Unit,
 ) {

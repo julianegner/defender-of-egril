@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hyperether.resources.stringResource
 import de.egril.defender.model.AttackerType
+import dev.vicart.compose.material.symbols.SymbolIcon
 import de.egril.defender.ui.*
 import de.egril.defender.ui.animations.CoinFlightController
 import de.egril.defender.ui.icon.HeartIcon
@@ -346,7 +347,7 @@ private fun ArrowChipContent(
  * Maps a unicode arrow character to its corresponding Material Symbol icon,
  * or null if the character is not an arrow.
  */
-private fun charToArrowIcon(char: Char): String? =
+private fun charToArrowIcon(char: Char): SymbolIcon? =
     when (char) {
         '\u2190' -> dev.vicart.compose.material.symbols.MaterialSymbols.ARROW_BACK
         '\u2191' -> dev.vicart.compose.material.symbols.MaterialSymbols.ARROW_UPWARD
