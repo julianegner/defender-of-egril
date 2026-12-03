@@ -9,6 +9,7 @@ import de.egril.defender.audio.createBlob
 import de.egril.defender.audio.createObjectURL
 import de.egril.defender.audio.createUint8Array
 import de.egril.defender.audio.setUint8ArrayValue
+import de.egril.defender.ui.isMobileWebBrowser
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.ui.settings.MousePointerSource
 import defender_of_egril.composeapp.generated.resources.Res
@@ -296,10 +297,13 @@ private suspend fun createBlobUrlForResource(fileName: String): String? =
 
 @Composable
 actual fun PlatformMousePointerEffect() {
-    val source by AppSettings.mousePointerSource
+    val configuredSource by AppSettings.mousePointerSource
     val direction by AppSettings.mousePointerDirection
     val size by AppSettings.mousePointerSize
     val brightness by AppSettings.mousePointerSkinBrightness
+    // Touch devices have no hover pointer, so the custom overlay would only hide the system cursor
+    // and float over the page; always fall back to the system pointer on mobile browsers.
+    val source = if (isMobileWebBrowser()) MousePointerSource.SYSTEM else configuredSource
 
     LaunchedEffect(source, direction, size, brightness) {
         val directionName = direction.name
