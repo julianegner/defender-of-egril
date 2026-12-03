@@ -15,8 +15,7 @@ internal class SnotlingAbilities(
     private val maxSnotlingsPerTile: Int,
     private val maxSwarmSpawnSearchRings: Int,
 ) {
-    private fun hasStandingBarricade(position: Position): Boolean =
-        state.barricades.any { it.position == position && !it.isDestroyed() }
+    private fun hasStandingBarricade(position: Position): Boolean = state.barricades.any { it.position == position && !it.isDestroyed() }
 
     fun processSnotlingGrowth() {
         val snotlings =

@@ -294,18 +294,22 @@ private fun LevelOrderRow(
                 if (included && suggestion != null) {
                     if (mode != LevelPlacementMode.LOCATIONS_ONLY) {
                         Text(
-                            text = "${stringResource(Res.string.place_levels_prerequisite)}: " +
-                                (suggestion.predecessorTitle ?: stringResource(Res.string.place_levels_no_prerequisite)),
+                            text =
+                                "${stringResource(Res.string.place_levels_prerequisite)}: " +
+                                    (suggestion.predecessorTitle ?: stringResource(Res.string.place_levels_no_prerequisite)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (mode != LevelPlacementMode.ORDER_ONLY) Text(
-                        text = "${stringResource(Res.string.place_levels_location)}: ${suggestion.locationName}" +
-                            if (suggestion.isNewLocation) " ${stringResource(Res.string.place_levels_new_marker)}" else "",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    if (mode != LevelPlacementMode.ORDER_ONLY) {
+                        Text(
+                            text =
+                                "${stringResource(Res.string.place_levels_location)}: ${suggestion.locationName}" +
+                                    if (suggestion.isNewLocation) " ${stringResource(Res.string.place_levels_new_marker)}" else "",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }

@@ -357,7 +357,10 @@ object RepositoryLoader {
      * Writes the repository worldmap to official storage and records it as the sync baseline.
      * If the official file was edited locally (differs from the previous baseline), the edit is kept.
      */
-    private fun saveRepositoryWorldMap(storage: FileStorage, worldMapData: WorldMapData) {
+    private fun saveRepositoryWorldMap(
+        storage: FileStorage,
+        worldMapData: WorldMapData,
+    ) {
         val repoJson = EditorJsonSerializer.serializeWorldMapData(worldMapData)
         val currentJson = storage.readFile(OFFICIAL_WORLDMAP_FILE)
         val previousBaselineJson = storage.readFile(WORLDMAP_REPO_BASELINE_FILE)

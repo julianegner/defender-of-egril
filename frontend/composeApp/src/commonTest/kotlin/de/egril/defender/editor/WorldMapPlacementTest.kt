@@ -7,20 +7,25 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class WorldMapPlacementTest {
+    private fun level(
+        id: String,
+        prerequisites: Set<String> = emptySet(),
+    ) = EditorLevel(
+        id = id,
+        mapId = "map",
+        title = "Title $id",
+        startCoins = 100,
+        enemySpawns = emptyList(),
+        availableTowers = emptySet(),
+        prerequisites = prerequisites,
+    )
 
-    private fun level(id: String, prerequisites: Set<String> = emptySet()) =
-        EditorLevel(
-            id = id,
-            mapId = "map",
-            title = "Title $id",
-            startCoins = 100,
-            enemySpawns = emptyList(),
-            availableTowers = emptySet(),
-            prerequisites = prerequisites,
-        )
-
-    private fun location(id: String, x: Int, y: Int, vararg levelIds: String) =
-        WorldMapLocationData(id = id, name = id, position = WorldMapPoint(x, y), levelIds = levelIds.toList())
+    private fun location(
+        id: String,
+        x: Int,
+        y: Int,
+        vararg levelIds: String,
+    ) = WorldMapLocationData(id = id, name = id, position = WorldMapPoint(x, y), levelIds = levelIds.toList())
 
     private fun placedIds(map: WorldMapData): Set<String> = map.locations.flatMap { it.levelIds }.toSet()
 
@@ -110,7 +115,10 @@ class WorldMapPlacementTest {
         val map = WorldMapData(locations = listOf(location("loc_start", 500, 500, "start")))
 
         val proposal = proposeLevelPlacement(levels, map)
-        val locationOf = proposal.updatedWorldMap.locations.flatMap { loc -> loc.levelIds.map { it to loc.id } }.toMap()
+        val locationOf =
+            proposal.updatedWorldMap.locations
+                .flatMap { loc -> loc.levelIds.map { it to loc.id } }
+                .toMap()
 
         proposal.suggestions.filter { it.isNewLocation && it.predecessorLevelId != null }.forEach { s ->
             val predLoc = locationOf.getValue(s.predecessorLevelId!!)
@@ -199,12 +207,13 @@ class WorldMapPlacementTest {
         val levels = listOf(level("a"), level("x"), level("y"), level("b", setOf("a")))
         val map = WorldMapData(locations = listOf(location("loc_a", 100, 100, "a", "x", "y")))
         val override = WorldMapPoint(500, 600)
-        val proposal = proposeLevelPlacement(
-            levels = levels,
-            worldMap = map,
-            orderedLevelIds = listOf("a", "x", "y", "b"),
-            positionOverrides = mapOf("b" to override),
-        )
+        val proposal =
+            proposeLevelPlacement(
+                levels = levels,
+                worldMap = map,
+                orderedLevelIds = listOf("a", "x", "y", "b"),
+                positionOverrides = mapOf("b" to override),
+            )
         val newLocation = proposal.updatedWorldMap.locations.single { it.levelIds == listOf("b") }
         assertEquals(override, newLocation.position)
     }

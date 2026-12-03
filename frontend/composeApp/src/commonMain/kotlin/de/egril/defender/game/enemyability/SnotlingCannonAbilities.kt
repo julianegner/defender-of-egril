@@ -21,8 +21,7 @@ internal class SnotlingCannonAbilities(
         const val SNOTLING_CANNON_MAX_CASUALTY_PERCENT = 20
     }
 
-    private fun hasStandingBarricade(position: Position): Boolean =
-        state.barricades.any { it.position == position && !it.isDestroyed() }
+    private fun hasStandingBarricade(position: Position): Boolean = state.barricades.any { it.position == position && !it.isDestroyed() }
 
     fun handleSnotlingCannon(snotling: Attacker) {
         val startPosition = state.enemyTurnStartPositions[snotling.id] ?: return

@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hyperether.resources.stringResource
 import de.egril.defender.model.AttackerType
-import dev.vicart.compose.material.symbols.SymbolIcon
 import de.egril.defender.ui.*
 import de.egril.defender.ui.animations.CoinFlightController
 import de.egril.defender.ui.icon.HeartIcon
@@ -39,6 +38,7 @@ import defender_of_egril.composeapp.generated.resources.runes_label
 import defender_of_egril.composeapp.generated.resources.spells
 import defender_of_egril.composeapp.generated.resources.tooltip_enemies_on_map_and_planned
 import defender_of_egril.composeapp.generated.resources.turn
+import dev.vicart.compose.material.symbols.SymbolIcon
 
 /**
  * Reusable expandable card component with collapse/expand functionality.

@@ -10,9 +10,11 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class NarrowPathDetectionTest {
-
-    private fun mapOf(width: Int, height: Int, tiles: Map<String, TileType>) =
-        EditorMap(id = "test", width = width, height = height, tiles = tiles)
+    private fun mapOf(
+        width: Int,
+        height: Int,
+        tiles: Map<String, TileType>,
+    ) = EditorMap(id = "test", width = width, height = height, tiles = tiles)
 
     @Test
     fun straightOneWideCorridorInteriorIsNarrow() {
@@ -52,29 +54,32 @@ class NarrowPathDetectionTest {
 
     @Test
     fun deadEndTileIsNotNarrow() {
-        val tiles = mapOf(
-            "2,2" to TileType.PATH,
-            "3,2" to TileType.PATH,
-        )
+        val tiles =
+            mapOf(
+                "2,2" to TileType.PATH,
+                "3,2" to TileType.PATH,
+            )
         assertTrue(mapOf(6, 6, tiles).findNarrowPathPositions().isEmpty())
     }
 
     @Test
     fun nonWalkableTilesAreIgnored() {
-        val tiles = mapOf(
-            "2,2" to TileType.BUILD_AREA,
-            "3,2" to TileType.NO_PLAY,
-            "2,3" to TileType.RIVER,
-        )
+        val tiles =
+            mapOf(
+                "2,2" to TileType.BUILD_AREA,
+                "3,2" to TileType.NO_PLAY,
+                "2,3" to TileType.RIVER,
+            )
         assertTrue(mapOf(6, 6, tiles).findNarrowPathPositions().isEmpty())
     }
 
     @Test
     fun spawnAndTargetCountAsWalkable() {
-        val tiles = mapOf(
-            "0,0" to TileType.SPAWN_POINT,
-            "1,0" to TileType.TARGET,
-        )
+        val tiles =
+            mapOf(
+                "0,0" to TileType.SPAWN_POINT,
+                "1,0" to TileType.TARGET,
+            )
         val narrow = mapOf(3, 3, tiles).findNarrowPathPositions()
         assertTrue(narrow.isEmpty())
     }

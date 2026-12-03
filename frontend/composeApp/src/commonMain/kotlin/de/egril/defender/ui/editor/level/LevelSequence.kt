@@ -34,15 +34,15 @@ import de.egril.defender.editor.PrerequisiteValidationResult
 import de.egril.defender.editor.WorldMapData
 import de.egril.defender.editor.applyLevelPlacement
 import de.egril.defender.editor.getAllLevels
-import de.egril.defender.editor.getWorldMapData
 import de.egril.defender.editor.getLevelReadinessIssues
 import de.egril.defender.editor.getLevelSequence
+import de.egril.defender.editor.getWorldMapData
 import de.egril.defender.editor.saveLevel
 import de.egril.defender.editor.updateLevelSequence
 import de.egril.defender.editor.validateAllPrerequisites
-import de.egril.defender.ui.editor.worldmap.PlaceNewLevelsDialog
 import de.egril.defender.ui.LevelSequenceScrollbar
 import de.egril.defender.ui.editor.localizedText
+import de.egril.defender.ui.editor.worldmap.PlaceNewLevelsDialog
 import de.egril.defender.ui.icon.CheckmarkIcon
 import de.egril.defender.ui.icon.WarningIcon
 import defender_of_egril.composeapp.generated.resources.*

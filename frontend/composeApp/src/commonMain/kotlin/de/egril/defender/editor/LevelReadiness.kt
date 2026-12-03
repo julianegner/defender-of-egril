@@ -5,18 +5,29 @@ package de.egril.defender.editor
  */
 sealed interface LevelReadinessIssue {
     object NoTowers : LevelReadinessIssue
+
     object NoSpawns : LevelReadinessIssue
+
     object SpawnGroupsInvalid : LevelReadinessIssue
+
     object NoStartCoins : LevelReadinessIssue
+
     object NoStartHealth : LevelReadinessIssue
+
     object MapMissing : LevelReadinessIssue
+
     object MapNotReady : LevelReadinessIssue
+
     object PortalsMissing : LevelReadinessIssue
+
     object NoBuildableTileFallback : LevelReadinessIssue
+
     object WaypointsInvalid : LevelReadinessIssue
 
     /** A problem reported by the level's map validation. */
-    data class MapProblem(val issue: MapValidationIssue) : LevelReadinessIssue
+    data class MapProblem(
+        val issue: MapValidationIssue,
+    ) : LevelReadinessIssue
 }
 
 /**

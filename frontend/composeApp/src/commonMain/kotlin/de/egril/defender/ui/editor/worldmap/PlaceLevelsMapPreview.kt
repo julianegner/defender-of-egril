@@ -59,8 +59,9 @@ private class AboveCursorPositionProvider(
         layoutDirection: LayoutDirection,
         popupContentSize: IntSize,
     ): IntOffset {
-        val x = (anchorBounds.left + cursor.x - popupContentSize.width / 2)
-            .coerceIn(0, max(0, windowSize.width - popupContentSize.width))
+        val x =
+            (anchorBounds.left + cursor.x - popupContentSize.width / 2)
+                .coerceIn(0, max(0, windowSize.width - popupContentSize.width))
         val y = (anchorBounds.top + cursor.y - popupContentSize.height - TOOLTIP_GAP_PX).coerceAtLeast(0)
         return IntOffset(x, y)
     }
@@ -184,9 +185,10 @@ fun PlaceLevelsMapPreview(
         }
         hoveredLocation?.let { loc ->
             Popup(
-                popupPositionProvider = AboveCursorPositionProvider(
-                    IntOffset(hoverPosition.x.roundToInt(), hoverPosition.y.roundToInt()),
-                ),
+                popupPositionProvider =
+                    AboveCursorPositionProvider(
+                        IntOffset(hoverPosition.x.roundToInt(), hoverPosition.y.roundToInt()),
+                    ),
                 properties = PopupProperties(focusable = false),
             ) {
                 LocationTooltip(

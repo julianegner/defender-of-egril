@@ -53,7 +53,10 @@ object CrashReporter {
         // Best-effort: also record it in the in-memory game log so the
         // attached log already contains the error if the user later opens
         // the feedback form.
-        try { GameLogBuffer.log("CRASH", "${info.errorType}: ${info.errorMessage ?: ""}") } catch (_: Throwable) {}
+        try {
+            GameLogBuffer.log("CRASH", "${info.errorType}: ${info.errorMessage ?: ""}")
+        } catch (_: Throwable) {
+        }
         current.value = info
     }
 

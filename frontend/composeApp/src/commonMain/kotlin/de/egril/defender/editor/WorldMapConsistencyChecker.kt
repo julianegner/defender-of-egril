@@ -43,51 +43,57 @@ object WorldMapConsistencyChecker {
         }
 
         placements.filter { it.value.size > 1 }.forEach { (levelId, locations) ->
-            issues += ConsistencyIssue(
-                ConsistencySeverity.ERROR,
-                "Level '$levelId' is placed on multiple locations: ${locations.joinToString()}",
-            )
+            issues +=
+                ConsistencyIssue(
+                    ConsistencySeverity.ERROR,
+                    "Level '$levelId' is placed on multiple locations: ${locations.joinToString()}",
+                )
         }
 
         worldMap.locations.filter { it.levelIds.isEmpty() }.forEach { location ->
-            issues += ConsistencyIssue(
-                ConsistencySeverity.WARNING,
-                "Location '${location.id}' has no levels",
-            )
+            issues +=
+                ConsistencyIssue(
+                    ConsistencySeverity.WARNING,
+                    "Location '${location.id}' has no levels",
+                )
         }
 
         placements.keys.filter { it !in sequence }.forEach { levelId ->
-            issues += ConsistencyIssue(
-                ConsistencySeverity.ERROR,
-                "Level '$levelId' is placed on the map but not in the level sequence",
-            )
+            issues +=
+                ConsistencyIssue(
+                    ConsistencySeverity.ERROR,
+                    "Level '$levelId' is placed on the map but not in the level sequence",
+                )
         }
 
         sequence.filter { it !in placements && it !in ignoredLevelIds }.forEach { levelId ->
-            issues += ConsistencyIssue(
-                ConsistencySeverity.WARNING,
-                "Level '$levelId' is in the sequence but not placed on any location",
-            )
+            issues +=
+                ConsistencyIssue(
+                    ConsistencySeverity.WARNING,
+                    "Level '$levelId' is in the sequence but not placed on any location",
+                )
         }
 
         worldMap.paths.forEach { path ->
             listOf(path.fromLocationId, path.toLocationId)
                 .filter { it !in locationIds }
                 .forEach { missing ->
-                    issues += ConsistencyIssue(
-                        ConsistencySeverity.ERROR,
-                        "Path ${path.fromLocationId} -> ${path.toLocationId} references unknown location '$missing'",
-                    )
+                    issues +=
+                        ConsistencyIssue(
+                            ConsistencySeverity.ERROR,
+                            "Path ${path.fromLocationId} -> ${path.toLocationId} references unknown location '$missing'",
+                        )
                 }
         }
 
         worldMapStartLocation(sequence, worldMap)?.let { start ->
             val reached = worldMapReachableLocationIds(sequence, worldMap)
             worldMap.locations.filter { it.id !in reached && it.id !in ignoredLocationIds }.forEach { location ->
-                issues += ConsistencyIssue(
-                    ConsistencySeverity.WARNING,
-                    "Location '${location.id}' is not reachable from '${start.id}' via paths",
-                )
+                issues +=
+                    ConsistencyIssue(
+                        ConsistencySeverity.WARNING,
+                        "Location '${location.id}' is not reachable from '${start.id}' via paths",
+                    )
             }
         }
 

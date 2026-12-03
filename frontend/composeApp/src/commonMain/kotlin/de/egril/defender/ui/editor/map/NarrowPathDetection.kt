@@ -32,7 +32,10 @@ internal fun EditorMap.findNarrowPathPositions(): Set<Position> {
  * neighbor (without passing through [tile]) and reports a bottleneck if any other neighbor is
  * not reached.
  */
-private fun isBottleneck(tile: Position, walkable: Set<Position>): Boolean {
+private fun isBottleneck(
+    tile: Position,
+    walkable: Set<Position>,
+): Boolean {
     val neighbors = tile.getHexNeighbors().filter { it in walkable }
     if (neighbors.size < 2) return false
 

@@ -21,11 +21,12 @@ class WorldMapUnreachableLevelsTest {
 
     private val worldMap =
         WorldMapData(
-            locations = listOf(
-                WorldMapLocationData(id = "a", name = "a", position = WorldMapPoint(0, 0), levelIds = listOf("l1")),
-                WorldMapLocationData(id = "b", name = "b", position = WorldMapPoint(0, 0), levelIds = listOf("l2")),
-                WorldMapLocationData(id = "isle", name = "isle", position = WorldMapPoint(0, 0), levelIds = listOf("l3")),
-            ),
+            locations =
+                listOf(
+                    WorldMapLocationData(id = "a", name = "a", position = WorldMapPoint(0, 0), levelIds = listOf("l1")),
+                    WorldMapLocationData(id = "b", name = "b", position = WorldMapPoint(0, 0), levelIds = listOf("l2")),
+                    WorldMapLocationData(id = "isle", name = "isle", position = WorldMapPoint(0, 0), levelIds = listOf("l3")),
+                ),
             paths = listOf(WorldMapPathData(fromLocationId = "a", toLocationId = "b")),
         )
 

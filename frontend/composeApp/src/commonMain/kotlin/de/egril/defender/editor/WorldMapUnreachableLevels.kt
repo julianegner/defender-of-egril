@@ -15,10 +15,11 @@ fun findUnreachableLevels(
     includeTestLevels: Boolean,
 ): List<EditorLevel> {
     val reachableLocations = worldMapReachableLocationIds(sequence, worldMap)
-    val reachableLevelIds = worldMap.locations
-        .filter { it.id in reachableLocations }
-        .flatMap { it.levelIds }
-        .toSet()
+    val reachableLevelIds =
+        worldMap.locations
+            .filter { it.id in reachableLocations }
+            .flatMap { it.levelIds }
+            .toSet()
     val sequenceIndex = sequence.withIndex().associate { it.value to it.index }
 
     return levels

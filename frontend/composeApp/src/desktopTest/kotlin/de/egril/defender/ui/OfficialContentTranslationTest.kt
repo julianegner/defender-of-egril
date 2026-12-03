@@ -19,19 +19,21 @@ import kotlin.test.fail
  * - every referenced key has a non-blank value in all language files
  */
 class OfficialContentTranslationTest {
-    private val languageFiles = listOf(
-        "values/strings.xml",
-        "values-de/strings.xml",
-        "values-es/strings.xml",
-        "values-fr/strings.xml",
-        "values-it/strings.xml",
-    )
+    private val languageFiles =
+        listOf(
+            "values/strings.xml",
+            "values-de/strings.xml",
+            "values-es/strings.xml",
+            "values-fr/strings.xml",
+            "values-it/strings.xml",
+        )
 
-    private val composeResourcesDir: File = run {
-        val currentDir = File(System.getProperty("user.dir"))
-        val projectRoot = if (currentDir.name == "composeApp") currentDir.parentFile else currentDir
-        File(projectRoot, "composeApp/src/commonMain/composeResources")
-    }
+    private val composeResourcesDir: File =
+        run {
+            val currentDir = File(System.getProperty("user.dir"))
+            val projectRoot = if (currentDir.name == "composeApp") currentDir.parentFile else currentDir
+            File(projectRoot, "composeApp/src/commonMain/composeResources")
+        }
 
     private val repositoryDir: File = File(composeResourcesDir, "files/repository")
 

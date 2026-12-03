@@ -1,15 +1,15 @@
 package de.egril.defender.game
 
+import de.egril.defender.model.AttackType
 import de.egril.defender.model.Attacker
 import de.egril.defender.model.AttackerType
-import de.egril.defender.model.AttackType
 import de.egril.defender.model.Defender
 import de.egril.defender.model.GameState
 import de.egril.defender.model.Position
 import de.egril.defender.model.getHexDirectionTo
-import de.egril.defender.model.previewAttackDamage
 import de.egril.defender.model.getHexNeighbor
 import de.egril.defender.model.hexDistanceTo
+import de.egril.defender.model.previewAttackDamage
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -176,8 +176,9 @@ private fun GameState.shieldWallFrontDirection(
 ): Int? {
     val freyaPosition = freya.position.value
     val movementDirection = movementFrontDirection(freya, pathfinding)
-    val mostDangerousThreat = shieldThreats(freyaPosition).maxByOrNull { it.previewAttackDamage() }
-        ?: return movementDirection
+    val mostDangerousThreat =
+        shieldThreats(freyaPosition).maxByOrNull { it.previewAttackDamage() }
+            ?: return movementDirection
     val candidates =
         (listOfNotNull(movementDirection) + hexDirectionsToward(freyaPosition, mostDangerousThreat.position.value))
             .distinct()

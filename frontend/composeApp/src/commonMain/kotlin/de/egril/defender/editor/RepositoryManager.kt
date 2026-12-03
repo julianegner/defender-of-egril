@@ -292,7 +292,8 @@ object RepositoryManager {
             // Compare against the last synced repository copy, not the user-editable official file,
             // so Level Editor worldmap changes are not mistaken for repository updates.
             val baselineWorldMapData =
-                fileStorage.readFile(RepositoryLoader.WORLDMAP_REPO_BASELINE_FILE)
+                fileStorage
+                    .readFile(RepositoryLoader.WORLDMAP_REPO_BASELINE_FILE)
                     ?.let { EditorJsonSerializer.deserializeWorldMapData(it) }
             val repoWorldMapData = RepositoryLoader.loadWorldMapData()
             val hasNewWorldMap =

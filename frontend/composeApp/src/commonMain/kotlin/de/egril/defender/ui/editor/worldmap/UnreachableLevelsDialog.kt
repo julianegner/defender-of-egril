@@ -57,13 +57,14 @@ fun UnreachableLevelsDialog(
     var showTestLevels by remember { mutableStateOf(false) }
     var selectedIds by remember { mutableStateOf(setOf<String>()) }
 
-    val unreachable = findUnreachableLevels(
-        levels = levels,
-        sequence = sequence,
-        worldMap = worldMap,
-        officialOnly = officialOnly,
-        includeTestLevels = showTestLevels,
-    )
+    val unreachable =
+        findUnreachableLevels(
+            levels = levels,
+            sequence = sequence,
+            worldMap = worldMap,
+            officialOnly = officialOnly,
+            includeTestLevels = showTestLevels,
+        )
     val selectedVisibleIds = unreachable.map { it.id }.filter { it in selectedIds }
 
     AlertDialog(
@@ -95,35 +96,35 @@ fun UnreachableLevelsDialog(
                             modifier = Modifier.fillMaxSize().padding(end = 12.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
-                        items(unreachable) { level ->
-                            Row(
-                                modifier =
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .clickable {
-                                            selectedIds =
-                                                if (level.id in selectedIds) selectedIds - level.id else selectedIds + level.id
-                                        }.padding(vertical = 2.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Checkbox(
-                                    checked = level.id in selectedIds,
-                                    onCheckedChange = null,
-                                )
-                                Column {
-                                    Text(
-                                        text = level.title,
-                                        style = MaterialTheme.typography.bodyMedium,
+                            items(unreachable) { level ->
+                                Row(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .clickable {
+                                                selectedIds =
+                                                    if (level.id in selectedIds) selectedIds - level.id else selectedIds + level.id
+                                            }.padding(vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Checkbox(
+                                        checked = level.id in selectedIds,
+                                        onCheckedChange = null,
                                     )
-                                    Text(
-                                        text = level.id,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
+                                    Column {
+                                        Text(
+                                            text = level.title,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                        )
+                                        Text(
+                                            text = level.id,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
                                 }
                             }
                         }
-                    }
                         EditorListScrollbar(listState)
                     }
                 }

@@ -194,7 +194,10 @@ private fun findChainEnd(
     val usedAsPrerequisite = levels.flatMap { it.prerequisites }.toSet()
     val memo = mutableMapOf<String, Int>()
 
-    fun depth(id: String, visiting: MutableSet<String>): Int {
+    fun depth(
+        id: String,
+        visiting: MutableSet<String>,
+    ): Int {
         memo[id]?.let { return it }
         if (!visiting.add(id)) return 0 // circular prerequisites: treat as depth 0
         val d = levelsById[id]?.prerequisites.orEmpty().maxOfOrNull { depth(it, visiting) + 1 } ?: 0
@@ -209,8 +212,11 @@ private fun findChainEnd(
         ?.id
 }
 
-private fun connects(path: WorldMapPathData, a: String, b: String): Boolean =
-    (path.fromLocationId == a && path.toLocationId == b) || (path.fromLocationId == b && path.toLocationId == a)
+private fun connects(
+    path: WorldMapPathData,
+    a: String,
+    b: String,
+): Boolean = (path.fromLocationId == a && path.toLocationId == b) || (path.fromLocationId == b && path.toLocationId == a)
 
 private fun uniqueLocationId(
     base: String,
