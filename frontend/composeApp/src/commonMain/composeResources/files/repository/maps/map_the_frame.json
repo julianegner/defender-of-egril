@@ -6,6 +6,7 @@
   "data": {
   "id": "map_the_frame",
   "name": "The Frame",
+  "nameKey": "map_the_frame_name",
   "width": 40,
   "height": 40,
   "readyToUse": true,

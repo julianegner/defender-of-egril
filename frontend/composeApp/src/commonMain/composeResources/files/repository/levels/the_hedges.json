@@ -8,6 +8,7 @@
   "id": "the_hedges",
   "mapId": "map_hedges",
   "title": "The Hedges",
+  "titleKey": "level_the_hedges_title",
   "subtitle": "",
   "startCoins": 500,
   "startHealthPoints": 20,

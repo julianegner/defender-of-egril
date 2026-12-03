@@ -7,6 +7,7 @@
   "data": {
   "id": "map_in_the_mountains",
   "name": "In the Mountains",
+  "nameKey": "map_in_the_mountains_name",
   "width": 80,
   "height": 80,
   "readyToUse": true,

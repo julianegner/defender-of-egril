@@ -8,6 +8,7 @@
   "id": "sandbox",
   "mapId": "map_plains",
   "title": "Sandbox",
+  "titleKey": "level_sandbox_title",
   "subtitle": "",
   "startCoins": 10000,
   "startHealthPoints": 100,

@@ -8,6 +8,7 @@
   "id": "the_lighthouse_island",
   "mapId": "map_the_lighthouse_island",
   "title": "The Lighthouse Island",
+  "titleKey": "level_the_lighthouse_island_title",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,

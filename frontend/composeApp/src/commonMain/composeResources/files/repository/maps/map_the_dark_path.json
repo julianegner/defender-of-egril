@@ -7,6 +7,7 @@
   "data": {
   "id": "map_the_dark_path",
   "name": "The Dark Path",
+  "nameKey": "map_the_dark_path_name",
   "width": 60,
   "height": 60,
   "readyToUse": true,
@@ -1862,7 +1863,7 @@
         "25,52": {"type": "PATH"},
         "26,52": {"type": "PATH"},
         "27,52": {"type": "PATH"},
-        "28,52": {"type": "PATH"},
+        "28,52": {"type": "PATH"}
       }
     }
   ]

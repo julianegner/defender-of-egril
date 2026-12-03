@@ -8,6 +8,7 @@
   "id": "islands_fall_dry",
   "mapId": "map_laguna_islands",
   "title": "Islands fall dry",
+  "titleKey": "level_islands_fall_dry_title",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,

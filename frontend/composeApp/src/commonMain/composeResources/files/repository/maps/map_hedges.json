@@ -6,6 +6,7 @@
   "data": {
   "id": "map_hedges",
   "name": "Hedges",
+  "nameKey": "map_hedges_name",
   "width": 50,
   "height": 30,
   "readyToUse": true,

@@ -8,6 +8,7 @@
   "id": "runes_and_altars",
   "mapId": "map_the_altars",
   "title": "Runes and Altars",
+  "titleKey": "level_runes_and_altars_title",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,

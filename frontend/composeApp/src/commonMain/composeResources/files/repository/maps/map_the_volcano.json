@@ -7,6 +7,7 @@
   "data": {
   "id": "map_the_volcano",
   "name": "The Volcano",
+  "nameKey": "map_the_volcano_name",
   "width": 50,
   "height": 50,
   "readyToUse": true,

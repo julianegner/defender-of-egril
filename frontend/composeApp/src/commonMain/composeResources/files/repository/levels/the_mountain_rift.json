@@ -8,6 +8,7 @@
   "id": "the_mountain_rift",
   "mapId": "map_in_the_mountains",
   "title": "The Mountain Rift",
+  "titleKey": "level_the_mountain_rift_title",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,

@@ -8,6 +8,7 @@
   "id": "shadows_over_the_path",
   "mapId": "map_the_dark_path",
   "title": "Shadows over the Path",
+  "titleKey": "level_shadows_over_the_path_title",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,

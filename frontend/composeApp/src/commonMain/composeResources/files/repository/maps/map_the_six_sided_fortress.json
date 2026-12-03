@@ -6,6 +6,7 @@
   "data": {
   "id": "map_the_six_sided_fortress",
   "name": "The Six Sided Fortress",
+  "nameKey": "map_the_six_sided_fortress_name",
   "width": 30,
   "height": 60,
   "readyToUse": true,

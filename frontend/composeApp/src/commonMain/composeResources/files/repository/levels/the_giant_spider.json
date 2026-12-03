@@ -8,6 +8,7 @@
   "id": "the_giant_spider",
   "mapId": "map_the_spiderweb",
   "title": "The Giant Spider",
+  "titleKey": "level_the_giant_spider_title",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,

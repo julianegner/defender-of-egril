@@ -6,6 +6,7 @@
   "data": {
   "id": "map_the_lighthouse_island",
   "name": "The Lighthouse Island",
+  "nameKey": "map_the_lighthouse_island_name",
   "width": 40,
   "height": 40,
   "readyToUse": true,

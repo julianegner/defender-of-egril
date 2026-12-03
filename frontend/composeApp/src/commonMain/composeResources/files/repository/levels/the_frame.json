@@ -8,6 +8,7 @@
   "id": "the_frame",
   "mapId": "map_the_frame",
   "title": "The Frame",
+  "titleKey": "level_the_frame_title",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,

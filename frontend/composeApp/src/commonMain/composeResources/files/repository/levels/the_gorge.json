@@ -8,6 +8,7 @@
   "id": "the_gorge",
   "mapId": "map_the_gorge",
   "title": "The Gorge",
+  "titleKey": "level_the_gorge_title",
   "subtitle": "",
   "startCoins": 1000,
   "startHealthPoints": 100,

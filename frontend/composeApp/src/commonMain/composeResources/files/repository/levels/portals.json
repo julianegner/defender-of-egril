@@ -8,6 +8,7 @@
   "id": "portals",
   "mapId": "map_portals",
   "title": "Portals",
+  "titleKey": "level_portals_title",
   "subtitle": "",
   "startCoins": 500,
   "startHealthPoints": 20,

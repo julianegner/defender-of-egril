@@ -7,6 +7,7 @@
   "data": {
   "id": "map_laguna_islands",
   "name": "Laguna Islands",
+  "nameKey": "map_laguna_islands_name",
   "width": 60,
   "height": 60,
   "readyToUse": true,

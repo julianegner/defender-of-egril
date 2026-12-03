@@ -8,6 +8,7 @@
   "id": "the_dark_protector",
   "mapId": "map_the_dark_path",
   "title": "The Dark Protector",
+  "titleKey": "level_the_dark_protector_title",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,

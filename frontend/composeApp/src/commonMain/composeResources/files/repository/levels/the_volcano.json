@@ -8,6 +8,7 @@
   "id": "the_volcano",
   "mapId": "map_the_volcano",
   "title": "The Volcano",
+  "titleKey": "level_the_volcano_title",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,

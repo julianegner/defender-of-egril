@@ -8,6 +8,7 @@
   "id": "the_pirates_are_coming",
   "mapId": "map_the_lighthouse",
   "title": "The Lighthouse",
+  "titleKey": "level_the_pirates_are_coming_title",
   "subtitle": "",
   "startCoins": 1000,
   "startHealthPoints": 20,

@@ -6,6 +6,7 @@
   "data": {
   "id": "map_the_river_mouth_2",
   "name": "The River Mouth 2",
+  "nameKey": "map_the_river_mouth_2_name",
   "width": 50,
   "height": 50,
   "readyToUse": true,

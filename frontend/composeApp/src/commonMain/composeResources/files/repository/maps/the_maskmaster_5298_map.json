@@ -6,6 +6,7 @@
   "data": {
   "id": "the_maskmaster_5298_map",
   "name": "The Maskmaster Map",
+  "nameKey": "map_the_maskmaster_5298_map_name",
   "width": 80,
   "height": 30,
   "readyToUse": true,
