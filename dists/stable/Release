@@ -5,10 +5,10 @@ Codename: stable
 Architectures: amd64
 Components: main
 Description: Official APT repository for Defender of Egril
-Date: Thu, 30 Jul 2026 11:26:57 +0000
+Date: Thu, 03 Dec 2026 20:34:18 +0000
 MD5Sum:
- 9ef8763b8ba5684a5ce9b2e5b06c52a2  735 main/binary-amd64/Packages
- 65d7b0ef5ec9f860b438ea08670efdf8  468 main/binary-amd64/Packages.gz
+ 6716be4997ae1a4d209f06e7a1a4d1ff  718 main/binary-amd64/Packages
+ ff8cabed031b5f43190fd7d8d93c9750  462 main/binary-amd64/Packages.gz
 SHA256:
- b7c0f7b8f2e60de29335e911bfcfebd9a02d90673ae0ce99f274231e4d29ad5c  735 main/binary-amd64/Packages
- 0f8d3e77c2e20fb54458904242e7f7075d86d9816f1351dd3d8829f9ae0ad833  468 main/binary-amd64/Packages.gz
+ 3d8820c7ea6f308a6934aff9cf2794f0925c0d6f41fee994bc79fa2c3dec9c06  718 main/binary-amd64/Packages
+ 3b49efb7f8e90f292bda974f752075cd0ca3152d78790b703a79cc28f3f83cf7  462 main/binary-amd64/Packages.gz
