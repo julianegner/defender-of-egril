@@ -226,6 +226,20 @@
       "position": {"x": 942, "y": 633},
       "levelIds": ["islands_fall_dry"],
       "iconResourceName": "island_low_tide"
+    },
+    {
+      "id": "altars",
+      "name": "Altars",
+      "position": {"x": 934, "y": 768},
+      "levelIds": ["runes_and_altars"],
+      "iconResourceName": "altar"
+    },
+    {
+      "id": "the_spider",
+      "name": "The Spider",
+      "position": {"x": 936, "y": 720},
+      "levelIds": ["the_giant_spider"],
+      "iconResourceName": "the_giant_spider"
     }
   ],
   "paths": [
