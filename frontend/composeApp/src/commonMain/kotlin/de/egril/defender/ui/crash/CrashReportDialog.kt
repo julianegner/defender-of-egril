@@ -32,6 +32,7 @@ import de.egril.defender.save.CrashReportSubmitRequest
 import de.egril.defender.save.serializeSettingsJson
 import de.egril.defender.ui.gameplay.ShortcutKeyChip
 import de.egril.defender.ui.settings.AppSettings
+import de.egril.defender.ui.settings.toSettingsMap
 import de.egril.defender.utils.CrashInfo
 import de.egril.defender.utils.CrashReporter
 import defender_of_egril.composeapp.generated.resources.*
@@ -66,7 +67,10 @@ fun CrashReportDialog(
     val focusRequester = remember { FocusRequester() }
 
     LaunchedEffect(crash.crashId) {
-        runCatching { focusRequester.requestFocus() }
+        try {
+            focusRequester.requestFocus()
+        } catch (_: Throwable) {
+        }
     }
 
     val confirm: () -> Unit = confirm@{
@@ -84,7 +88,7 @@ fun CrashReportDialog(
                             .getFormattedLogs()
                     }.getOrNull()
                 val token = runCatching { IamService.getToken() }.getOrNull()
-                runCatching {
+                try {
                     BackendCrashService.submitCrashReport(
                         request =
                             CrashReportSubmitRequest(
@@ -97,6 +101,7 @@ fun CrashReportDialog(
                             ),
                         token = token,
                     )
+                } catch (_: Throwable) {
                 }
                 onDismiss()
             }

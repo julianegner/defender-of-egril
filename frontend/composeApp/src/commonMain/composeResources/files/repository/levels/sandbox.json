@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "program": "Defender of Egril",
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
+  },
+  "data": {
+  "id": "sandbox",
+  "mapId": "map_plains",
+  "title": "Sandbox",
+  "titleKey": "level_sandbox_title",
+  "subtitle": "",
+  "startCoins": 10000,
+  "startHealthPoints": 100,
+  "enemySpawns": [
+    
+  ],
+  "availableTowers": ["SPIKE_TOWER", "SPEAR_TOWER", "BOW_TOWER", "WIZARD_TOWER", "ALCHEMY_TOWER", "BALLISTA_TOWER", "DWARVEN_MINE"],
+  "waypoints": [
+    
+  ],
+  "prerequisites": [],
+  "isSandbox": true,
+  "isOfficial": true,
+  "author": "jegner",
+  "supports": {
+    "objects": [
+      {"type": "DWARVEN_TRAP", "count": "INDEFINITELY", "damage": 50, "healthPoints": 50},
+      {"type": "MAGICAL_TRAP", "count": "INDEFINITELY", "damage": 10, "healthPoints": 50},
+      {"type": "BARRICADE", "count": "INDEFINITELY", "damage": 10, "healthPoints": 50}
+    ]
+  }
+}
+}

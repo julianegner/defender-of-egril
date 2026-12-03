@@ -1,7 +1,8 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "the_final_stand",
@@ -207,14 +208,14 @@
     {"attackerType": "RED_WITCH", "level": 1, "spawnTurn": 34, "spawnPoint": {"x": 0, "y": 7}},
     {"attackerType": "GREEN_WITCH", "level": 1, "spawnTurn": 34, "spawnPoint": {"x": 0, "y": 15}},
     {"attackerType": "GREEN_WITCH", "level": 1, "spawnTurn": 34, "spawnPoint": {"x": 0, "y": 22}},
-    {"attackerType": "EWHAD", "level": 1, "spawnTurn": 34, "spawnPoint": {"x": 0, "y": 7}}
+    {"attackerType": "EWHAD", "level": 1, "spawnTurn": 34, "spawnPoint": {"x": 0, "y": 7}},
+    {"attackerType": "XARITHON_THE_SHADOW_DRAGON", "level": 1, "spawnTurn": 34, "spawnPoint": {"x": 0, "y": 7}}
   ],
   "availableTowers": ["SPIKE_TOWER", "SPEAR_TOWER", "BOW_TOWER", "WIZARD_TOWER", "ALCHEMY_TOWER", "BALLISTA_TOWER", "DWARVEN_MINE"],
   "waypoints": [
     
   ],
   "prerequisites": ["the_fortress_5_mighty_forces"],
-  "allowAutoAttack": true,
   "connectedToPreviousLevel": true,
   "isOfficial": true
 }

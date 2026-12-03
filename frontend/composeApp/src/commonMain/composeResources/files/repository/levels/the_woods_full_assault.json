@@ -1,7 +1,8 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "the_woods_full_assault",
@@ -129,7 +130,6 @@
     {"position": {"x": 36, "y": 10}, "nextTargetPosition": {"x": 39, "y": 10}}
   ],
   "prerequisites": ["the_woods_first_incursion"],
-  "allowAutoAttack": true,
   "connectedToPreviousLevel": true,
   "isOfficial": true
 }
