@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.common.AppSlider
 import de.egril.defender.ui.icon.SpeakerHighIcon
 import de.egril.defender.ui.icon.SpeakerLowIcon
 import defender_of_egril.composeapp.generated.resources.*
@@ -77,7 +78,7 @@ internal fun SoundBackgroundMusicSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 SpeakerLowIcon(size = 20.dp)
-                Slider(
+                AppSlider(
                     value = AppSettings.musicVolume.value,
                     onValueChange = { volume ->
                         AppSettings.saveMusicVolume(volume)
@@ -180,7 +181,7 @@ internal fun SoundBackgroundMusicSection(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         SpeakerLowIcon(size = 20.dp)
-                        Slider(
+                        AppSlider(
                             value = AppSettings.worldMapMusicVolume.value,
                             onValueChange = { volume ->
                                 AppSettings.saveWorldMapMusicVolume(volume)
@@ -305,7 +306,7 @@ internal fun SoundBackgroundMusicSection(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         SpeakerLowIcon(size = 20.dp)
-                        Slider(
+                        AppSlider(
                             value = AppSettings.gameplayMusicVolume.value,
                             onValueChange = { volume ->
                                 AppSettings.saveGameplayMusicVolume(volume)

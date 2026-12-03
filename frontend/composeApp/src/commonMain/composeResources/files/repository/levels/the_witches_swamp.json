@@ -194,7 +194,7 @@
   "waypoints": [
     
   ],
-  "prerequisites": [],
+  "prerequisites": ["the_dance"],
   "autoTowerBase": true,
   "isOfficial": true,
   "author": "Julian Egner",

@@ -112,7 +112,7 @@
       "id": "the_island",
       "name": "The Island",
       "nameKey": "location_the_island_name",
-      "position": {"x": 721, "y": 884},
+      "position": {"x": 716, "y": 898},
       "levelIds": ["the_island"],
       "iconResourceName": "island"
     },
@@ -163,6 +163,158 @@
       "position": {"x": 237, "y": 482},
       "levelIds": ["the_tower_of_the_hermit"],
       "iconResourceName": "round_tower"
+    },
+    {
+      "id": "the_volcano",
+      "name": "The Volcano",
+      "nameKey": "location_the_volcano_name",
+      "position": {"x": 546, "y": 281},
+      "levelIds": ["the_volcano"],
+      "iconResourceName": "volcano"
+    },
+    {
+      "id": "shadows_over_the_path",
+      "name": "Shadows over the Path",
+      "nameKey": "location_shadows_over_the_path_name",
+      "position": {"x": 621, "y": 407},
+      "levelIds": ["shadows_over_the_path", "the_dark_protector"],
+      "iconResourceName": "shadows_over_the_path"
+    },
+    {
+      "id": "flotsam_city",
+      "name": "Flotsam City",
+      "nameKey": "location_flotsam_city_name",
+      "position": {"x": 526, "y": 828},
+      "levelIds": ["flotsam_city"],
+      "iconResourceName": "flotsam_city"
+    },
+    {
+      "id": "portals",
+      "name": "Portals",
+      "nameKey": "location_portals_name",
+      "position": {"x": 474, "y": 181},
+      "levelIds": ["portals"],
+      "iconResourceName": "portals"
+    },
+    {
+      "id": "the_witches_swamp",
+      "name": "The Witches Swamp",
+      "nameKey": "location_the_witches_swamp_name",
+      "position": {"x": 147, "y": 395},
+      "levelIds": ["the_witches_swamp"],
+      "iconResourceName": "the_witches_swamp"
+    },
+    {
+      "id": "the_lighthouse",
+      "name": "The Lighthouse",
+      "nameKey": "location_the_lighthouse_name",
+      "position": {"x": 771, "y": 679},
+      "levelIds": ["the_pirates_are_coming"],
+      "iconResourceName": "the_lighthouse"
+    },
+    {
+      "id": "the_lighthouse_island",
+      "name": "The Lighthouse Island",
+      "nameKey": "location_the_lighthouse_island_name",
+      "position": {"x": 696, "y": 806},
+      "levelIds": ["the_lighthouse_island"],
+      "iconResourceName": "the_lighthouse_island"
+    },
+    {
+      "id": "the_gate",
+      "name": "The Gate",
+      "nameKey": "location_the_gate_name",
+      "position": {"x": 719, "y": 496},
+      "levelIds": ["hold_the_gate"],
+      "iconResourceName": "the_gate"
+    },
+    {
+      "id": "islands",
+      "name": "Islands",
+      "nameKey": "location_islands_name",
+      "position": {"x": 818, "y": 683},
+      "levelIds": ["islands_fall_dry"],
+      "iconResourceName": "island_low_tide"
+    },
+    {
+      "id": "altars",
+      "name": "Altars",
+      "nameKey": "location_altars_name",
+      "position": {"x": 361, "y": 259},
+      "levelIds": ["runes_and_altars"],
+      "iconResourceName": "altar"
+    },
+    {
+      "id": "the_spider",
+      "name": "The Spider",
+      "nameKey": "location_the_spider_name",
+      "position": {"x": 384, "y": 616},
+      "levelIds": ["the_giant_spider"],
+      "iconResourceName": "the_giant_spider"
+    },
+    {
+      "id": "the_barricades",
+      "name": "The Barricades",
+      "nameKey": "location_the_barricades_name",
+      "position": {"x": 307, "y": 144},
+      "levelIds": ["the_barricades"],
+      "iconResourceName": "the_barricades"
+    },
+    {
+      "id": "the_fallen_shieldmaid",
+      "name": "The fallen Shieldmaid",
+      "nameKey": "location_the_fallen_shieldmaid_name",
+      "position": {"x": 552, "y": 210},
+      "levelIds": ["the_fallen_shieldmaid"],
+      "iconResourceName": "the_fallen_shieldmaid"
+    },
+    {
+      "id": "the_frame",
+      "name": "The Frame",
+      "nameKey": "location_the_frame_name",
+      "position": {"x": 383, "y": 156},
+      "levelIds": ["the_frame"],
+      "iconResourceName": "the_frame"
+    },
+    {
+      "id": "the_gorge",
+      "name": "The Gorge",
+      "nameKey": "location_the_gorge_name",
+      "position": {"x": 605, "y": 291},
+      "levelIds": ["the_gorge"],
+      "iconResourceName": "the_gorge"
+    },
+    {
+      "id": "the_hedges",
+      "name": "The Hedges",
+      "nameKey": "location_the_hedges_name",
+      "position": {"x": 430, "y": 433},
+      "levelIds": ["the_hedges"],
+      "iconResourceName": "the_hedges"
+    },
+    {
+      "id": "the_labyrinth",
+      "name": "The Labyrinth",
+      "nameKey": "location_the_labyrinth_name",
+      "position": {"x": 669, "y": 433},
+      "levelIds": ["the_labyrinth"],
+      "iconResourceName": "the_labyrinth"
+    },
+    {
+      "id": "the_mountain_rift",
+      "name": "The Mountain Rift",
+      "nameKey": "location_the_mountain_rift_name",
+      "position": {"x": 514, "y": 425},
+      "levelIds": ["the_mountain_rift"],
+      "iconResourceName": "the_mountain_rift"
+    },
+    {
+      "id": "the_town_at_the_river",
+      "name": "The Town at the River",
+      "nameKey": "location_the_town_at_the_river_name",
+      "position": {"x": 528, "y": 706},
+      "levelIds": ["the_town_at_the_river"],
+      "iconResourceName": "the_town_at_the_river"
     }
   ],
   "paths": [
@@ -211,7 +363,7 @@
     {
       "fromLocationId": "the_winding_path",
       "toLocationId": "the_fortress",
-      "controlPoints": [{"x": 668, "y": 488}, {"x": 629, "y": 406}],
+      "controlPoints": [{"x": 716, "y": 502}, {"x": 666, "y": 433}, {"x": 629, "y": 406}],
       "type": "ROAD"
     },
     {
@@ -235,7 +387,7 @@
     {
       "fromLocationId": "the_island",
       "toLocationId": "creek_valley",
-      "controlPoints": [{"x": 701, "y": 771}, {"x": 630, "y": 746}, {"x": 589, "y": 727}, {"x": 567, "y": 715}, {"x": 519, "y": 694}, {"x": 499, "y": 628}, {"x": 469, "y": 599}, {"x": 458, "y": 574}],
+      "controlPoints": [{"x": 698, "y": 806}, {"x": 683, "y": 771}, {"x": 569, "y": 795}, {"x": 528, "y": 816}, {"x": 550, "y": 791}, {"x": 558, "y": 777}, {"x": 595, "y": 714}, {"x": 669, "y": 732}, {"x": 744, "y": 729}, {"x": 770, "y": 684}, {"x": 725, "y": 721}, {"x": 668, "y": 718}, {"x": 580, "y": 684}, {"x": 527, "y": 712}, {"x": 519, "y": 694}, {"x": 499, "y": 628}, {"x": 469, "y": 599}, {"x": 458, "y": 574}],
       "type": "ROAD",
       "segmentTypes": ["SEA_ROUTE", "SEA_ROUTE", "SEA_ROUTE", "ROAD", "ROAD", "ROAD", "ROAD", "ROAD", "ROAD"]
     },
@@ -278,6 +430,73 @@
     {
       "fromLocationId": "the_spiral",
       "toLocationId": "the_tower_of_the_hermit",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "the_dance",
+      "toLocationId": "the_witches_swamp",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "the_village",
+      "toLocationId": "altars",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "the_lighthouse",
+      "toLocationId": "islands",
+      "controlPoints": [{"x": 797, "y": 679}],
+      "type": "SEA_ROUTE",
+      "segmentTypes": ["SEA_ROUTE", "SEA_ROUTE"]
+    },
+    {
+      "fromLocationId": "altars",
+      "toLocationId": "the_barricades",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "the_barricades",
+      "toLocationId": "the_frame",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "the_city",
+      "toLocationId": "the_spider",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "the_frame",
+      "toLocationId": "portals",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "portals",
+      "toLocationId": "the_fallen_shieldmaid",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "the_fallen_shieldmaid",
+      "toLocationId": "the_volcano",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "the_volcano",
+      "toLocationId": "the_gorge",
+      "controlPoints": [],
+      "type": "ROAD"
+    },
+    {
+      "fromLocationId": "the_gorge",
+      "toLocationId": "the_fortress",
       "controlPoints": [],
       "type": "ROAD"
     }

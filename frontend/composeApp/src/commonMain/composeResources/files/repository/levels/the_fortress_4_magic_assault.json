@@ -1,7 +1,8 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "the_fortress_4_magic_assault",
@@ -55,7 +56,6 @@
     
   ],
   "prerequisites": ["the_fortress_3_necromancer"],
-  "allowAutoAttack": true,
   "connectedToPreviousLevel": true,
   "isOfficial": true
 }

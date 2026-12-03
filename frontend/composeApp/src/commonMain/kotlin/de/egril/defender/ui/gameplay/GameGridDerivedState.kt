@@ -728,7 +728,7 @@ internal fun rememberGameGridDerivedState(
                     val t = step.toFloat() / steps
                     val ix = (effect.sourcePosition.x + dx * t).roundToInt()
                     val iy = (effect.sourcePosition.y + dy * t).roundToInt()
-                    result.getOrPut(Position(ix, iy)) { effect }
+                    if (!result.containsKey(Position(ix, iy))) result[Position(ix, iy)] = effect
                 }
             }
             result

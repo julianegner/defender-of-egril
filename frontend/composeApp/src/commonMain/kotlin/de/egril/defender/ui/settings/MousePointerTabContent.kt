@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import defender_of_egril.composeapp.generated.resources.*
 import defender_of_egril.composeapp.generated.resources.Res
+import de.egril.defender.ui.common.AppSlider
 
 @Composable
 internal fun MousePointerTabContent(
@@ -195,7 +196,7 @@ internal fun MousePointerTabContent(
                 }
             }
             val sizeEntries = MousePointerSize.entries
-            Slider(
+            AppSlider(
                 value =
                     AppSettings.mousePointerSize.value.ordinal
                         .toFloat(),
@@ -260,7 +261,7 @@ internal fun MousePointerTabContent(
                     )
                 }
             }
-            Slider(
+            AppSlider(
                 value = AppSettings.mousePointerSkinBrightness.value,
                 onValueChange = { AppSettings.saveMousePointerSkinBrightness(it) },
                 modifier = Modifier.fillMaxWidth().testTag("mousePointerBrightnessSlider"),

@@ -31,12 +31,16 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.editor.EditorLevel
 import de.egril.defender.editor.EditorStorage
 import de.egril.defender.editor.PrerequisiteValidationResult
+import de.egril.defender.editor.WorldMapData
+import de.egril.defender.editor.applyLevelPlacement
 import de.egril.defender.editor.getAllLevels
+import de.egril.defender.editor.getWorldMapData
 import de.egril.defender.editor.getLevelReadinessIssues
 import de.egril.defender.editor.getLevelSequence
 import de.egril.defender.editor.saveLevel
 import de.egril.defender.editor.updateLevelSequence
 import de.egril.defender.editor.validateAllPrerequisites
+import de.egril.defender.ui.editor.worldmap.PlaceNewLevelsDialog
 import de.egril.defender.ui.LevelSequenceScrollbar
 import de.egril.defender.ui.editor.localizedText
 import de.egril.defender.ui.icon.CheckmarkIcon
@@ -102,6 +106,8 @@ fun LevelSequenceContent() {
     }
 
     var sequenceSavedSuccess by remember { mutableStateOf(false) }
+    var showPlaceLevelsDialog by remember { mutableStateOf(false) }
+    var placementWorldMap by remember { mutableStateOf<WorldMapData?>(null) }
 
     Column(
         modifier =
@@ -156,6 +162,30 @@ fun LevelSequenceContent() {
                 ) {
                     Text(stringResource(Res.string.save_sequence))
                 }
+
+                OutlinedButton(
+                    onClick = {
+                        placementWorldMap = EditorStorage.getWorldMapData()
+                        showPlaceLevelsDialog = true
+                    },
+                ) {
+                    Text(stringResource(Res.string.place_levels_title))
+                }
+            }
+        }
+
+        if (showPlaceLevelsDialog) {
+            placementWorldMap?.let { worldMap ->
+                PlaceNewLevelsDialog(
+                    levels = allLevels,
+                    worldMap = worldMap,
+                    onDismiss = { showPlaceLevelsDialog = false },
+                    onConfirm = { proposal ->
+                        EditorStorage.applyLevelPlacement(proposal)
+                        allLevels = EditorStorage.getAllLevels()
+                        showPlaceLevelsDialog = false
+                    },
+                )
             }
         }
 

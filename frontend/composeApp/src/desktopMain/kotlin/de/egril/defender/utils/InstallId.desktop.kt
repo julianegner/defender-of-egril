@@ -23,5 +23,8 @@ actual fun readPersistedInstallUuid(): String? =
     }.getOrNull()?.ifBlank { null }
 
 actual fun persistInstallUuid(uuid: String) {
-    runCatching { installIdFile.writeText(uuid) }
+    try {
+        installIdFile.writeText(uuid)
+    } catch (_: Throwable) {
+    }
 }

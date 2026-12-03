@@ -76,7 +76,7 @@ internal fun rememberGamePlayKeyboardHandler(
                         when {
                             event.key == Key.Enter && !event.isCtrlPressed && !event.isAltPressed -> {
                                 // Enter: save and exit
-                                onSaveGame?.invoke(null)
+                                onSaveGame?.invoke(null)?.let { }
                                 showUnsavedChangesDialog = false
                                 onBackToMap()
                                 true
@@ -188,11 +188,11 @@ internal fun rememberGamePlayKeyboardHandler(
                         if (defender != null && defender.isReady && defender.actionsRemaining.value > 0) {
                             when {
                                 targetId != null -> {
-                                    onDefenderAttack(defenderId, targetId)
+                                    onDefenderAttack(defenderId, targetId).let { }
                                     true
                                 }
                                 targetPosition != null -> {
-                                    onDefenderAttackPosition(defenderId, targetPosition)
+                                    onDefenderAttackPosition(defenderId, targetPosition).let { }
                                     true
                                 }
                                 else -> false
@@ -206,7 +206,7 @@ internal fun rememberGamePlayKeyboardHandler(
                         isShortcutBindingPressed(event, AppSettings.shortcutUpgradeSelectedTower.value) &&
                         selectedDefenderId != null -> {
                         selectedDefenderId?.let { defenderId ->
-                            onUpgradeDefender(defenderId)
+                            onUpgradeDefender(defenderId).let { }
                             true
                         } ?: false
                     }
@@ -914,11 +914,11 @@ internal fun rememberGamePlayKeyboardHandler(
                                         ) {
                                             when {
                                                 targetId != null -> {
-                                                    onDefenderAttack(defenderId, targetId)
+                                                    onDefenderAttack(defenderId, targetId).let { }
                                                     true
                                                 }
                                                 targetPos != null -> {
-                                                    onDefenderAttackPosition(defenderId, targetPos)
+                                                    onDefenderAttackPosition(defenderId, targetPos).let { }
                                                     true
                                                 }
                                                 else -> true

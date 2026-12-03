@@ -67,7 +67,10 @@ fun CrashReportDialog(
     val focusRequester = remember { FocusRequester() }
 
     LaunchedEffect(crash.crashId) {
-        runCatching { focusRequester.requestFocus() }
+        try {
+            focusRequester.requestFocus()
+        } catch (_: Throwable) {
+        }
     }
 
     val confirm: () -> Unit = confirm@{
@@ -85,7 +88,7 @@ fun CrashReportDialog(
                             .getFormattedLogs()
                     }.getOrNull()
                 val token = runCatching { IamService.getToken() }.getOrNull()
-                runCatching {
+                try {
                     BackendCrashService.submitCrashReport(
                         request =
                             CrashReportSubmitRequest(
@@ -98,6 +101,7 @@ fun CrashReportDialog(
                             ),
                         token = token,
                     )
+                } catch (_: Throwable) {
                 }
                 onDismiss()
             }

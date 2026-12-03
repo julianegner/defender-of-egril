@@ -1,7 +1,8 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "the_tower_of_the_hermit",
@@ -52,7 +53,6 @@
     
   ],
   "prerequisites": ["the_spiral_challenge"],
-  "allowAutoAttack": true,
   "isOfficial": true,
   "author": "jegner",
   "initialData": {

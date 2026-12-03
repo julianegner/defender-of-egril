@@ -492,7 +492,7 @@ private fun GamePlayScreenContent(
             when (action) {
                 WizardAction.GENERATE_MANA -> {
                     // Generate mana - immediate action
-                    onWizardGenerateMana?.invoke(wizardId)
+                    onWizardGenerateMana?.invoke(wizardId)?.let { }
                 }
                 WizardAction.PLACE_MAGICAL_TRAP -> {
                     // Toggle trap placement mode - if already selected, deselect it

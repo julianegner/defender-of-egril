@@ -1,7 +1,8 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "the_barricades",
@@ -107,8 +108,8 @@
   "waypoints": [
     
   ],
-  "prerequisites": [],
-  "allowAutoAttack": true,
+  "prerequisites": ["runes_and_altars"],
+  "isOfficial": true,
   "author": "Julian Egner",
   "initialData": {
     "defenders": [
@@ -126,38 +127,38 @@
       {"type": "SPEAR_TOWER", "position": {"x": 19, "y": 18}, "level": 5, "onTowerBase": true}
     ],
     "barricades": [
-      {"position": {"x": 11, "y": 10}, "healthPoints": 150},
-      {"position": {"x": 9, "y": 10}, "healthPoints": 150},
-      {"position": {"x": 9, "y": 11}, "healthPoints": 150},
-      {"position": {"x": 10, "y": 11}, "healthPoints": 150},
-      {"position": {"x": 10, "y": 9}, "healthPoints": 150},
-      {"position": {"x": 9, "y": 9}, "healthPoints": 150},
-      {"position": {"x": 8, "y": 10}, "healthPoints": 120},
-      {"position": {"x": 8, "y": 9}, "healthPoints": 120},
-      {"position": {"x": 9, "y": 8}, "healthPoints": 120},
-      {"position": {"x": 10, "y": 8}, "healthPoints": 120},
-      {"position": {"x": 11, "y": 8}, "healthPoints": 120},
-      {"position": {"x": 11, "y": 9}, "healthPoints": 120},
-      {"position": {"x": 12, "y": 10}, "healthPoints": 120},
-      {"position": {"x": 11, "y": 11}, "healthPoints": 120},
-      {"position": {"x": 11, "y": 12}, "healthPoints": 120},
-      {"position": {"x": 10, "y": 12}, "healthPoints": 120},
-      {"position": {"x": 9, "y": 12}, "healthPoints": 120},
-      {"position": {"x": 8, "y": 11}, "healthPoints": 120},
-      {"position": {"x": 18, "y": 10}, "healthPoints": 150},
-      {"position": {"x": 2, "y": 10}, "healthPoints": 150},
-      {"position": {"x": 1, "y": 1}, "healthPoints": 150},
-      {"position": {"x": 18, "y": 1}, "healthPoints": 150},
-      {"position": {"x": 19, "y": 18}, "healthPoints": 150},
-      {"position": {"x": 1, "y": 19}, "healthPoints": 150},
-      {"position": {"x": 14, "y": 17}, "healthPoints": 120},
-      {"position": {"x": 16, "y": 15}, "healthPoints": 120},
-      {"position": {"x": 3, "y": 15}, "healthPoints": 120},
-      {"position": {"x": 6, "y": 16}, "healthPoints": 120},
-      {"position": {"x": 4, "y": 5}, "healthPoints": 120},
-      {"position": {"x": 5, "y": 3}, "healthPoints": 120},
-      {"position": {"x": 14, "y": 4}, "healthPoints": 120},
-      {"position": {"x": 15, "y": 5}, "healthPoints": 120}
+      {"position": {"x": 11, "y": 10}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 9, "y": 10}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 9, "y": 11}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 10, "y": 11}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 10, "y": 9}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 9, "y": 9}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 8, "y": 10}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 8, "y": 9}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 9, "y": 8}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 10, "y": 8}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 11, "y": 8}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 11, "y": 9}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 12, "y": 10}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 11, "y": 11}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 11, "y": 12}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 10, "y": 12}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 9, "y": 12}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 8, "y": 11}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 18, "y": 10}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 2, "y": 10}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 1, "y": 1}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 18, "y": 1}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 19, "y": 18}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 1, "y": 19}, "healthPoints": 150, "supportsTower": true},
+      {"position": {"x": 14, "y": 17}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 16, "y": 15}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 3, "y": 15}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 6, "y": 16}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 4, "y": 5}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 5, "y": 3}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 14, "y": 4}, "healthPoints": 120, "supportsTower": true},
+      {"position": {"x": 15, "y": 5}, "healthPoints": 120, "supportsTower": true}
     ]
   }
 }

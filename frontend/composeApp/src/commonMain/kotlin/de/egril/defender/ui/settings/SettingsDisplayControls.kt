@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.common.AppSlider
 import de.egril.defender.ui.common.SelectableText
 import defender_of_egril.composeapp.generated.resources.*
 import defender_of_egril.composeapp.generated.resources.Res
@@ -74,7 +75,7 @@ internal fun FontSizeSetting(
                         .toFloat(),
                 )
             }
-            Slider(
+            AppSlider(
                 value = sliderValue,
                 onValueChange = { value ->
                     sliderValue = value
@@ -150,7 +151,7 @@ internal fun HeaderTextSizeSetting(
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.width(40.dp),
                 )
-                Slider(
+                AppSlider(
                     value =
                         AppSettings.headerTextSize.value.ordinal
                             .toFloat(),
