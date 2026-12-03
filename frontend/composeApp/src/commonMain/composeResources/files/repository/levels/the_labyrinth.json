@@ -1,11 +1,11 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "the_labyrinth",
-  "isOfficial": true,
   "mapId": "map_the_labyrinth",
   "title": "The Labyrinth",
   "titleKey": "level_the_labyrinth_title",
@@ -38,8 +38,8 @@
   "waypoints": [
     
   ],
-  "prerequisites": [],
-  "allowAutoAttack": true,
+  "prerequisites": ["hold_the_gate"],
+  "isOfficial": true,
   "author": "jegner",
   "initialData": {
     "traps": [

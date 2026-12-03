@@ -1,11 +1,11 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "the_giant_spider",
-  "isOfficial": true,
   "mapId": "map_the_spiderweb",
   "title": "The Giant Spider",
   "subtitle": "",
@@ -24,8 +24,9 @@
   "waypoints": [
     {"position": {"x": 20, "y": 38}, "nextTargetPosition": {"x": 28, "y": 1}}
   ],
-  "prerequisites": [],
+  "prerequisites": ["defend_the_city"],
   "singleHitTargetOrder": [{"x": 28, "y": 1}, {"x": 36, "y": 13}, {"x": 38, "y": 66}, {"x": 28, "y": 76}, {"x": 11, "y": 76}, {"x": 1, "y": 69}, {"x": 1, "y": 8}, {"x": 10, "y": 1}],
+  "isOfficial": true,
   "author": "Julian Egner",
   "supports": {
     "objects": [

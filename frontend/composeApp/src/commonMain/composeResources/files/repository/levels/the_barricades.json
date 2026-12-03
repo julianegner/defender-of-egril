@@ -108,7 +108,7 @@
   "waypoints": [
     
   ],
-  "prerequisites": [],
+  "prerequisites": ["runes_and_altars"],
   "isOfficial": true,
   "author": "Julian Egner",
   "initialData": {

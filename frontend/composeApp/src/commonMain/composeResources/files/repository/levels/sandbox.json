@@ -1,11 +1,11 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "sandbox",
-  "isOfficial": true,
   "mapId": "map_plains",
   "title": "Sandbox",
   "subtitle": "",
@@ -19,8 +19,8 @@
     
   ],
   "prerequisites": [],
-  "allowAutoAttack": true,
   "isSandbox": true,
+  "isOfficial": true,
   "author": "jegner",
   "supports": {
     "objects": [

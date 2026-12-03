@@ -1,40 +1,26 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
-    "id": "ewhads_challenge",
-    "isOfficial": true,
-    "mapId": "map_ewhads_challenge",
-    "title": "Ewhad's Challenge",
-    "titleKey": "level_ewhads_challenge_title",
-    "subtitle": "",
-    "startCoins": 300,
-    "startHealthPoints": 10,
-    "enemySpawns": [
-      {
-        "attackerType": "EWHAD",
-        "level": 1,
-        "spawnTurn": 1,
-        "spawnPoint": {
-          "x": 0,
-          "y": 1
-        }
-      }
-    ],
-    "availableTowers": [
-      "SPIKE_TOWER",
-      "SPEAR_TOWER",
-      "BOW_TOWER",
-      "WIZARD_TOWER",
-      "ALCHEMY_TOWER",
-      "BALLISTA_TOWER",
-      "DWARVEN_MINE"
-    ],
-    "waypoints": [],
-    "prerequisites": [],
-    "testingOnly": true,
-    "allowAutoAttack": true
-  }
+  "id": "ewhads_challenge",
+  "mapId": "map_ewhads_challenge",
+  "title": "Ewhad's Challenge",
+  "titleKey": "level_ewhads_challenge_title",
+  "subtitle": "",
+  "startCoins": 300,
+  "startHealthPoints": 10,
+  "enemySpawns": [
+    {"attackerType": "EWHAD", "level": 1, "spawnTurn": 1, "spawnPoint": {"x": 0, "y": 1}}
+  ],
+  "availableTowers": ["SPIKE_TOWER", "SPEAR_TOWER", "BOW_TOWER", "WIZARD_TOWER", "ALCHEMY_TOWER", "BALLISTA_TOWER", "DWARVEN_MINE"],
+  "waypoints": [
+    
+  ],
+  "prerequisites": [],
+  "testingOnly": true,
+  "isOfficial": true
+}
 }

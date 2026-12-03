@@ -6,7 +6,6 @@
   },
   "data": {
   "id": "the_volcano",
-  "isOfficial": true,
   "mapId": "map_the_volcano",
   "title": "The Volcano",
   "subtitle": "",
@@ -108,7 +107,8 @@
   "waypoints": [
     
   ],
-  "prerequisites": [],
+  "prerequisites": ["the_fallen_shieldmaid"],
+  "isOfficial": true,
   "author": "Julian Egner",
   "supports": {
     "objects": [

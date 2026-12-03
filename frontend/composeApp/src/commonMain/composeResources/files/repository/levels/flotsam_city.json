@@ -1,11 +1,11 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "flotsam_city",
-  "isOfficial": true,
   "mapId": "map_flotsam_city",
   "title": "Flotsam City",
   "titleKey": "level_flotsam_city_title",
@@ -186,7 +186,8 @@
   "waypoints": [
     {"position": {"x": 32, "y": 77}, "nextTargetPosition": {"x": 12, "y": 71}}
   ],
-  "prerequisites": [],
+  "prerequisites": ["the_lighthouse_island"],
+  "isOfficial": true,
   "author": "Julian Egner",
   "initialData": {
     "bridges": [

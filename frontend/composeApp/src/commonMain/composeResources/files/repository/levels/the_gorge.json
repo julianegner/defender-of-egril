@@ -1,11 +1,11 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "the_gorge",
-  "isOfficial": true,
   "mapId": "map_the_gorge",
   "title": "The Gorge",
   "subtitle": "",
@@ -54,7 +54,8 @@
     {"position": {"x": 1, "y": 1}, "nextTargetPosition": {"x": 48, "y": 48}},
     {"position": {"x": 1, "y": 48}, "nextTargetPosition": {"x": 48, "y": 1}}
   ],
-  "prerequisites": [],
+  "prerequisites": ["the_volcano"],
+  "isOfficial": true,
   "author": "Julian Egner",
   "supports": {
     "objects": [

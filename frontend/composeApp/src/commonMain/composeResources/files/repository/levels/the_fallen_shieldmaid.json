@@ -6,7 +6,6 @@
   },
   "data": {
   "id": "the_fallen_shieldmaid",
-  "isOfficial": true,
   "mapId": "map_the_double_circle",
   "title": "The fallen Shieldmaid",
   "subtitle": "",
@@ -19,7 +18,8 @@
   "waypoints": [
     
   ],
-  "prerequisites": [],
+  "prerequisites": ["portals"],
+  "isOfficial": true,
   "author": "Julian Egner",
   "spawnGroups": [
     {"turnOffset": 1, "spawns": [{"attackerType": "FALLEN_SHIELDMAIDEN_FREYA", "count": 1, "level": 1, "spawnPoint": {"x": 7, "y": 20}, "unitId": "Fallen Shieldmaiden Freya", "firstIterationOnly": true}]},

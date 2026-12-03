@@ -1,7 +1,8 @@
 {
   "metadata": {
     "program": "Defender of Egril",
-    "type": "level"
+    "type": "level",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)"
   },
   "data": {
   "id": "hold_the_gate",
@@ -52,7 +53,7 @@
   "waypoints": [
     
   ],
-  "prerequisites": ["welcome_to_defender_of_egril"],
+  "prerequisites": ["the_winding_path"],
   "waaghEnabled": true,
   "isOfficial": true,
   "author": "Julian Egner",

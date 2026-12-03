@@ -6,7 +6,6 @@
   },
   "data": {
   "id": "the_mountain_rift",
-  "isOfficial": true,
   "mapId": "map_in_the_mountains",
   "title": "The Mountain Rift",
   "subtitle": "",
@@ -19,7 +18,8 @@
   "waypoints": [
     
   ],
-  "prerequisites": [],
+  "prerequisites": ["maelstrom"],
+  "isOfficial": true,
   "author": "Julian Egner",
   "spawnGroups": [
     {"turnOffset": 1, "spawns": [{"attackerType": "ZYTHAR_THE_RIFTCALLER", "count": 1, "level": 1, "spawnPoint": {"x": 3, "y": 4}, "unitId": "Zythar the Riftcaller", "firstIterationOnly": true}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}]},

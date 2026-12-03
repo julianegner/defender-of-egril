@@ -6,7 +6,6 @@
   },
   "data": {
   "id": "islands_fall_dry",
-  "isOfficial": true,
   "mapId": "map_laguna_islands",
   "title": "Islands fall dry",
   "subtitle": "",
@@ -19,7 +18,8 @@
   "waypoints": [
     
   ],
-  "prerequisites": [],
+  "prerequisites": ["the_pirates_are_coming"],
+  "isOfficial": true,
   "author": "Julian Egner",
   "events": [
     {"id": "event_1", "condition": {"type": "TURN_START", "fromTurn": 10, "threshold": 0}, "actions": [{"type": "APPLY_TILE_ZONE", "amount": 50, "zoneId": "zone_1"}], "messageKey": "event_msg_low_tide", "messageFrame": "tides", "repeatable": false},

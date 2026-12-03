@@ -6,22 +6,22 @@
   },
   "data": {
   "id": "shadows_over_the_path",
-  "isOfficial": true,
   "mapId": "map_the_dark_path",
   "title": "Shadows over the Path",
   "subtitle": "",
   "startCoins": 100,
   "startHealthPoints": 10,
   "enemySpawns": [
-
+    
   ],
   "availableTowers": ["SPIKE_TOWER", "SPEAR_TOWER", "BOW_TOWER", "WIZARD_TOWER", "ALCHEMY_TOWER", "BALLISTA_TOWER"],
   "waypoints": [
-
+    
   ],
-  "prerequisites": [],
+  "prerequisites": ["the_labyrinth"],
   "connectedToPreviousLevel": true,
   "autoTowerBase": true,
+  "isOfficial": true,
   "author": "jegner",
   "events": [
     {"id": "event_1", "condition": {"type": "TURN_START", "fromTurn": 3, "threshold": 0}, "actions": [{"type": "APPLY_TILE_ZONE", "amount": 50, "zoneId": "zone_1"}], "repeatable": false}

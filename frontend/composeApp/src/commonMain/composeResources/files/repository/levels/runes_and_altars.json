@@ -6,7 +6,6 @@
   },
   "data": {
   "id": "runes_and_altars",
-  "isOfficial": true,
   "mapId": "map_the_altars",
   "title": "Runes and Altars",
   "subtitle": "",
@@ -19,7 +18,8 @@
   "waypoints": [
     
   ],
-  "prerequisites": [],
+  "prerequisites": ["the_rush"],
+  "isOfficial": true,
   "author": "Julian Egner",
   "events": [
     {"id": "event_1", "condition": {"type": "ALTARS_ACTIVATED", "fromTurn": 0, "threshold": 12}, "actions": [{"type": "STOP_SPAWN_LOOP", "amount": 50, "spawnLoopId": "loop_1"}], "messageKey": "event_msg_rune_network_taken_over", "messageFrame": "vaelen", "repeatable": false},
