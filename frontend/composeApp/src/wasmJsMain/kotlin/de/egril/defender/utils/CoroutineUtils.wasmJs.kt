@@ -6,6 +6,7 @@ package de.egril.defender.utils
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.promise
+import kotlin.js.JsAny
 
 @Suppress("ktlint:standard:class-naming")
 external object console {
@@ -26,13 +27,13 @@ external object console {
 @OptIn(DelicateCoroutinesApi::class)
 actual fun <T> runBlockingCompat(block: suspend () -> T): T {
     // Start the async operation but don't wait for it
-    GlobalScope.promise {
+    GlobalScope.promise<JsAny?> {
         try {
             block()
         } catch (e: Throwable) {
             console.error("Error in runBlockingCompat: ${e.message}")
-            null
         }
+        null
     }
 
     // Return a safe default value

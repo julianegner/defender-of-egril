@@ -413,6 +413,7 @@ if (configureAndroid) {
     extensions.configure<ApplicationExtension> {
         namespace = "de.egril.defender"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdkMinor = 1
 
         defaultConfig {
             applicationId = "de.egril.defender"
