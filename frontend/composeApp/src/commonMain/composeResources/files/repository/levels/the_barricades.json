@@ -21,7 +21,6 @@
   ],
   "prerequisites": [],
   "autoTowerBase": true,
-  "isSandbox": true,
   "isOfficial": true,
   "author": "Julian Egner",
   "initialData": {
