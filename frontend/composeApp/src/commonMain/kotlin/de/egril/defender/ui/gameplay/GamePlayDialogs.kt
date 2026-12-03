@@ -102,7 +102,7 @@ internal fun GamePlayDialogs(
 ) {
     if (showDigOutcomeDialog && currentDigOutcome != null) {
         DigOutcomeDialog(
-            outcome = currentDigOutcome!!,
+            outcome = currentDigOutcome,
             onDismiss = { onShowDigOutcomeDialogChange(false) },
             onResetSelections = {
                 onSelectedDefenderTypeChange(null)
@@ -130,7 +130,7 @@ internal fun GamePlayDialogs(
             saveCommentInput = saveCommentInput,
             onSaveCommentChange = { onSaveCommentInputChange(it) },
             onSave = { comment ->
-                onSaveGame(comment)
+                onSaveGame(comment).let { }
                 onShowSaveDialogChange(false)
                 onSaveCommentInputChange("")
                 onShowSaveConfirmationChange(true)
@@ -199,7 +199,7 @@ internal fun GamePlayDialogs(
             title = stringResource(Res.string.remove_barricade_title),
             message = stringResource(Res.string.remove_barricade_message),
             onConfirm = {
-                val actualRefund = onRemoveBarricade?.invoke(barricadeToRemove!!) ?: 0
+                val actualRefund = onRemoveBarricade?.invoke(barricadeToRemove) ?: 0
                 if (actualRefund > 0) {
                     // Add coins back to player (should be 0 for barricades without towers)
                     gameState.coins.value += actualRefund
@@ -265,7 +265,7 @@ internal fun GamePlayDialogs(
                     Button(
                         onClick = {
                             if (isUndo) {
-                                onUndoTower(defender.id)
+                                onUndoTower(defender.id).let { }
                             } else if (onSellTower(defender.id)) {
                                 onSelectedDefenderTypeChange(null)
                                 onSelectedDefenderIdChange(null)
@@ -304,7 +304,7 @@ internal fun GamePlayDialogs(
         UnsavedChangesDialog(
             onSaveAndExit = {
                 // Save the game first
-                onSaveGame(null)
+                onSaveGame(null).let { }
                 onShowUnsavedChangesDialogChange(false)
                 // Then navigate back to map
                 onBackToMap()

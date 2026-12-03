@@ -411,7 +411,7 @@ internal actual fun performPlatformLogoutBackchannel() {
                 conn.readTimeout = TOKEN_HTTP_TIMEOUT_MS
                 conn.outputStream.use { it.write(body.toByteArray()) }
                 try {
-                    conn.inputStream.use { it.readBytes() }
+                    conn.inputStream.use { it.readBytes() }.let { }
                 } catch (e: Exception) {
                     println("IAM: backchannel logout – could not read response: ${e.message}")
                 }

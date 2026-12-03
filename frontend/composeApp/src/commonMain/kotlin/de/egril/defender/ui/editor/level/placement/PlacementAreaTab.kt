@@ -188,7 +188,7 @@ fun PlacementAreaTab(
             ) {
                 Text(stringResource(Res.string.placement_area_clear))
             }
-            val buildable = map?.let { buildableTiles(it) }.orEmpty()
+            val buildable = buildableTiles(map).orEmpty()
             Button(
                 onClick = {
                     onInitialDataChange(initialData.copy(placementAreas = (areaSet + buildable).toList()))

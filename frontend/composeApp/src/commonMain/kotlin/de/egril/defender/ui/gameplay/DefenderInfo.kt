@@ -324,7 +324,7 @@ fun DefenderInfo(
                         }
                         if (isPlayerTurn && onActivateAltar != null) {
                             Button(
-                                onClick = { onActivateAltar(defender.id) },
+                                onClick = { onActivateAltar(defender.id).let { } },
                                 enabled = gameState.canActivateAltar(defender),
                                 modifier = Modifier.width(220.dp).height(buttonHeight),
                             ) {
@@ -431,7 +431,7 @@ fun DefenderInfo(
                         ) {
                             TooltipWrapper(text = stringResource(Res.string.altar_conversion_info)) {
                                 Button(
-                                    onClick = { onSanctifyDefender(defender.id) },
+                                    onClick = { onSanctifyDefender(defender.id).let { } },
                                     enabled = gameState.canSanctifyDefender(defender),
                                     modifier = Modifier.height(buttonHeight),
                                 ) {
@@ -525,10 +525,10 @@ fun DefenderInfo(
                                     selectedTargetId = selectedTargetId,
                                     selectedTargetPosition = selectedTargetPosition,
                                     onDefenderAttack = { defenderId, targetId ->
-                                        onDefenderAttack(defenderId, targetId)
+                                        onDefenderAttack(defenderId, targetId).let { }
                                     },
                                     onDefenderAttackPosition = { defenderId, targetPos ->
-                                        onDefenderAttackPosition(defenderId, targetPos)
+                                        onDefenderAttackPosition(defenderId, targetPos).let { }
                                     },
                                     modifier =
                                         Modifier

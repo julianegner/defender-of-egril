@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.common.AppSlider
 import de.egril.defender.ui.common.SelectableText
 import de.egril.defender.ui.icon.SpeakerHighIcon
 import de.egril.defender.ui.icon.SpeakerLowIcon
@@ -125,7 +126,7 @@ internal fun SoundTabContent(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     SpeakerLowIcon(size = 20.dp)
-                    Slider(
+                    AppSlider(
                         value = AppSettings.soundVolume.value,
                         onValueChange = { volume ->
                             AppSettings.saveSoundVolume(volume)
@@ -232,7 +233,7 @@ internal fun SoundTabContent(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 SpeakerLowIcon(size = 20.dp)
-                                Slider(
+                                AppSlider(
                                     value = AppSettings.effectsVolume.value,
                                     onValueChange = { volume ->
                                         AppSettings.saveEffectsVolume(volume)

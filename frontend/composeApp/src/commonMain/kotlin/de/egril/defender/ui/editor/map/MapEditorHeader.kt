@@ -22,6 +22,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.EditorMap
 import de.egril.defender.editor.TileType
+import de.egril.defender.ui.common.AppSlider
 import de.egril.defender.ui.TooltipWrapper
 import de.egril.defender.ui.editor.localizedText
 import de.egril.defender.ui.icon.CrosshairIcon
@@ -447,7 +448,7 @@ private fun ExpandedMapEditorHeader(
                             text = stringResource(Res.string.map_background_image_opacity),
                             style = MaterialTheme.typography.bodySmall,
                         )
-                        Slider(
+                        AppSlider(
                             value = mapOverlayAlpha,
                             onValueChange = onMapOverlayAlphaChange,
                             valueRange = 0.1f..1.0f,

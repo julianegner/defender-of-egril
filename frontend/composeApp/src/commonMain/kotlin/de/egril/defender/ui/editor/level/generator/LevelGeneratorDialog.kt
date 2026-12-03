@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.EditorMap
 import de.egril.defender.model.AttackerType
+import de.egril.defender.ui.common.AppSlider
 import de.egril.defender.ui.getLocalizedDescription
 import de.egril.defender.ui.getLocalizedName
 import defender_of_egril.composeapp.generated.resources.*
@@ -429,7 +430,7 @@ internal fun LevelGeneratorDialog(
                         text = "${stringResource(Res.string.level_generator_winding_factor)}: ${(pathWindingFactor * 100).roundToInt()}%",
                         style = MaterialTheme.typography.bodySmall,
                     )
-                    Slider(
+                    AppSlider(
                         value = pathWindingFactor,
                         onValueChange = { pathWindingFactor = it },
                         valueRange = 0f..1f,
@@ -438,7 +439,7 @@ internal fun LevelGeneratorDialog(
                         text = "${stringResource(Res.string.level_generator_water_level)}: ${(waterLevel * 100).roundToInt()}%",
                         style = MaterialTheme.typography.bodySmall,
                     )
-                    Slider(
+                    AppSlider(
                         value = waterLevel,
                         onValueChange = { waterLevel = it },
                         valueRange = 0f..1f,

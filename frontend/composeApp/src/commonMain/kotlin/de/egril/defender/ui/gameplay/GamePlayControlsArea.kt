@@ -288,7 +288,7 @@ internal fun ColumnScope.GamePlayControlsArea(
                                     selectedDefenderType = it
                                     selectedSupportObject = null
                                 },
-                                onUpgradeDefender = { onUpgradeDefender(it) },
+                                onUpgradeDefender = { onUpgradeDefender(it).let { } },
                                 onSanctifyDefender = onSanctifyDefender,
                                 onActivateAltar = onActivateAltar,
                                 onUndoTower = { defenderId ->
@@ -336,7 +336,7 @@ internal fun ColumnScope.GamePlayControlsArea(
                                 onBarricadeAction = handleBarricadeAction,
                                 selectedBarricadeAction = selectedBarricadeAction,
                                 onRemoveBarricade = { pos ->
-                                    onRemoveBarricade?.invoke(pos)
+                                    onRemoveBarricade?.invoke(pos)?.let { }
                                     selectedBarricadePosition = null
                                 },
                                 uiScale = uiScale,
@@ -364,7 +364,7 @@ internal fun ColumnScope.GamePlayControlsArea(
                                     selectedDefenderType = it
                                     selectedSupportObject = null
                                 },
-                                onUpgradeDefender = { onUpgradeDefender(it) },
+                                onUpgradeDefender = { onUpgradeDefender(it).let { } },
                                 onSanctifyDefender = onSanctifyDefender,
                                 onActivateAltar = onActivateAltar,
                                 onUndoTower = { defenderId ->
@@ -444,7 +444,7 @@ internal fun ColumnScope.GamePlayControlsArea(
                                 onBarricadeAction = handleBarricadeAction,
                                 selectedBarricadeAction = selectedBarricadeAction,
                                 onRemoveBarricade = { pos ->
-                                    onRemoveBarricade?.invoke(pos)
+                                    onRemoveBarricade?.invoke(pos)?.let { }
                                     selectedBarricadePosition = null
                                 },
                                 uiScale = uiScale,

@@ -58,7 +58,7 @@ internal fun rememberWorldMapAssetsReady(): State<Boolean> =
                 .filterNot { it in loadedWorldMapAssetPaths }
                 .map { path ->
                     async {
-                        runCatching { Res.readBytes(path) }
+                        try { Res.readBytes(path) } catch (_: Throwable) {}
                         loadedWorldMapAssetPaths.add(path)
                     }
                 }.awaitAll()
