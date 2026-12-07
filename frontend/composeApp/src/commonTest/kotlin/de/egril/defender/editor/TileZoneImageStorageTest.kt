@@ -3,6 +3,7 @@ package de.egril.defender.editor
 import de.egril.defender.model.Position
 import de.egril.defender.model.TileZone
 import de.egril.defender.ui.MapImageProvider
+import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -146,7 +147,8 @@ class TileZoneImageStorageTest {
     }
 
     @Test
-    fun downloadedCommunityMapSavesBaseAndZoneImagesBeforePlay() {
+    fun downloadedCommunityMapSavesBaseAndZoneImagesBeforePlay() =
+        runTest {
         val zone = TileZone(id = "flood", tiles = mapOf(Position(2, 2) to TileType.RIVER))
         val map =
             EditorMap(

@@ -25,8 +25,6 @@ object RepositoryLoader {
      */
     const val WORLDMAP_REPO_BASELINE_FILE = "gamedata/worldmap_repo_baseline.json"
     private const val OFFICIAL_WORLDMAP_FILE = "gamedata/official/worldmap.json"
-    private const val FNV1A_64_OFFSET_BASIS = 1469598103934665603UL
-    private const val FNV1A_64_PRIME = 1099511628211UL
 
     private suspend fun readRepositoryBytes(path: String): ByteArray =
         try {
@@ -49,20 +47,6 @@ object RepositoryLoader {
         } catch (_: Exception) {
             null
         }
-
-    private suspend fun copyBundledTileZoneImages(
-        storage: FileStorage,
-        map: EditorMap,
-    ) {
-        map.tileZones.indices.forEach { index ->
-            val name =
-                de.egril.defender.ui.MapImageProvider
-                    .tileZoneImageFileName(map.id, index)
-            readRepositoryBytesOrNull("maps/$name")?.let { image ->
-                storage.writeBinaryFile("gamedata/official/maps/$name", image)
-            }
-        }
-    }
 
     private suspend fun loadRepositoryTemplateIds(path: String): List<String> {
         val bytes = readRepositoryBytesOrNull(path) ?: return emptyList()
@@ -106,113 +90,10 @@ object RepositoryLoader {
     }
 
     /**
-     * Builds a stable repository fingerprint using FNV-1a over each file path and file payload.
-     * Zero and 0xFF separator bytes are inserted between the path, payload, and file boundary so
-     * different path/content combinations cannot collapse into the same byte stream. 0xFF is used
-     * for the file boundary because UTF-8 path bytes cannot contain it, which keeps boundaries
-     * unambiguous even when file contents contain arbitrary binary data.
+     * Fingerprint of all bundled repository files. Computed at build time (see RepositoryManifest),
+     * so startup does not read the map images to detect repository changes.
      */
-    private class RepositoryFingerprintBuilder {
-        private var hash = FNV1A_64_OFFSET_BASIS
-
-        fun addFile(
-            path: String,
-            bytes: ByteArray,
-        ) {
-            update(path.encodeToByteArray())
-            update(byteArrayOf(0))
-            update(bytes)
-            update(byteArrayOf(0xFF.toByte()))
-        }
-
-        /** Returns the 64-bit FNV-1a hash as a zero-padded 16-character hexadecimal string. */
-        fun build(): String = hash.toString(16).padStart(16, '0')
-
-        private fun update(bytes: ByteArray) {
-            for (byte in bytes) {
-                hash = (hash xor byte.toUByte().toULong()) * FNV1A_64_PRIME
-            }
-        }
-    }
-
-    suspend fun loadFingerprint(): String? {
-        return try {
-            // Keep this file order stable so identical repository content always produces the same
-            // fingerprint across app launches and updates.
-            val sequenceBytes = readRepositoryBytes("sequence.json")
-            val sequence =
-                EditorJsonSerializer.deserializeSequence(sequenceBytes.decodeToString()) ?: run {
-                    if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {
-                        println("Could not deserialize repository sequence while building fingerprint")
-                    }
-                    return null
-                }
-            val builder = RepositoryFingerprintBuilder()
-            builder.addFile("sequence.json", sequenceBytes)
-
-            readRepositoryBytesOrNull("version.txt")?.let { builder.addFile("version.txt", it) }
-            readRepositoryBytesOrNull("dragon_names.json")?.let { builder.addFile("dragon_names.json", it) }
-            readRepositoryBytesOrNull("worldmap.json")?.let { builder.addFile("worldmap.json", it) }
-            readRepositoryBytesOrNull("editor/map_templates_index.json")?.let { builder.addFile("editor/map_templates_index.json", it) }
-            readRepositoryBytesOrNull("editor/spawn_templates_index.json")?.let { builder.addFile("editor/spawn_templates_index.json", it) }
-
-            val levelIds = getRepositoryLevelIds(sequence)
-            val mapIds = linkedSetOf<String>()
-            val eventImageFiles = linkedSetOf<String>()
-            for (levelId in levelIds) {
-                val levelPath = "levels/$levelId.json"
-                val levelBytes = readRepositoryBytes(levelPath)
-                builder.addFile(levelPath, levelBytes)
-                val level =
-                    EditorJsonSerializer.deserializeLevel(levelBytes.decodeToString()) ?: run {
-                        if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {
-                            println("Could not deserialize repository level $levelId while building fingerprint")
-                        }
-                        return null
-                    }
-                mapIds.add(level.mapId)
-                level.events.events
-                    .flatMap { it.allActions() }
-                    .filter { it.type == de.egril.defender.model.EventActionType.SHOW_MAP_IMAGE }
-                    .mapNotNull { it.mapImage }
-                    .filter { it.isValid() }
-                    .forEach { eventImageFiles.add(it.fileName) }
-            }
-
-            for (fileName in eventImageFiles.sorted()) {
-                readRepositoryBytesOrNull("levels/$fileName")?.let { builder.addFile("levels/$fileName", it) }
-            }
-            for (mapId in mapIds.sorted()) { // Sorting keeps the fingerprint stable across launches.
-                val mapPath = "maps/$mapId.json"
-                val mapBytes = readRepositoryBytes(mapPath)
-                builder.addFile(mapPath, mapBytes)
-                readRepositoryBytesOrNull("maps/$mapId.png")?.let { builder.addFile("maps/$mapId.png", it) }
-                val bundledMap = EditorJsonSerializer.deserializeMap(mapBytes.decodeToString())
-                bundledMap?.tileZones?.indices?.forEach { index ->
-                    val file =
-                        de.egril.defender.ui.MapImageProvider
-                            .tileZoneImageFileName(mapId, index)
-                    readRepositoryBytesOrNull("maps/$file")?.let { builder.addFile("maps/$file", it) }
-                }
-            }
-
-            for (templateId in loadRepositoryTemplateIds("editor/map_templates_index.json").sorted()) {
-                val path = "editor/map-templates/$templateId.json"
-                readRepositoryBytesOrNull(path)?.let { builder.addFile(path, it) }
-            }
-            for (templateId in loadRepositoryTemplateIds("editor/spawn_templates_index.json").sorted()) {
-                val path = "editor/spawn-templates/$templateId.json"
-                readRepositoryBytesOrNull(path)?.let { builder.addFile(path, it) }
-            }
-
-            builder.build()
-        } catch (e: Exception) {
-            if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {
-                println("Could not load repository fingerprint: ${e.message}")
-            }
-            null
-        }
-    }
+    suspend fun loadFingerprint(): String? = RepositoryManifest.FINGERPRINT.ifEmpty { null }
 
     /**
      * Check if repository files exist in resources
@@ -527,17 +408,6 @@ object RepositoryLoader {
                     if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {
                         println("Loaded and saved official map: $mapId")
                     }
-                    // Also copy the map image PNG if available
-                    try {
-                        val pngBytes = readRepositoryBytes("maps/$mapId.png")
-                        storage.writeBinaryFile("gamedata/official/maps/$mapId.png", pngBytes)
-                        if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {
-                            println("Loaded and saved official map image: $mapId.png")
-                        }
-                    } catch (e: Exception) {
-                        // PNG might not exist, that's OK
-                    }
-                    copyBundledTileZoneImages(storage, officialMap)
                     mapCount++
                 } else {
                     if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {
@@ -719,13 +589,6 @@ object RepositoryLoader {
                         "gamedata/official/maps/$priorityMapId.json",
                         EditorJsonSerializer.serializeMap(officialMap),
                     )
-                    try {
-                        val pngBytes = readRepositoryBytes("maps/$priorityMapId.png")
-                        storage.writeBinaryFile("gamedata/official/maps/$priorityMapId.png", pngBytes)
-                    } catch (_: Exception) {
-                        // PNG might not exist, that's OK
-                    }
-                    copyBundledTileZoneImages(storage, officialMap)
                     if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {
                         println("Loaded and saved priority map: $priorityMapId")
                     }
@@ -781,16 +644,6 @@ object RepositoryLoader {
                         "gamedata/official/maps/$mapId.json",
                         EditorJsonSerializer.serializeMap(officialMap),
                     )
-                    try {
-                        val pngBytes = readRepositoryBytes("maps/$mapId.png")
-                        storage.writeBinaryFile("gamedata/official/maps/$mapId.png", pngBytes)
-                        if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {
-                            println("Loaded and saved official map image: $mapId.png")
-                        }
-                    } catch (_: Exception) {
-                        // PNG might not exist, that's OK
-                    }
-                    copyBundledTileZoneImages(storage, officialMap)
                     mapCount++
                     if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {
                         println("Loaded and saved official map: $mapId")
