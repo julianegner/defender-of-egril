@@ -28,7 +28,11 @@ class TileZoneImageStorageTest {
             text.remove(path)
         }
 
-        override fun listFiles(directory: String): List<String> = images.keys.filter { it.startsWith("$directory/") }.map { it.removePrefix("$directory/") }
+        override fun listFiles(directory: String): List<String> =
+            images.keys
+                .filter {
+                    it.startsWith("$directory/")
+                }.map { it.removePrefix("$directory/") }
 
         override fun fileExists(path: String): Boolean = path in images || path in text
 
@@ -149,40 +153,40 @@ class TileZoneImageStorageTest {
     @Test
     fun downloadedCommunityMapSavesBaseAndZoneImagesBeforePlay() =
         runTest {
-        val zone = TileZone(id = "flood", tiles = mapOf(Position(2, 2) to TileType.RIVER))
-        val map =
-            EditorMap(
-                id = "downloaded_zone_map",
-                width = 5,
-                height = 5,
-                tiles = (0..4).flatMap { y -> (0..4).map { x -> "$x,$y" to TileType.PATH } }.toMap(),
-                tileZones = listOf(zone),
-            )
-        val storage = MemoryStorage()
+            val zone = TileZone(id = "flood", tiles = mapOf(Position(2, 2) to TileType.RIVER))
+            val map =
+                EditorMap(
+                    id = "downloaded_zone_map",
+                    width = 5,
+                    height = 5,
+                    tiles = (0..4).flatMap { y -> (0..4).map { x -> "$x,$y" to TileType.PATH } }.toMap(),
+                    tileZones = listOf(zone),
+                )
+            val storage = MemoryStorage()
 
-        EditorStorage.saveCommunityMap(map, "author", "level_map_alias", storage)
+            EditorStorage.saveCommunityMap(map, "author", "level_map_alias", storage)
 
-        for (id in listOf(map.id, "level_map_alias")) {
-            assertTrue("gamedata/community/maps/$id.json" in storage.text)
-            assertTrue("gamedata/community/maps/$id.png" in storage.images)
-            assertTrue("gamedata/community/maps/${MapImageProvider.tileZoneImageFileName(id, 0)}" in storage.images)
-        }
+            for (id in listOf(map.id, "level_map_alias")) {
+                assertTrue("gamedata/community/maps/$id.json" in storage.text)
+                assertTrue("gamedata/community/maps/$id.png" in storage.images)
+                assertTrue("gamedata/community/maps/${MapImageProvider.tileZoneImageFileName(id, 0)}" in storage.images)
+            }
 
-        val source = map.copy(isCommunity = true)
-        val copied = source.copy(id = "copied_community_zone_map", isCommunity = false)
-        EditorStorage.copyMap(source, copied, storage)
-        assertTrue(
-            storage.images.getValue("gamedata/user/maps/${copied.id}.png").contentEquals(
-                storage.images.getValue("gamedata/community/maps/${map.id}.png"),
-            ),
-        )
-        assertTrue(
-            storage.images
-                .getValue(
-                    "gamedata/user/maps/${MapImageProvider.tileZoneImageFileName(copied.id, 0)}",
-                ).contentEquals(
-                    storage.images.getValue("gamedata/community/maps/${MapImageProvider.tileZoneImageFileName(map.id, 0)}"),
+            val source = map.copy(isCommunity = true)
+            val copied = source.copy(id = "copied_community_zone_map", isCommunity = false)
+            EditorStorage.copyMap(source, copied, storage)
+            assertTrue(
+                storage.images.getValue("gamedata/user/maps/${copied.id}.png").contentEquals(
+                    storage.images.getValue("gamedata/community/maps/${map.id}.png"),
                 ),
-        )
-    }
+            )
+            assertTrue(
+                storage.images
+                    .getValue(
+                        "gamedata/user/maps/${MapImageProvider.tileZoneImageFileName(copied.id, 0)}",
+                    ).contentEquals(
+                        storage.images.getValue("gamedata/community/maps/${MapImageProvider.tileZoneImageFileName(map.id, 0)}"),
+                    ),
+            )
+        }
 }

@@ -22,8 +22,7 @@ class RepositoryImageCacheTest {
 
         override fun readFile(path: String): String? = text[path]
 
-        override fun listFiles(directory: String): List<String> =
-            binary.keys.filter { it.startsWith("$directory/") }.map { it.removePrefix("$directory/") }
+        override fun listFiles(directory: String): List<String> = binary.keys.filter { it.startsWith("$directory/") }.map { it.removePrefix("$directory/") }
 
         override fun fileExists(path: String): Boolean = path in text || path in binary
 
@@ -82,7 +81,13 @@ class RepositoryImageCacheTest {
 
             assertTrue(RepositoryImageCache.isCurrent(storage, "maps/a.png", "hash-a"))
             assertTrue(RepositoryImageCache.isCurrent(storage, "maps/b.png", "hash-b"))
-            assertEquals(2, storage.text.getValue("gamedata/repository_image_hashes.txt").lines().size)
+            assertEquals(
+                2,
+                storage.text
+                    .getValue("gamedata/repository_image_hashes.txt")
+                    .lines()
+                    .size,
+            )
         }
 
     @Test

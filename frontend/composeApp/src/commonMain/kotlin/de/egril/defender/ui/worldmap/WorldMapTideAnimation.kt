@@ -57,24 +57,25 @@ fun WorldMapTideAnimation(modifier: Modifier = Modifier) {
     if (!AppSettings.enableWorldMapAnimations.value) return
 
     val infiniteTransition = rememberInfiniteTransition(label = "tide")
-    val shorelineVisibleSliceProgress = infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 0f,
-        animationSpec =
-            infiniteRepeatable(
-                animation =
-                    keyframes {
-                        durationMillis = TIDE_CYCLE_MILLIS
-                        0f at 0 using EaseInOut
-                        shorelineTideSliceResources.size.toFloat() at 12000 using EaseInOut
-                        shorelineTideSliceResources.size.toFloat() at 18000 using EaseInOut
-                        0f at 30000 using EaseInOut
-                        0f at TIDE_CYCLE_MILLIS
-                    },
-                repeatMode = RepeatMode.Restart,
-            ),
-        label = "shorelineVisibleSliceProgress",
-    )
+    val shorelineVisibleSliceProgress =
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 0f,
+            animationSpec =
+                infiniteRepeatable(
+                    animation =
+                        keyframes {
+                            durationMillis = TIDE_CYCLE_MILLIS
+                            0f at 0 using EaseInOut
+                            shorelineTideSliceResources.size.toFloat() at 12000 using EaseInOut
+                            shorelineTideSliceResources.size.toFloat() at 18000 using EaseInOut
+                            0f at 30000 using EaseInOut
+                            0f at TIDE_CYCLE_MILLIS
+                        },
+                    repeatMode = RepeatMode.Restart,
+                ),
+            label = "shorelineVisibleSliceProgress",
+        )
 
     Box(modifier = modifier) {
         TideBandLayer(
@@ -110,4 +111,7 @@ private fun TideBandLayer(
     }
 }
 
-private fun sliceAlpha(progress: Float, index: Int): Float = (progress - index).coerceIn(0f, 1f)
+private fun sliceAlpha(
+    progress: Float,
+    index: Int,
+): Float = (progress - index).coerceIn(0f, 1f)
