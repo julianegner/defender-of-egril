@@ -404,6 +404,10 @@ Add to `LevelData.createLevels()` with:
 
 ## Build and Test Commands
 
+### Warnings
+
+- **Fix compiler and test warnings directly**: When a compile or test run reports warnings in project code, fix them in the same change instead of leaving them for later. Do not suppress warnings with annotations or `@Suppress` unless the warning is a verified false positive, and explain that in the code comment.
+
 ### Building
 
 ```bash

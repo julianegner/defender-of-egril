@@ -211,7 +211,7 @@ fun EditorStorage.saveMap(
  * Copy a map, reusing the existing PNG image instead of regenerating it.
  * The copied map is always saved as a user map (isOfficial = false).
  */
-fun EditorStorage.copyMap(
+suspend fun EditorStorage.copyMap(
     sourceMap: EditorMap,
     copiedMap: EditorMap,
     storage: FileStorage = fileStorage,
@@ -230,8 +230,11 @@ fun EditorStorage.copyMap(
         return
     }
 
-    // Copy the PNG from the source map rather than regenerating it
-    val sourcePng = readMapImageBytes(sourceMap.id, sourceMap.isOfficial, sourceMap.isCommunity, storage)
+    // Copy the PNG from the source map rather than regenerating it. Official images are not stored
+    // up front, so they are loaded from the bundled repository on demand when missing from storage.
+    val sourcePng =
+        readMapImageBytes(sourceMap.id, sourceMap.isOfficial, sourceMap.isCommunity, storage)
+            ?: if (sourceMap.isOfficial) MapImageProvider.loadMapImageFileBytes("${sourceMap.id}.png") else null
     if (sourcePng != null) {
         storage.writeBinaryFile("$USER_MAPS_DIR/${validatedMap.id}.png", sourcePng)
         println("Copied map image from ${sourceMap.id} to ${validatedMap.id}")
@@ -241,7 +244,9 @@ fun EditorStorage.copyMap(
     }
     validatedMap.tileZones.forEachIndexed { index, _ ->
         val name = MapImageProvider.tileZoneImageFileName(sourceMap.id, index)
-        val image = readMapImageBytes(name.removeSuffix(".png"), sourceMap.isOfficial, sourceMap.isCommunity, storage)
+        val image =
+            readMapImageBytes(name.removeSuffix(".png"), sourceMap.isOfficial, sourceMap.isCommunity, storage)
+                ?: if (sourceMap.isOfficial) MapImageProvider.loadMapImageFileBytes(name) else null
         if (sourceMap.tileZones == validatedMap.tileZones && image != null) {
             storage.writeBinaryFile(
                 "$USER_MAPS_DIR/${MapImageProvider.tileZoneImageFileName(validatedMap.id, index)}",

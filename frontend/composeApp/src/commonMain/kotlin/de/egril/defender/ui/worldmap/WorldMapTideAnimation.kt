@@ -10,10 +10,12 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import de.egril.defender.ui.settings.AppSettings
 import defender_of_egril.composeapp.generated.resources.Res
@@ -55,24 +57,25 @@ fun WorldMapTideAnimation(modifier: Modifier = Modifier) {
     if (!AppSettings.enableWorldMapAnimations.value) return
 
     val infiniteTransition = rememberInfiniteTransition(label = "tide")
-    val shorelineVisibleSliceProgress by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 0f,
-        animationSpec =
-            infiniteRepeatable(
-                animation =
-                    keyframes {
-                        durationMillis = TIDE_CYCLE_MILLIS
-                        0f at 0 using EaseInOut
-                        shorelineTideSliceResources.size.toFloat() at 12000 using EaseInOut
-                        shorelineTideSliceResources.size.toFloat() at 18000 using EaseInOut
-                        0f at 30000 using EaseInOut
-                        0f at TIDE_CYCLE_MILLIS
-                    },
-                repeatMode = RepeatMode.Restart,
-            ),
-        label = "shorelineVisibleSliceProgress",
-    )
+    val shorelineVisibleSliceProgress =
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 0f,
+            animationSpec =
+                infiniteRepeatable(
+                    animation =
+                        keyframes {
+                            durationMillis = TIDE_CYCLE_MILLIS
+                            0f at 0 using EaseInOut
+                            shorelineTideSliceResources.size.toFloat() at 12000 using EaseInOut
+                            shorelineTideSliceResources.size.toFloat() at 18000 using EaseInOut
+                            0f at 30000 using EaseInOut
+                            0f at TIDE_CYCLE_MILLIS
+                        },
+                    repeatMode = RepeatMode.Restart,
+                ),
+            label = "shorelineVisibleSliceProgress",
+        )
 
     Box(modifier = modifier) {
         TideBandLayer(
@@ -83,23 +86,32 @@ fun WorldMapTideAnimation(modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * The progress state is read only inside the graphics layer and draw lambdas, so each frame
+ * re-runs drawing for the bands without recomposing the map tree.
+ */
 @Composable
 private fun TideBandLayer(
     resources: List<org.jetbrains.compose.resources.DrawableResource>,
-    visibleSliceProgress: Float,
+    visibleSliceProgress: State<Float>,
     colorFilter: ColorFilter? = null,
 ) {
     resources.forEachIndexed { index, resource ->
-        val sliceAlpha = (visibleSliceProgress - index).coerceIn(0f, 1f)
-        if (sliceAlpha > 0f) {
-            Image(
-                painter = painterResource(resource),
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit,
-                alpha = sliceAlpha,
-                colorFilter = colorFilter,
-            )
-        }
+        Image(
+            painter = painterResource(resource),
+            contentDescription = null,
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = sliceAlpha(visibleSliceProgress.value, index) }
+                    .drawWithContent { if (sliceAlpha(visibleSliceProgress.value, index) > 0f) drawContent() },
+            contentScale = ContentScale.Fit,
+            colorFilter = colorFilter,
+        )
     }
 }
+
+private fun sliceAlpha(
+    progress: Float,
+    index: Int,
+): Float = (progress - index).coerceIn(0f, 1f)

@@ -101,19 +101,21 @@ implementation falls back to / migrates from `localStorage`.
 
 ## Expected OPFS Structure After Sync
 
-After syncing repository content, OPFS should contain a `defender-of-egril/` tree like:
+After syncing repository content, OPFS contains only the JSON data up front. Map images are cached
+on first use (`gamedata/official/maps/{mapId}.png`) and recorded in `repository_image_hashes.txt`:
 
 ```text
 defender-of-egril/
   gamedata/
     official/
       maps/{mapId}.json
-      maps/{mapId}.png
+      maps/{mapId}.png        (only after the map was shown for the first time)
       levels/{levelId}.json
       sequence.json
       worldmap.json
     version.txt
     repository_fingerprint.txt
+    repository_image_hashes.txt
 ```
 
 ## Browser Console Verification

@@ -1,5 +1,6 @@
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import java.security.MessageDigest
 import java.util.Properties
 import org.gradle.api.tasks.testing.Test
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
@@ -54,6 +55,53 @@ val generateRepositoryImageCatalog = tasks.register("generateRepositoryImageCata
             |    val fileNames: List<String> = listOf(
             |$names
             |    )
+            |}
+            """.trimMargin(),
+        )
+    }
+}
+
+// Hashes every bundled repository file at build time. The runtime compares these hashes instead of
+// reading the map images at startup, and cached image copies are refreshed only when their hash changes.
+val repositoryManifestDir = layout.buildDirectory.dir("generated/source/repositoryManifest/commonMain/kotlin")
+val generateRepositoryManifest = tasks.register("generateRepositoryManifest") {
+    val repositoryDir = file("src/commonMain/composeResources/files/repository")
+    inputs.dir(repositoryDir).withPathSensitivity(org.gradle.api.tasks.PathSensitivity.RELATIVE)
+    outputs.dir(repositoryManifestDir)
+    doLast {
+        fun sha256(bytes: ByteArray): String =
+            MessageDigest
+                .getInstance("SHA-256")
+                .digest(bytes)
+                .joinToString("") { "%02x".format(it.toInt() and 0xFF) }
+
+        val hashes =
+            repositoryDir
+                .walkTopDown()
+                .filter { it.isFile }
+                .map { it.relativeTo(repositoryDir).invariantSeparatorsPath to sha256(it.readBytes()) }
+                .sortedBy { it.first }
+                .toList()
+        val fingerprint = sha256(hashes.joinToString("") { "${it.first} ${it.second}\n" }.toByteArray())
+        val entries =
+            hashes.joinToString(",\n") { (path, hash) ->
+                "        \"" + path.replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\" to \"$hash\""
+            }
+        val output = repositoryManifestDir.get().file("de/egril/defender/editor/RepositoryManifest.kt").asFile
+        output.parentFile.mkdirs()
+        output.writeText(
+            """
+            |package de.egril.defender.editor
+            |
+            |/** Generated at build time from composeResources/files/repository. Do not edit. */
+            |object RepositoryManifest {
+            |    /** SHA-256 of each bundled repository file, keyed by its path relative to files/repository/. */
+            |    val fileHashes: Map<String, String> = mapOf(
+            |$entries
+            |    )
+            |
+            |    /** Hash over all entries above; changes whenever any bundled repository file changes. */
+            |    const val FINGERPRINT = "$fingerprint"
             |}
             """.trimMargin(),
         )
@@ -369,6 +417,7 @@ kotlin {
         commonMain {
             kotlin.srcDir(buildConfigOutputDir)
             kotlin.srcDir(repositoryImageCatalogDir)
+            kotlin.srcDir(repositoryManifestDir)
             kotlin.srcDir(locationIconCatalogDir)
             kotlin.srcDirs(
                 File(
@@ -461,6 +510,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>> {
     dependsOn(generateWithImpressumConstant)
     dependsOn(generateOfficialEditModeConstant)
     dependsOn(generateRepositoryImageCatalog)
+    dependsOn(generateRepositoryManifest)
     dependsOn(generateLocationIconCatalog)
 }
 

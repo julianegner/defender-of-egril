@@ -370,10 +370,12 @@ fun MapEditorContent(
                                     isOfficial = false, // Copied maps are never official
                                 )
                             // Copy the existing PNG image instead of regenerating it
-                            EditorStorage.copyMap(map, copiedMap)
-                            maps.value = allMapsForEditor()
-                            selectedMapId = copyId
-                            editingMap = copiedMap
+                            coroutineScope.launch {
+                                EditorStorage.copyMap(map, copiedMap)
+                                maps.value = allMapsForEditor()
+                                selectedMapId = copyId
+                                editingMap = copiedMap
+                            }
                         },
                     )
                 }

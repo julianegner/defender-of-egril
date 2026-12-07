@@ -68,7 +68,19 @@ class SpawnDistributionTest {
     fun testAllLevelsHaveSpawns() {
         val levels = LevelData.createLevels()
 
-        for (level in levels) {
+        // Sandbox levels have no scripted spawns: the player spawns enemies manually
+        for (level in levels.filter { !it.isSandbox }) {
+            // Spawn-loop levels (issue #694) are driven by spawnGroups instead of the flat plan
+            val spawnGroups = level.spawnGroups
+            if (spawnGroups != null) {
+                val counts = spawnGroups.enemyCounts()
+                assertTrue(
+                    counts.endless || counts.counts.values.any { it > 0 },
+                    "Level ${level.id} should have spawns",
+                )
+                continue
+            }
+
             val spawnPlan = level.directSpawnPlan
             assertTrue(
                 spawnPlan != null && spawnPlan.isNotEmpty(),

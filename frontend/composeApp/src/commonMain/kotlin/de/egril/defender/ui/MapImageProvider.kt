@@ -9,6 +9,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
+import de.egril.defender.editor.RepositoryImageCache
+import de.egril.defender.editor.RepositoryManifest
 import de.egril.defender.editor.getFileStorage
 import de.egril.defender.editor.readPlatformRepositoryBytes
 import de.egril.defender.model.EventMapImage
@@ -49,6 +51,11 @@ object MapImageProvider {
         return loadImageBytes(fileName, "levels") ?: readPlatformRepositoryBytes("levels/$fileName")
     }
 
+    /**
+     * Resolves an image in the order official (current copy), user, community, bundled.
+     * Bundled official images are read only on demand and cached in storage; a stale cached copy is
+     * used only when the bundled file cannot be read (e.g. offline).
+     */
     private suspend fun loadImageBytes(
         fileName: String,
         directory: String = "maps",
@@ -59,23 +66,38 @@ object MapImageProvider {
             } catch (e: Exception) {
                 null
             }
+        val relativePath = "$directory/$fileName"
+        val bundledHash = RepositoryManifest.fileHashes[relativePath]
+        val cachedOfficial = storage?.let { RepositoryImageCache.readCached(it, relativePath) }
 
         if (storage != null) {
-            val officialBytes = storage.readBinaryFile("gamedata/official/$directory/$fileName")
-            if (officialBytes != null) return officialBytes
+            if (cachedOfficial != null && RepositoryImageCache.isCurrent(storage, relativePath, bundledHash)) {
+                return cachedOfficial
+            }
 
-            val userBytes = storage.readBinaryFile("gamedata/user/$directory/$fileName")
+            val userBytes = storage.readBinaryFile("gamedata/user/$relativePath")
             if (userBytes != null) return userBytes
 
-            val communityBytes = storage.readBinaryFile("gamedata/community/$directory/$fileName")
+            val communityBytes = storage.readBinaryFile("gamedata/community/$relativePath")
             if (communityBytes != null) return communityBytes
         }
 
-        return try {
-            Res.readBytes("files/repository/$directory/$fileName")
-        } catch (e: Exception) {
-            null
+        val bundledBytes =
+            try {
+                Res.readBytes("files/repository/$relativePath")
+            } catch (e: Exception) {
+                null
+            }
+        if (bundledBytes == null) return cachedOfficial
+
+        if (storage != null) {
+            try {
+                RepositoryImageCache.store(storage, relativePath, bundledHash, bundledBytes)
+            } catch (e: Exception) {
+                println("MapImageProvider: Could not cache $relativePath: ${e.message}")
+            }
         }
+        return bundledBytes
     }
 
     /**
