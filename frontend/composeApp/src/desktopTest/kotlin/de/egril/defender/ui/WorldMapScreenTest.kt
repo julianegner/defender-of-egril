@@ -13,7 +13,7 @@ import org.junit.Test
  * UI tests for the World Map screen.
  *
  * These tests verify that the World Map screen renders correctly
- * with different level states and captures screenshots for visual verification.
+ * with different level states.
  */
 class WorldMapScreenTest {
     @get:Rule
@@ -85,14 +85,6 @@ class WorldMapScreenTest {
             .onNodeWithText("Load", substring = true, ignoreCase = true)
             .assertExists()
             .assertHasClickAction()
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "world-map-screen",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test
@@ -122,14 +114,6 @@ class WorldMapScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot showing all locked levels
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "world-map-all-locked",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test
@@ -159,14 +143,6 @@ class WorldMapScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot showing all unlocked levels
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "world-map-all-unlocked",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test
@@ -196,14 +172,6 @@ class WorldMapScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot showing all won levels
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "world-map-all-won",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test

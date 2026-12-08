@@ -102,16 +102,7 @@ jobs:
           path: playwright-report/
           retention-days: 30
 
-      # 12. Upload test screenshots
-      - name: "📤 Upload test screenshots"
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-screenshots
-          path: frontend/test-screenshots/playwright/
-          retention-days: 30
-
-      # 13. Upload Playwright videos (if any)
+      # 12. Upload Playwright videos (if any)
       - name: "📤 Upload test videos"
         if: always()
         uses: actions/upload-artifact@v7
@@ -120,7 +111,7 @@ jobs:
           path: test-results/
           retention-days: 30
 
-      # 14. Comment on workflow run with summary
+      # 13. Comment on workflow run with summary
       - name: "📊 Test Summary"
         if: always()
         run: |
@@ -129,16 +120,9 @@ jobs:
             echo ""
             echo "Test artifacts have been uploaded:"
             echo "- **Playwright Report**: Interactive HTML report with test results"
-            echo "- **Screenshots**: Step-by-step screenshots from the game playthrough"
             echo "- **Videos**: Recordings of failed tests (if any)"
             echo ""
           } >> "$GITHUB_STEP_SUMMARY"
-
-          # Count screenshots
-          if [ -d "frontend/test-screenshots/playwright" ]; then
-            SCREENSHOT_COUNT=$(find frontend/test-screenshots/playwright -name "*.png" | wc -l)
-            echo "📸 **Screenshots captured**: $SCREENSHOT_COUNT" >> "$GITHUB_STEP_SUMMARY"
-          fi
 
           {
             echo ""

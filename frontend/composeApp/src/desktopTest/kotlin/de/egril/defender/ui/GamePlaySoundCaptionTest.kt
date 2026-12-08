@@ -63,10 +63,6 @@ class GamePlaySoundCaptionTest {
         }
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("gameplaySoundCaption").assertExists()
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule = composeTestRule,
-            filename = "gameplay-sound-caption",
-        )
     }
 
     @Test

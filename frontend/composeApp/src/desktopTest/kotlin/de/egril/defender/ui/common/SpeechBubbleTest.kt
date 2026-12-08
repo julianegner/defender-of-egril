@@ -20,11 +20,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
-import de.egril.defender.ui.ScreenshotTestUtils
 import org.junit.Rule
 import org.junit.Test
 
-class SpeechBubbleScreenshotTest {
+class SpeechBubbleTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
@@ -64,7 +63,6 @@ class SpeechBubbleScreenshotTest {
         composeTestRule.onNodeWithText("Pointer down").assertExists()
         composeTestRule.onNodeWithText("Pointer left").assertExists()
         composeTestRule.onNodeWithText("Pointer right").assertExists()
-        ScreenshotTestUtils.captureScreenshot(composeTestRule, "speech_bubble_light")
     }
 
     @Test
@@ -75,7 +73,6 @@ class SpeechBubbleScreenshotTest {
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().assertExists()
         composeTestRule.onNodeWithText("Pointer down").assertExists()
-        ScreenshotTestUtils.captureScreenshot(composeTestRule, "speech_bubble_dark")
     }
 
     @Test

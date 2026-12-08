@@ -3,7 +3,6 @@ package de.egril.defender.ui.infopage
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.hyperether.resources.stringResource
-import de.egril.defender.ui.ScreenshotTestUtils
 import defender_of_egril.composeapp.generated.resources.Res
 import defender_of_egril.composeapp.generated.resources.info_tab_streamer_info
 import defender_of_egril.composeapp.generated.resources.streamer_info_notice_text
@@ -15,7 +14,7 @@ class InfoPageScreenTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun infoPageRendersAndCapturesScreenshot() {
+    fun infoPageRenders() {
         composeTestRule.setContent {
             InfoPageScreen(
                 onBack = {},
@@ -23,13 +22,6 @@ class InfoPageScreenTest {
         }
 
         composeTestRule.waitForIdle()
-
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "info-page-screen",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test

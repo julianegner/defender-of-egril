@@ -9,7 +9,7 @@ Defender of Egril now includes automated UI tests using Playwright that test the
 The Playwright UI tests serve several purposes:
 
 1. **Automated Game Testing**: Verify that the game works end-to-end in a real browser environment
-2. **Visual Documentation**: Capture screenshots at each step of gameplay for debugging and documentation
+2. **Visual Documentation**: Capture detailed game state at each step for debugging and documentation
 3. **Regression Prevention**: Detect UI and gameplay issues before they reach production
 4. **Cross-Browser Verification**: Test the game in different browsers (currently Chromium)
 
@@ -26,8 +26,7 @@ The test suite:
    - Builds bow towers at strategic locations
    - Attacks enemies each turn
    - Advances through turns until the level is complete
-5. **Captures screenshots** at each step for visual verification
-6. **Reports results** and uploads artifacts to GitHub
+5. **Reports results** and uploads artifacts to GitHub
 
 ## Running Tests
 
@@ -93,7 +92,6 @@ The tests can be run via GitHub Actions with manual triggering:
 3. **Click "Run workflow"** button
 4. **Wait for the workflow to complete** (typically 10-15 minutes)
 5. **Download artifacts**:
-   - `test-screenshots`: All screenshots captured during the test
    - `playwright-report`: Interactive HTML report with test results
    - `test-videos`: Video recordings of failed tests (if any)
 
@@ -109,7 +107,7 @@ The configuration file defines:
 - Web server: Automatic startup of the WASM development server
 - Browsers: Chromium (can be extended to Firefox and WebKit)
 - Reporters: HTML report and console list
-- Screenshot/video settings: Capture on failure
+- Video settings: Capture on failure
 
 ### Test Suite (`tests/game.spec.ts`)
 
@@ -128,8 +126,7 @@ This test plays through the entire tutorial level:
    - Select each tower
    - Attack enemies in range
    - Advance to the next turn
-7. **Capture screenshots**: Take a screenshot after each major action
-8. **Complete level**: Continue until victory or defeat
+7. **Complete level**: Continue until victory or defeat
 
 #### Test 2: Error Detection
 
@@ -139,24 +136,6 @@ This test monitors for JavaScript errors during game load:
 2. Load the game
 3. Wait for initialization
 4. Report any errors detected
-
-### Screenshot Organization
-
-Screenshots are saved to `test-screenshots/playwright/` with sequential numbering:
-
-- `001_initial_load.png` - Initial page load
-- `002_game_loaded.png` - Game fully loaded
-- `003_clicked_start_game.png` - After clicking "Start Game"
-- `004_selected_tutorial_level.png` - Tutorial level selected
-- `005_tutorial_level_started.png` - Level started
-- `006_built_bow_tower_1.png` - First tower built
-- `007_built_bow_tower_2.png` - Second tower built
-- `008_built_bow_tower_3.png` - Third tower built
-- `009_battle_started.png` - Battle phase begins
-- `010_turn_1_start.png` - Start of turn 1
-- `011_turn_1_after_attacks.png` - After attacks in turn 1
-- `...` - Continues for each turn
-- `XXX_game_complete.png` - Final screenshot
 
 ## Canvas-Based UI Challenges
 
@@ -184,7 +163,7 @@ The test uses these approximate positions (as percentages of canvas dimensions):
 - **No text detection**: Can't search for specific text on canvas
 - **Approximate positions**: UI element positions must be estimated
 - **No element state**: Can't check if buttons are enabled/disabled directly
-- **Visual verification**: Requires manual review of screenshots to confirm correct behavior
+- **Visual verification**: Requires manual review of the HTML report and videos to confirm correct behavior
 
 ## Improving Test Reliability
 
@@ -192,7 +171,7 @@ The test uses these approximate positions (as percentages of canvas dimensions):
 
 If tests fail to click the correct elements:
 
-1. **Review screenshots**: Check where clicks are landing
+1. **Review videos**: Check where clicks are landing
 2. **Adjust positions**: Update the position percentages in `game.spec.ts`
 3. **Add delays**: Increase `waitForTimeout` values if UI isn't ready
 
@@ -206,13 +185,6 @@ For more robust tests, consider:
 
 ## Artifacts and Output
 
-### Test Screenshots
-
-- **Location**: `test-screenshots/playwright/`
-- **Format**: PNG images
-- **Naming**: Sequential numbering with descriptive names
-- **Usage**: Visual verification of test execution
-
 ### Playwright Report
 
 - **Location**: `playwright-report/`
@@ -220,7 +192,7 @@ For more robust tests, consider:
 - **Contents**:
   - Test results (passed/failed)
   - Execution timeline
-  - Screenshots and videos
+  - Videos
   - Error messages and stack traces
   - Performance metrics
 
@@ -246,7 +218,7 @@ For more robust tests, consider:
 
 ### Tests Click Wrong Elements
 
-**Symptoms**: Screenshots show clicks in wrong locations
+**Symptoms**: Clicks land in wrong locations
 
 **Solutions**:
 
@@ -255,13 +227,13 @@ For more robust tests, consider:
 - Add more delays between actions
 - Test in headed mode to see the browser
 
-### Screenshots Are Missing
+### Video Recordings Are Missing
 
-**Symptoms**: Artifacts don't contain expected screenshots
+**Symptoms**: Artifacts don't contain expected videos
 
 **Solutions**:
 
-- Check if `test-screenshots/playwright/` directory exists
+- Check if `test-results/` directory exists
 - Verify file permissions
 - Check disk space
 - Review test logs for errors
@@ -272,7 +244,7 @@ For more robust tests, consider:
 
 **Solutions**:
 
-- Manually review all screenshots
+- Manually review the HTML report and videos
 - Compare with expected game behavior
 - Adjust wait times between actions
 - Add more validation checks
@@ -285,7 +257,7 @@ Potential improvements for the test suite:
 2. **More Levels**: Extend tests to cover all game levels
 3. **Different Strategies**: Test various tower placement and upgrade strategies
 4. **Browser Matrix**: Run tests on Firefox, Safari, and Edge
-5. **Visual Regression**: Compare screenshots against baseline images
+5. **Visual Regression**: Compare rendered game states against baseline images
 6. **Performance Metrics**: Track game performance (FPS, load times)
 7. **Accessibility Tests**: Verify keyboard navigation and screen reader support
 8. **Mobile Tests**: Test on mobile browsers with touch interactions
@@ -296,7 +268,7 @@ When modifying the tests:
 
 1. **Test locally first**: Run tests in headed mode to verify changes
 2. **Update positions carefully**: Canvas positions are fragile
-3. **Add descriptive screenshots**: Help reviewers understand test flow
+3. **Add descriptive assertions**: Help reviewers understand test flow
 4. **Document changes**: Update this guide if test behavior changes
 5. **Run full suite**: Ensure all tests still pass
 
@@ -309,6 +281,5 @@ When modifying the tests:
 
 ## See Also
 
-- [test-screenshots/README.md](../test-screenshots/README.md) - Screenshot documentation
 - [WEB_WASM_GUIDE.md](../docs/guides/WEB_WASM_GUIDE.md) - Web platform guide
 - [.github/workflows/playwright-ui-tests.yml](../.github/workflows/playwright-ui-tests.yml) - Workflow configuration

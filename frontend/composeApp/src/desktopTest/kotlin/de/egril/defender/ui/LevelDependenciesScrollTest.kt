@@ -41,18 +41,6 @@ class LevelDependenciesScrollTest {
         composeTestRule
             .onNode(hasText("Level Dependencies", substring = true, ignoreCase = true))
             .assertExists()
-
-        // Capture screenshot of level dependencies view
-        try {
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule,
-                "level-dependencies-overview",
-                width = 1600,
-                height = 1000,
-            )
-        } catch (e: Exception) {
-            println("Note: Screenshot capture handled: ${e.message}")
-        }
     }
 
     @Test
@@ -76,17 +64,5 @@ class LevelDependenciesScrollTest {
         // This test primarily verifies the UI structure is correct
         println("Note: Level Dependencies view is set up with keyboard scrolling support")
         println("Note: Manual testing required to verify arrow key functionality")
-
-        // Capture screenshot showing the view is ready for keyboard interaction
-        try {
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule,
-                "level-dependencies-keyboard-ready",
-                width = 1600,
-                height = 1000,
-            )
-        } catch (e: Exception) {
-            println("Note: Screenshot capture handled: ${e.message}")
-        }
     }
 }

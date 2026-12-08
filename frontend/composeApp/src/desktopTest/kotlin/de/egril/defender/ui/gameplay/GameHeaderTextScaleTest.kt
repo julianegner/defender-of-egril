@@ -10,7 +10,6 @@ import de.egril.defender.editor.EditorStorage
 import de.egril.defender.game.LevelData
 import de.egril.defender.model.GamePhase
 import de.egril.defender.model.GameState
-import de.egril.defender.ui.ScreenshotTestUtils
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.ui.settings.HeaderTextSize
 import de.egril.defender.ui.settings.saveHeaderTextSize
@@ -94,11 +93,6 @@ class GameHeaderTextScaleTest {
             }
         }
         composeTestRule.waitForIdle()
-
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule = composeTestRule,
-            filename = "game-header-large-scale",
-        )
     }
 
     @Test
@@ -119,13 +113,7 @@ class GameHeaderTextScaleTest {
             }
         }
         composeTestRule.waitForIdle()
-
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule = composeTestRule,
-            filename = "game-header-enemy-list-button-centered",
-        )
     }
-
     private fun createTestGameState(): GameState {
         val level = LevelData.createLevels().first { it.id == 1 }
         return GameState(level).also {

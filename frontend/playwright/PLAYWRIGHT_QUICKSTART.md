@@ -26,7 +26,6 @@ The easiest way to run the Playwright UI tests is through GitHub Actions:
 5. **Download Results**
    - Scroll down to the "Artifacts" section at the bottom of the workflow run page
    - Download any or all of these artifacts:
-     - **test-screenshots**: All screenshots captured during gameplay (sequential PNG files)
      - **playwright-report**: Interactive HTML report with test results
      - **test-videos**: Video recordings of any failed tests
    - Artifacts are retained for 30 days
@@ -40,8 +39,7 @@ The easiest way to run the Playwright UI tests is through GitHub Actions:
 5. 🎭 Installs Chromium browser
 6. 🌐 Starts the development server
 7. 🎮 Runs the automated gameplay tests
-8. 📸 Captures screenshots at each step
-9. 📤 Uploads all results as artifacts
+8. 📤 Uploads all results as artifacts
 
 ### Local Run Steps
 
@@ -72,7 +70,6 @@ The easiest way to run the Playwright UI tests is through GitHub Actions:
    ```
 
 4. **View Results**
-   - Screenshots: `test-screenshots/playwright/`
    - HTML Report: Run `npx playwright show-report`
 
 ### Troubleshooting
@@ -93,24 +90,12 @@ netstat -ano | findstr :8080   # Windows (then kill the PID)
 
 ## Understanding Test Results
 
-### Screenshots
-
-Sequential screenshots show the test progression:
-
-- `001_initial_load.png` - Game starting to load
-- `002_game_loaded.png` - Main menu visible
-- `003_clicked_start_game.png` - After "Start Game" clicked
-- `00X_built_bow_tower_N.png` - Each tower placement
-- `0XX_turn_N_start.png` - Start of each turn
-- `0XX_turn_N_after_attacks.png` - After attacks executed
-
 ### Playwright Report
 
 The HTML report includes:
 
 - Test execution timeline
 - Pass/fail status for each test
-- Screenshots embedded at each step
 - Console logs and errors
 - Performance metrics
 
@@ -136,4 +121,3 @@ After changes, test locally first before pushing!
 
 - [Full Playwright UI Tests Guide](../docs/testing/PLAYWRIGHT_UI_TESTS.md) - Comprehensive documentation
 - [Web/WASM Guide](../docs/guides/WEB_WASM_GUIDE.md) - Web platform details
-- [test-screenshots/README.md](test-screenshots/README.md) - Screenshot documentation

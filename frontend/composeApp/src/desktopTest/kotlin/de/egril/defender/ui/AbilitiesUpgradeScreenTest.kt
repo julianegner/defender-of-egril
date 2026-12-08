@@ -73,14 +73,6 @@ class AbilitiesUpgradeScreenTest {
             .onAllNodesWithText("Back", ignoreCase = true)
             .filter(hasText("Back", substring = false))
             .assertCountEquals(0)
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "abilities-screen-with-continue-button",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test
@@ -112,14 +104,6 @@ class AbilitiesUpgradeScreenTest {
         composeTestRule
             .onNodeWithText("Continue with Level", substring = true, ignoreCase = true)
             .assertDoesNotExist()
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "abilities-screen-normal",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test

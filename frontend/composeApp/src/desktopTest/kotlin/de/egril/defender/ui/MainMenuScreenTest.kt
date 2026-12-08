@@ -19,7 +19,7 @@ import kotlin.test.assertTrue
  * UI tests for the Main Menu screen.
  *
  * These tests verify that the Main Menu screen renders correctly
- * and captures screenshots for visual verification.
+ * and verifies it renders.
  */
 class MainMenuScreenTest {
     @get:Rule
@@ -88,14 +88,6 @@ class MainMenuScreenTest {
             .onNodeWithText("Rules", substring = true, ignoreCase = true)
             .assertExists()
             .assertHasClickAction()
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "main-menu-screen",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test

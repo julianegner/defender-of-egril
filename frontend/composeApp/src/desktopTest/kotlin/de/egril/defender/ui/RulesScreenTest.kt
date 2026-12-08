@@ -9,7 +9,7 @@ import org.junit.Test
  * UI tests for the Rules screen.
  *
  * These tests verify that the Rules screen renders correctly
- * and captures screenshots for visual verification.
+ * and verifies it renders.
  */
 class RulesScreenTest {
     @get:Rule
@@ -33,14 +33,6 @@ class RulesScreenTest {
         // Verify back button exists by checking for clickable elements
         // We don't check for specific text since it's localized
         composeTestRule.onRoot().assertIsDisplayed()
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "rules-screen",
-            width = 1200,
-            height = 1000,
-        )
     }
 
     @Test

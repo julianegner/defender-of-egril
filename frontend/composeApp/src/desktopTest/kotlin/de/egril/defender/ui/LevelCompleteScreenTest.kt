@@ -12,8 +12,7 @@ import org.junit.Test
  * UI tests for the Level Complete screen.
  *
  * These tests verify that the Level Complete screen renders correctly
- * in different states (victory, defeat, final victory) and captures
- * screenshots for visual verification.
+ * in different states (victory, defeat, final victory).
  */
 class LevelCompleteScreenTest {
     @get:Rule
@@ -63,14 +62,6 @@ class LevelCompleteScreenTest {
         composeTestRule
             .onNodeWithText("Next Level", substring = true, ignoreCase = true)
             .assertDoesNotExist()
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "level-complete-victory",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test
@@ -106,14 +97,6 @@ class LevelCompleteScreenTest {
 
         composeTestRule.waitForIdle()
         assert(nextLevelClicked) { "Next Level button should trigger callback" }
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "level-complete-victory-with-next-level",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test
@@ -150,14 +133,6 @@ class LevelCompleteScreenTest {
             .onNodeWithText("World Map", substring = true, ignoreCase = true)
             .assertExists()
             .assertHasClickAction()
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "level-complete-defeat",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test
@@ -190,12 +165,6 @@ class LevelCompleteScreenTest {
             .onNodeWithText("Ability Points Gained", substring = true, ignoreCase = true)
             .assertExists()
 
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "level-complete-defeat-with-xp",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test
@@ -234,14 +203,6 @@ class LevelCompleteScreenTest {
         composeTestRule
             .onNodeWithText("Next Level", substring = true, ignoreCase = true)
             .assertDoesNotExist()
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "level-complete-final-victory",
-            width = 1200,
-            height = 800,
-        )
     }
 
     @Test
@@ -300,11 +261,5 @@ class LevelCompleteScreenTest {
             .onNodeWithText("Reached Level", substring = true, ignoreCase = true)
             .assertExists()
 
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "level-complete-level-up-and-ability-points",
-            width = 1200,
-            height = 800,
-        )
     }
 }

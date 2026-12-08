@@ -1,10 +1,10 @@
 # GitHub Copilot Configuration for UI Tests
 
-This document addresses configuration requirements for GitHub Copilot Coding Agent to access UI test screenshots and results.
+This document addresses configuration requirements for GitHub Copilot Coding Agent to access UI test results.
 
 ## Overview
 
-The UI testing infrastructure has been designed to make screenshots and test results accessible to GitHub Copilot and other tools without requiring special configuration.
+The UI testing infrastructure makes test results accessible to GitHub Copilot and other tools without requiring special configuration.
 
 ## Current Configuration
 
@@ -12,17 +12,12 @@ The UI testing infrastructure has been designed to make screenshots and test res
 
 The implementation is designed to work with default GitHub Copilot settings:
 
-1. **Screenshot Storage**: `composeApp/test-screenshots/`
-   - Located within the repository structure
-   - Accessible to all Git operations
-   - No special permissions required
-
-2. **Test Reports**: `composeApp/build/reports/tests/desktopTest/`
+1. **Test Reports**: `composeApp/build/reports/tests/desktopTest/`
    - Standard Gradle test report location
    - HTML format for easy viewing
    - Generated automatically during test runs
 
-3. **Documentation**: `UI_TESTING_GUIDE.md`
+2. **Documentation**: `UI_TESTING_GUIDE.md`
    - Located at repository root
    - Markdown format readable by all tools
    - Contains comprehensive testing instructions
@@ -54,27 +49,13 @@ These are likely already whitelisted in your firewall if you can build Kotlin pr
 
 The implementation works with standard MCP settings because:
 
-1. **File System Access**: Screenshots and reports are stored in standard repository locations that MCP can already access
-2. **Git Integration**: All files are tracked by Git (except screenshot images, which are .gitignored but the directory structure is preserved)
-3. **Standard Formats**: Uses PNG for images and HTML/Markdown for documentation
-
-### Accessing Screenshots via MCP
-
-GitHub Copilot can access screenshots through:
-
-1. **Direct File Reading**: MCP can read files from `composeApp/test-screenshots/`
-2. **Git History**: README.md in the screenshots directory is committed to Git
-3. **Documentation**: UI_TESTING_GUIDE.md provides context and instructions
+1. **File System Access**: Reports are stored in standard repository locations that MCP can already access
+2. **Git Integration**: All files are tracked by Git
+3. **Standard Formats**: Uses HTML/Markdown for reports and documentation
 
 Example MCP usage:
 
 ```text
-# Copilot can view the screenshot directory
-ls composeApp/test-screenshots/
-
-# Copilot can read screenshot metadata
-file composeApp/test-screenshots/*.png
-
 # Copilot can review test results
 cat composeApp/build/reports/tests/desktopTest/index.html
 ```
@@ -96,39 +77,28 @@ The tests are designed to run in GitHub Actions without configuration changes:
     name: test-reports
     path: composeApp/build/reports/tests/
 
-- name: Upload Screenshots
-  uses: actions/upload-artifact@v3
-  with:
-    name: test-screenshots
-    path: composeApp/test-screenshots/
 ```
 
 ### Artifact Accessibility
 
-Test artifacts (reports and screenshots) can be made available to Copilot through:
+Test artifacts (reports) can be made available to Copilot through:
 
-1. **Git Commits**: Screenshots can optionally be committed for reference
+1. **Git Commits**: Reports can optionally be committed for reference
 2. **PR Comments**: Test results can be posted as PR comments
 3. **GitHub Actions Artifacts**: Available for download from workflow runs
 
 ## Troubleshooting Access Issues
 
-### If Copilot Cannot Access Screenshots
+### If Copilot Cannot Access Test Reports
 
-1. **Verify Directory Exists**:
+1. **Verify Report Exists**:
 
    ```bash
-   ls -la composeApp/test-screenshots/
+   ls -la composeApp/build/reports/tests/desktopTest/
 
    ```
 
-2. **Check Git Status**:
-
-   ```bash
-   git status composeApp/test-screenshots/
-   ```
-
-3. **Regenerate Screenshots**:
+2. **Regenerate Reports**:
 
    ```bash
    ./gradlew :composeApp:desktopTest
@@ -165,20 +135,13 @@ Test artifacts (reports and screenshots) can be made available to Copilot throug
 - **Local Execution**: Everything runs in the local environment
 - **Standard Dependencies**: Only official Kotlin/Compose libraries
 
-### Screenshot Content
-
-- Screenshots contain only UI elements
-- No sensitive data displayed in test screenshots
-- Game content is safe for public repositories
-- No user data or credentials visible
-
 ## Summary
 
 ### Configuration Status
 
 | Aspect | Status | Notes |
 |--------|--------|-------|
-| Repository Structure | ✅ Complete | Screenshots in standard location |
+| Repository Structure | ✅ Complete | Reports in standard location |
 | Firewall Rules | ✅ Not Needed | Local execution only |
 | MCP Settings | ✅ Default OK | Standard file access |
 | GitHub Actions | ✅ Compatible | Ready for CI integration |
@@ -189,7 +152,7 @@ Test artifacts (reports and screenshots) can be made available to Copilot throug
 No configuration changes are required! The system is ready to use:
 
 1. Run tests: `./gradlew :composeApp:desktopTest`
-2. View screenshots: `ls composeApp/test-screenshots/`
+2. View reports: `ls composeApp/build/reports/tests/desktopTest/`
 3. Read documentation: `cat UI_TESTING_GUIDE.md`
 
 ## Support

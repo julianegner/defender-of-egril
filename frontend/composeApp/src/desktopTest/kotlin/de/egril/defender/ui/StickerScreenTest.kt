@@ -10,7 +10,7 @@ import kotlin.test.assertTrue
  * UI tests for the Sticker screen.
  *
  * These tests verify that the Sticker merchandise preview screen renders correctly
- * and captures screenshots for visual verification.
+ * and verifies it renders.
  */
 class StickerScreenTest {
     @get:Rule
@@ -107,14 +107,6 @@ class StickerScreenTest {
             .onNodeWithText("Back", substring = true, ignoreCase = true)
             .assertExists()
             .assertHasClickAction()
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "sticker-screen",
-            width = 1400,
-            height = 1000,
-        )
     }
 
     @Test
