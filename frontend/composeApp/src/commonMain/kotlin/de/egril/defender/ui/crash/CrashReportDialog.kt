@@ -9,7 +9,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -30,6 +29,7 @@ import de.egril.defender.iam.IamService
 import de.egril.defender.save.BackendCrashService
 import de.egril.defender.save.CrashReportSubmitRequest
 import de.egril.defender.save.serializeSettingsJson
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.gameplay.ShortcutKeyChip
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.ui.settings.toSettingsMap
@@ -170,8 +170,10 @@ fun CrashReportDialog(
                             append(crash.errorMessage)
                         }
                     }
+                val errorPreviewScrollState = rememberScrollState()
                 SelectionContainer {
-                    Box(
+                    ScrollableColumnWithScrollbar(
+                        scrollState = errorPreviewScrollState,
                         modifier =
                             Modifier
                                 .fillMaxWidth()
@@ -179,8 +181,7 @@ fun CrashReportDialog(
                                 .background(
                                     color = MaterialTheme.colorScheme.surfaceVariant,
                                     shape = RoundedCornerShape(6.dp),
-                                ).padding(8.dp)
-                                .verticalScroll(rememberScrollState()),
+                                ).padding(8.dp),
                     ) {
                         Text(
                             text = errorPreview,

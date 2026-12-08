@@ -8,7 +8,6 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,6 +24,7 @@ import com.hyperether.resources.AppLocale
 import com.hyperether.resources.LocalizedStrings
 import com.hyperether.resources.currentLanguage
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.ui.settings.buildShortcutBindingFromEvent
 import de.egril.defender.ui.settings.formatShortcutBindingForDisplay
@@ -168,11 +168,9 @@ fun KeyboardShortcutsInfo(
     LocalKeybindFocusManager.current?.resetRegistration()
 
     SelectionContainer {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(scrollState),
+        ScrollableColumnWithScrollbar(
+            scrollState = scrollState,
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
                 text = stringResource(Res.string.keyboard_shortcuts_title),

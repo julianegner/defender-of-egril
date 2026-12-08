@@ -1,6 +1,7 @@
 package de.egril.defender.ui.gameplay
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.hyperether.resources.stringResource
 import de.egril.defender.model.GameState
+import de.egril.defender.ui.SharedVerticalScrollbar
+import de.egril.defender.ui.rememberScrollbarAdapter
 import defender_of_egril.composeapp.generated.resources.*
 
 /**
@@ -60,38 +63,47 @@ fun StoryLogbookDialog(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 } else {
+                    val scrollState = rememberScrollState()
                     SelectionContainer {
-                        Column(
+                        Box(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
-                                    .heightIn(max = 480.dp)
-                                    .verticalScroll(rememberScrollState()),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                                    .heightIn(max = 480.dp),
                         ) {
-                            entries.forEach { (turn, title, text) ->
-                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                    ) {
+                            Column(
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(end = 12.dp)
+                                        .verticalScroll(scrollState),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                entries.forEach { (turn, title, text) ->
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                        ) {
+                                            Text(
+                                                text = title,
+                                                style = MaterialTheme.typography.titleSmall,
+                                            )
+                                            Text(
+                                                text = stringResource(Res.string.turn_x, turn),
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
                                         Text(
-                                            text = title,
-                                            style = MaterialTheme.typography.titleSmall,
-                                        )
-                                        Text(
-                                            text = stringResource(Res.string.turn_x, turn),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            text = text,
+                                            style = MaterialTheme.typography.bodyMedium,
                                         )
                                     }
-                                    Text(
-                                        text = text,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                    )
                                 }
                             }
+                            SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
                         }
                     }
                 }

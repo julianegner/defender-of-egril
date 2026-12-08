@@ -4,6 +4,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -286,6 +287,7 @@ fun SelectPlayerDialog(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
+                val playersListState = rememberLazyListState()
                 if (players.isEmpty()) {
                     Text(
                         text = stringResource(Res.string.player_no_profiles),
@@ -293,22 +295,26 @@ fun SelectPlayerDialog(
                         modifier = Modifier.padding(vertical = 16.dp),
                     )
                 } else {
-                    LazyColumn(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        items(sortedPlayers) { player ->
-                            val isCurrentPlayer = player.id == currentPlayerId
-                            val selectableIndex = selectablePlayers.indexOfFirst { it.id == player.id }
-                            val isPreselected = !isCurrentPlayer && selectableIndex == preselectedIndex
-                            PlayerProfileCard(
-                                player = player,
-                                isSelected = isCurrentPlayer,
-                                isPreselected = isPreselected,
-                                onSelect = { if (!isCurrentPlayer) onSelectPlayer(player.id) },
-                                onDelete = { onDeletePlayer(player.id) },
-                            )
+                    Box(modifier = Modifier.weight(1f)) {
+                        LazyColumn(
+                            state = playersListState,
+                            modifier = Modifier.fillMaxSize().padding(end = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            items(sortedPlayers) { player ->
+                                val isCurrentPlayer = player.id == currentPlayerId
+                                val selectableIndex = selectablePlayers.indexOfFirst { it.id == player.id }
+                                val isPreselected = !isCurrentPlayer && selectableIndex == preselectedIndex
+                                PlayerProfileCard(
+                                    player = player,
+                                    isSelected = isCurrentPlayer,
+                                    isPreselected = isPreselected,
+                                    onSelect = { if (!isCurrentPlayer) onSelectPlayer(player.id) },
+                                    onDelete = { onDeletePlayer(player.id) },
+                                )
+                            }
                         }
+                        SharedVerticalScrollbar(rememberScrollbarAdapter(playersListState))
                     }
                 }
 

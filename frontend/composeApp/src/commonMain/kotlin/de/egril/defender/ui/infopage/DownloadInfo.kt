@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -26,6 +25,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.gameplay.ShortcutKeyChip
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.utils.getPlatform
@@ -131,11 +131,9 @@ fun DownloadInfo(
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(scrollState),
+            ScrollableColumnWithScrollbar(
+                scrollState = scrollState,
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 // Highlighted box for current-platform downloads (shown when assets are loaded and platform is detected)
                 val currentPlatform = remember { detectCurrentPlatform() }

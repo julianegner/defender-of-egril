@@ -2,11 +2,11 @@ package de.egril.defender.ui.settings
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 
 @Composable
 internal fun ScrollableSettingsTabContent(
@@ -14,12 +14,9 @@ internal fun ScrollableSettingsTabContent(
     content: @Composable () -> Unit,
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = maxHeight)
-                    .verticalScroll(scrollState),
+        ScrollableColumnWithScrollbar(
+            scrollState = scrollState,
+            modifier = Modifier.fillMaxWidth().heightIn(max = maxHeight),
         ) {
             content()
         }

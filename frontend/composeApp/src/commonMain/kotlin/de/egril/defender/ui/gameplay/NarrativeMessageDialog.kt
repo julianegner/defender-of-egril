@@ -34,12 +34,14 @@ import de.egril.defender.model.EventAction
 import de.egril.defender.model.EventActionType
 import de.egril.defender.model.SpellType
 import de.egril.defender.model.SupportObjectType
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.common.SelectableText
 import de.egril.defender.ui.getLocalizedName
 import de.egril.defender.ui.icon.ExplosionIcon
 import de.egril.defender.ui.icon.MoneyIcon
 import de.egril.defender.ui.icon.PentagramIcon
 import de.egril.defender.ui.icon.enemy.EnemyTypeIcon
+import de.egril.defender.ui.rememberScrollbarAdapter
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.utils.isPlatformMobile
 import defender_of_egril.composeapp.generated.resources.*
@@ -365,6 +367,8 @@ fun NarrativeMessageDialog(
                         }
                     }
                 }
+
+                SharedVerticalScrollbar(adapter = rememberScrollbarAdapter(scrollState))
             }
         }
     }

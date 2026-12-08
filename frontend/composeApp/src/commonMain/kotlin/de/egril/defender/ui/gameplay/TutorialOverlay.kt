@@ -20,10 +20,12 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.model.DefenderType
 import de.egril.defender.model.InfoType
 import de.egril.defender.model.TutorialStep
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.icon.DownArrowIcon
 import de.egril.defender.ui.icon.UpArrowIcon
 import de.egril.defender.ui.icon.WoodIcon
 import de.egril.defender.ui.isMobileWebBrowser
+import de.egril.defender.ui.rememberScrollbarAdapter
 import de.egril.defender.utils.isPlatformMobile
 import defender_of_egril.composeapp.generated.resources.*
 
@@ -151,6 +153,7 @@ internal fun TutorialOverlay(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
+                                .padding(end = 12.dp)
                                 .verticalScroll(scrollState),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
@@ -161,6 +164,7 @@ internal fun TutorialOverlay(
                         )
                     }
                 }
+                SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
                 // Show a subtle up-arrow when the user has scrolled down
                 if (scrollState.canScrollBackward) {
                     UpArrowIcon(
@@ -367,14 +371,24 @@ fun ScrollableInfoCard(
             }
 
             // Scrollable content area
-            Column(
+            Box(
                 modifier =
                     Modifier
                         .weight(1f, fill = false)
-                        .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                content = content,
-            )
+                        .fillMaxWidth(),
+            ) {
+                val scrollState = rememberScrollState()
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(end = 12.dp)
+                            .verticalScroll(scrollState),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    content = content,
+                )
+                SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
+            }
 
             // Dismiss button (always visible at the bottom)
             Button(

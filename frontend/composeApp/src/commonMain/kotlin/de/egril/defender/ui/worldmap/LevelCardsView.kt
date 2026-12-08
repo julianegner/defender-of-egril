@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -16,6 +17,7 @@ import de.egril.defender.editor.getLevel
 import de.egril.defender.model.LevelStatus
 import de.egril.defender.model.WorldLevel
 import de.egril.defender.save.CommunityFileInfo
+import de.egril.defender.ui.IconGridScrollbar
 import de.egril.defender.ui.a11y.accessibilityVisualFilter
 import de.egril.defender.ui.settings.AppSettings
 import defender_of_egril.composeapp.generated.resources.*
@@ -159,35 +161,40 @@ fun LevelCardsView(
             }
         }
 
+        val gridState = rememberLazyGridState()
         // Level cards grid
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 350.dp),
-            contentPadding = PaddingValues(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            // Locally-downloaded levels
-            items(filteredLevels) { worldLevel ->
-                LevelCard(
-                    worldLevel = worldLevel,
-                    onClick = {
-                        if (worldLevel.status != LevelStatus.LOCKED) {
-                            onLevelSelected(worldLevel.level.id)
-                        }
-                    },
-                )
-            }
-            // Remote-only community levels (shown in community tab only)
-            if (showRemoteOnly) {
-                items(remoteOnlyLevels) { fileInfo ->
-                    RemoteCommunityLevelCard(
-                        fileInfo = fileInfo,
-                        isDownloading = fileInfo.fileId == downloadingLevelId,
-                        onClick = { onDownloadRemoteLevel?.invoke(fileInfo) },
+        Box(modifier = Modifier.fillMaxSize()) {
+            LazyVerticalGrid(
+                state = gridState,
+                columns = GridCells.Adaptive(minSize = 350.dp),
+                contentPadding = PaddingValues(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                // Locally-downloaded levels
+                items(filteredLevels) { worldLevel ->
+                    LevelCard(
+                        worldLevel = worldLevel,
+                        onClick = {
+                            if (worldLevel.status != LevelStatus.LOCKED) {
+                                onLevelSelected(worldLevel.level.id)
+                            }
+                        },
                     )
                 }
+                // Remote-only community levels (shown in community tab only)
+                if (showRemoteOnly) {
+                    items(remoteOnlyLevels) { fileInfo ->
+                        RemoteCommunityLevelCard(
+                            fileInfo = fileInfo,
+                            isDownloading = fileInfo.fileId == downloadingLevelId,
+                            onClick = { onDownloadRemoteLevel?.invoke(fileInfo) },
+                        )
+                    }
+                }
             }
+            IconGridScrollbar(gridState)
         }
     }
 }

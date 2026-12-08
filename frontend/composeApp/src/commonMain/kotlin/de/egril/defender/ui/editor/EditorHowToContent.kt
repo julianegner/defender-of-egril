@@ -3,7 +3,6 @@ package de.egril.defender.ui.editor
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -12,6 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
 
 /**
@@ -21,12 +21,9 @@ import defender_of_egril.composeapp.generated.resources.*
 @Composable
 fun EditorHowToContent(scrollState: androidx.compose.foundation.ScrollState = rememberScrollState()) {
     SelectionContainer {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(scrollState)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+        ScrollableColumnWithScrollbar(
+            scrollState = scrollState,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // Introduction

@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -39,6 +39,7 @@ import de.egril.defender.editor.EditorMap
 import de.egril.defender.model.AttackerType
 import de.egril.defender.model.DefenderType
 import de.egril.defender.model.isRealVillain
+import de.egril.defender.ui.LazyColumnWithScrollbar
 import de.egril.defender.ui.getLocalizedDescription
 import de.egril.defender.ui.getLocalizedName
 import de.egril.defender.ui.hexagon.HexagonMinimapFromEditorMap
@@ -137,7 +138,7 @@ internal fun UnusedMapsVillainsPage(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyColumnWithScrollbar(listState = rememberLazyListState(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(unusedMaps) { map ->
                         SelectableCard(
                             selected = selectedMap?.id == map.id,
@@ -173,7 +174,7 @@ internal fun UnusedMapsVillainsPage(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyColumnWithScrollbar(listState = rememberLazyListState(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(unusedVillains.filter { it.isRealVillain }) { villain ->
                         SelectableCard(
                             selected = selectedVillain == villain,

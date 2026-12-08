@@ -5,7 +5,6 @@ package de.egril.defender.ui.editor.level.generator
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -14,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.EditorMap
 import de.egril.defender.model.AttackerType
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.common.AppSlider
 import de.egril.defender.ui.getLocalizedDescription
 import de.egril.defender.ui.getLocalizedName
@@ -92,7 +92,7 @@ internal fun LevelGeneratorDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.level_generator)) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            ScrollableColumnWithScrollbar(scrollState = rememberScrollState()) {
                 if (isGenerating) {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
@@ -168,8 +168,9 @@ internal fun LevelGeneratorDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
-                Column(
-                    modifier = Modifier.height(150.dp).verticalScroll(rememberScrollState()),
+                ScrollableColumnWithScrollbar(
+                    scrollState = rememberScrollState(),
+                    modifier = Modifier.height(150.dp),
                 ) {
                     villainTypes.forEach { type ->
                         val checked = type in selectedVillains

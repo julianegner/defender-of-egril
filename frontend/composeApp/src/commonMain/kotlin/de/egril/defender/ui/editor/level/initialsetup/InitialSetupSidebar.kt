@@ -1,7 +1,7 @@
 package de.egril.defender.ui.editor.level.initialsetup
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -13,6 +13,7 @@ import de.egril.defender.model.AttackerType
 import de.egril.defender.model.BridgeType
 import de.egril.defender.model.DefenderType
 import de.egril.defender.model.FiefType
+import de.egril.defender.ui.LazyColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
 
 /**
@@ -79,7 +80,8 @@ fun InitialSetupSidebar(
                 .width(400.dp)
                 .fillMaxHeight(),
     ) {
-        LazyColumn(
+        LazyColumnWithScrollbar(
+            listState = rememberLazyListState(),
             modifier = Modifier.fillMaxSize().padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

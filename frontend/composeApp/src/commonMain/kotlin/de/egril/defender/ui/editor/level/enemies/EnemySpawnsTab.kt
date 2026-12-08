@@ -3,6 +3,7 @@
 package de.egril.defender.ui.editor.level.enemies
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -39,6 +40,7 @@ import de.egril.defender.editor.getSpawnTurnTemplates
 import de.egril.defender.editor.resolveLoopNesting
 import de.egril.defender.editor.saveSpawnTurnTemplate
 import de.egril.defender.model.AttackerType
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.common.SelectableText
 import de.egril.defender.ui.editor.level.ChangeAllSpawnPointsDialog
 import de.egril.defender.ui.editor.level.ChangeLevelDialog
@@ -47,6 +49,7 @@ import de.egril.defender.ui.editor.level.ChangeTurnLevelDialog
 import de.egril.defender.ui.editor.level.SpawnTurnSection
 import de.egril.defender.ui.icon.PlusIcon
 import de.egril.defender.ui.icon.WarningIcon
+import de.egril.defender.ui.rememberScrollbarAdapter
 import defender_of_egril.composeapp.generated.resources.*
 
 /**
@@ -122,265 +125,268 @@ internal fun EnemySpawnsTab(
     }
 
     // Items are not spaced by the list itself so the loop lines on the left stay continuous.
-    LazyColumn(
-        state = listState,
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(vertical = 8.dp),
-    ) {
-        // Add turn and remove all turns buttons
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "${stringResource(Res.string.enemies)} (${enemySpawns.size}):",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(vertical = 8.dp),
+        ) {
+            // Add turn and remove all turns buttons
+            item {
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Button(onClick = {
-                        // Add a new empty turn without opening dialog
-                        val newTurn = maxTurnNumber + 1
-                        onTimelineChange(timeline.copy(maxTurn = newTurn))
-                        lastAddedTurn = newTurn
-                    }) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            PlusIcon(size = 16.dp)
-                            Text(stringResource(Res.string.add_turn))
-                        }
-                    }
-
-                    Button(
-                        onClick = onShowRemoveAllTurnsDialog,
-                        enabled = enemySpawns.isNotEmpty() || maxTurnNumber > 0,
-                        colors =
-                            ButtonDefaults.buttonColors(
-                                containerColor =
-                                    if (enemySpawns.isNotEmpty() || maxTurnNumber > 0) {
-                                        MaterialTheme.colorScheme.error
-                                    } else {
-                                        MaterialTheme.colorScheme.surfaceVariant
-                                    },
-                            ),
+                    Text(
+                        text = "${stringResource(Res.string.enemies)} (${enemySpawns.size}):",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(stringResource(Res.string.remove_all_turns))
-                    }
-                }
-            }
-        }
-
-        item {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    text = stringResource(Res.string.spawn_turn_templates),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.Top,
-                ) {
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Button(onClick = onUndo, enabled = canUndo, modifier = Modifier.weight(1f)) {
-                        Text(stringResource(Res.string.undo))
-                    }
-                    Button(onClick = onRedo, enabled = canRedo, modifier = Modifier.weight(1f)) {
-                        Text(stringResource(Res.string.redo))
-                    }
-                    Button(
-                        onClick = { tableMode = !tableMode },
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Text(
-                            if (tableMode) {
-                                stringResource(Res.string.turn_mode)
-                            } else {
-                                stringResource(Res.string.table_mode)
-                            },
-                        )
-                    }
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (visibleTemplates.isEmpty()) {
-                        Text(
-                            text = stringResource(Res.string.no_spawn_templates_available),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    } else {
-                        visibleTemplates.forEach { template ->
-                            Button(onClick = { onApplyTemplate(template, selectedEnemyKind, 1) }) {
-                                Text(template.name)
+                        Button(onClick = {
+                            // Add a new empty turn without opening dialog
+                            val newTurn = maxTurnNumber + 1
+                            onTimelineChange(timeline.copy(maxTurn = newTurn))
+                            lastAddedTurn = newTurn
+                        }) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                PlusIcon(size = 16.dp)
+                                Text(stringResource(Res.string.add_turn))
                             }
                         }
-                    }
-                }
-            }
-        }
 
-        // Warning card and button if enemies are outside spawn points
-        if (hasEnemiesOutsideSpawnPoints) {
-            item {
-                Card(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                    colors =
-                        CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.errorContainer,
-                        ),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            WarningIcon(size = 20.dp)
-                            Text(
-                                text = stringResource(Res.string.spawn_point_warning),
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.error,
-                            )
-                        }
                         Button(
-                            onClick = { showChangeAllSpawnPointsDialog = true },
-                            modifier = Modifier.fillMaxWidth(),
+                            onClick = onShowRemoveAllTurnsDialog,
+                            enabled = enemySpawns.isNotEmpty() || maxTurnNumber > 0,
                             colors =
                                 ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.error,
+                                    containerColor =
+                                        if (enemySpawns.isNotEmpty() || maxTurnNumber > 0) {
+                                            MaterialTheme.colorScheme.error
+                                        } else {
+                                            MaterialTheme.colorScheme.surfaceVariant
+                                        },
                                 ),
                         ) {
-                            Text(stringResource(Res.string.change_all_spawn_points))
+                            Text(stringResource(Res.string.remove_all_turns))
                         }
                     }
                 }
             }
-        }
 
-        item {
-            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SelectableText(stringResource(Res.string.spawn_loops_help))
-                SpawnLoopIssues(issues)
-            }
-        }
-
-        // Group enemies by spawn turn
-        val turnGroups = enemySpawns.groupBy { it.spawnTurn }
-
-        if (tableMode) {
             item {
-                EnemySpawnTableEditor(
-                    enemySpawns = enemySpawns,
-                    map = map,
-                    onEnemySpawnsChange = { onEnemySpawnsChange(it) },
-                )
-            }
-        } else {
-            rows.forEach { row ->
-                when (row) {
-                    is SpawnEditorRow.LoopHeader ->
-                        item(key = "loop_${row.node.loop.id}") {
-                            SpawnLoopLines(depth = row.node.depth + 1, ownLineStartsHere = true) {
-                                SpawnLoopHeader(
-                                    node = row.node,
-                                    timeline = timeline,
-                                    expanded = row.node.loop.id in expandedLoops,
-                                    onToggle = {
-                                        val id = row.node.loop.id
-                                        expandedLoops = if (id in expandedLoops) expandedLoops - id else expandedLoops + id
-                                    },
-                                    onTimelineChange = onTimelineChange,
-                                    onLoopRenamed = { oldId, newId ->
-                                        if (oldId in expandedLoops) expandedLoops = expandedLoops - oldId + newId
-                                    },
-                                )
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = stringResource(Res.string.spawn_turn_templates),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.Top,
+                    ) {
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Button(onClick = onUndo, enabled = canUndo, modifier = Modifier.weight(1f)) {
+                            Text(stringResource(Res.string.undo))
+                        }
+                        Button(onClick = onRedo, enabled = canRedo, modifier = Modifier.weight(1f)) {
+                            Text(stringResource(Res.string.redo))
+                        }
+                        Button(
+                            onClick = { tableMode = !tableMode },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                if (tableMode) {
+                                    stringResource(Res.string.turn_mode)
+                                } else {
+                                    stringResource(Res.string.table_mode)
+                                },
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        if (visibleTemplates.isEmpty()) {
+                            Text(
+                                text = stringResource(Res.string.no_spawn_templates_available),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        } else {
+                            visibleTemplates.forEach { template ->
+                                Button(onClick = { onApplyTemplate(template, selectedEnemyKind, 1) }) {
+                                    Text(template.name)
+                                }
                             }
                         }
-                    is SpawnEditorRow.Turn -> {
-                        val turn = row.turn
-                        val spawnsInTurn = turnGroups[turn].orEmpty()
-                        item(key = "turn_$turn") {
-                            SpawnLoopLines(depth = row.depth) {
-                                SpawnTurnSection(
-                                    turn = turn,
-                                    spawns = spawnsInTurn,
-                                    initiallyExpanded = turn == lastAddedTurn,
-                                    expandRequestKey = if (requestedTurnToOpen == turn) turnOpenRequestNonce else null,
-                                    onRemoveEnemy = { spawn ->
-                                        val newSpawns = enemySpawns.toMutableList().apply { remove(spawn) }
-                                        onEnemySpawnsChange(newSpawns)
-                                    },
-                                    onDeleteTurn = {
-                                        if (turn == maxTurnNumber) {
-                                            onTimelineChange(timeline.deleteTurn(turn))
-                                        }
-                                    },
-                                    onClearTurn = {
-                                        onEnemySpawnsChange(enemySpawns.filter { it.spawnTurn != turn }.toMutableList())
-                                    },
-                                    canDeleteTurn = turn == maxTurnNumber,
-                                    onCopyTurn = {
-                                        // Unit ids must stay unique, so the copy does not take them over.
-                                        onTimelineChange(
-                                            timeline.copy(
-                                                spawns = enemySpawns + spawnsInTurn.map { it.copy(spawnTurn = maxTurnNumber + 1, unitId = null) },
-                                                maxTurn = maxTurnNumber + 1,
-                                            ),
-                                        )
-                                    },
-                                    onAddEnemy = { onShowEnemyDialog(turn) },
-                                    onMoveTurnUp = {
-                                        if (turn > 1) onEnemySpawnsChange(swapTurns(enemySpawns, turn, turn - 1))
-                                    },
-                                    onMoveTurnDown = {
-                                        if (turn < maxTurnNumber) onEnemySpawnsChange(swapTurns(enemySpawns, turn, turn + 1))
-                                    },
-                                    canMoveUp = turn > 1,
-                                    canMoveDown = turn < maxTurnNumber,
-                                    onChangeSpawnPoint = { spawn ->
-                                        spawnToChange = spawn
-                                    },
-                                    onChangeLevel = { spawn ->
-                                        spawnToChangeLevel = spawn
-                                    },
-                                    onChangeTurnLevel = {
-                                        turnToChangeLevel = turn
-                                    },
-                                    onSaveAsTemplate = {
-                                        turnToSaveTemplate = turn
-                                        templateName = "Turn $turn"
-                                        templateDescription = ""
-                                    },
-                                    onCreateLoop = { onTimelineChange(timeline.createLoop(turn)) },
-                                    onEditLoopOptions =
-                                        if (timeline.loops.isNotEmpty()) {
-                                            { spawn -> spawnForLoopOptions = spawn }
-                                        } else {
-                                            null
-                                        },
+                    }
+                }
+            }
+
+            // Warning card and button if enemies are outside spawn points
+            if (hasEnemiesOutsideSpawnPoints) {
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                        colors =
+                            CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer,
+                            ),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                WarningIcon(size = 20.dp)
+                                Text(
+                                    text = stringResource(Res.string.spawn_point_warning),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.error,
                                 )
+                            }
+                            Button(
+                                onClick = { showChangeAllSpawnPointsDialog = true },
+                                modifier = Modifier.fillMaxWidth(),
+                                colors =
+                                    ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.error,
+                                    ),
+                            ) {
+                                Text(stringResource(Res.string.change_all_spawn_points))
+                            }
+                        }
+                    }
+                }
+            }
+
+            item {
+                Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    SelectableText(stringResource(Res.string.spawn_loops_help))
+                    SpawnLoopIssues(issues)
+                }
+            }
+
+            // Group enemies by spawn turn
+            val turnGroups = enemySpawns.groupBy { it.spawnTurn }
+
+            if (tableMode) {
+                item {
+                    EnemySpawnTableEditor(
+                        enemySpawns = enemySpawns,
+                        map = map,
+                        onEnemySpawnsChange = { onEnemySpawnsChange(it) },
+                    )
+                }
+            } else {
+                rows.forEach { row ->
+                    when (row) {
+                        is SpawnEditorRow.LoopHeader ->
+                            item(key = "loop_${row.node.loop.id}") {
+                                SpawnLoopLines(depth = row.node.depth + 1, ownLineStartsHere = true) {
+                                    SpawnLoopHeader(
+                                        node = row.node,
+                                        timeline = timeline,
+                                        expanded = row.node.loop.id in expandedLoops,
+                                        onToggle = {
+                                            val id = row.node.loop.id
+                                            expandedLoops = if (id in expandedLoops) expandedLoops - id else expandedLoops + id
+                                        },
+                                        onTimelineChange = onTimelineChange,
+                                        onLoopRenamed = { oldId, newId ->
+                                            if (oldId in expandedLoops) expandedLoops = expandedLoops - oldId + newId
+                                        },
+                                    )
+                                }
+                            }
+                        is SpawnEditorRow.Turn -> {
+                            val turn = row.turn
+                            val spawnsInTurn = turnGroups[turn].orEmpty()
+                            item(key = "turn_$turn") {
+                                SpawnLoopLines(depth = row.depth) {
+                                    SpawnTurnSection(
+                                        turn = turn,
+                                        spawns = spawnsInTurn,
+                                        initiallyExpanded = turn == lastAddedTurn,
+                                        expandRequestKey = if (requestedTurnToOpen == turn) turnOpenRequestNonce else null,
+                                        onRemoveEnemy = { spawn ->
+                                            val newSpawns = enemySpawns.toMutableList().apply { remove(spawn) }
+                                            onEnemySpawnsChange(newSpawns)
+                                        },
+                                        onDeleteTurn = {
+                                            if (turn == maxTurnNumber) {
+                                                onTimelineChange(timeline.deleteTurn(turn))
+                                            }
+                                        },
+                                        onClearTurn = {
+                                            onEnemySpawnsChange(enemySpawns.filter { it.spawnTurn != turn }.toMutableList())
+                                        },
+                                        canDeleteTurn = turn == maxTurnNumber,
+                                        onCopyTurn = {
+                                            // Unit ids must stay unique, so the copy does not take them over.
+                                            onTimelineChange(
+                                                timeline.copy(
+                                                    spawns = enemySpawns + spawnsInTurn.map { it.copy(spawnTurn = maxTurnNumber + 1, unitId = null) },
+                                                    maxTurn = maxTurnNumber + 1,
+                                                ),
+                                            )
+                                        },
+                                        onAddEnemy = { onShowEnemyDialog(turn) },
+                                        onMoveTurnUp = {
+                                            if (turn > 1) onEnemySpawnsChange(swapTurns(enemySpawns, turn, turn - 1))
+                                        },
+                                        onMoveTurnDown = {
+                                            if (turn < maxTurnNumber) onEnemySpawnsChange(swapTurns(enemySpawns, turn, turn + 1))
+                                        },
+                                        canMoveUp = turn > 1,
+                                        canMoveDown = turn < maxTurnNumber,
+                                        onChangeSpawnPoint = { spawn ->
+                                            spawnToChange = spawn
+                                        },
+                                        onChangeLevel = { spawn ->
+                                            spawnToChangeLevel = spawn
+                                        },
+                                        onChangeTurnLevel = {
+                                            turnToChangeLevel = turn
+                                        },
+                                        onSaveAsTemplate = {
+                                            turnToSaveTemplate = turn
+                                            templateName = "Turn $turn"
+                                            templateDescription = ""
+                                        },
+                                        onCreateLoop = { onTimelineChange(timeline.createLoop(turn)) },
+                                        onEditLoopOptions =
+                                            if (timeline.loops.isNotEmpty()) {
+                                                { spawn -> spawnForLoopOptions = spawn }
+                                            } else {
+                                                null
+                                            },
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
         }
+        SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
     }
 
     spawnForLoopOptions?.let { spawn ->

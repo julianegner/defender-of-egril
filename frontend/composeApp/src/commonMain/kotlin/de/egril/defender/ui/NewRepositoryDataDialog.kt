@@ -27,79 +27,84 @@ fun NewRepositoryDataDialog(
             Text(text = stringResource(Res.string.new_repository_data_title))
         },
         text = {
+            val scrollState = rememberScrollState()
             SelectionContainer {
-                Column(
-                    modifier =
-                        Modifier
-                            .verticalScroll(rememberScrollState())
-                            .padding(vertical = 8.dp),
-                ) {
-                    Text(
-                        text = stringResource(Res.string.new_repository_data_message),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    if (newData.newMaps.isNotEmpty()) {
+                Box {
+                    Column(
+                        modifier =
+                            Modifier
+                                .verticalScroll(scrollState)
+                                .padding(vertical = 8.dp)
+                                .padding(end = 12.dp),
+                    ) {
                         Text(
-                            text = stringResource(Res.string.new_maps_found, newData.newMaps.size),
+                            text = stringResource(Res.string.new_repository_data_message),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        newData.newMaps.take(5).forEach { mapId ->
-                            Text(
-                                text = "  • $mapId",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                        if (newData.newMaps.size > 5) {
-                            Text(
-                                text = "  • ${stringResource(Res.string.and_more, newData.newMaps.size - 5)}",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(8.dp))
-                    }
 
-                    if (newData.newLevels.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        if (newData.newMaps.isNotEmpty()) {
+                            Text(
+                                text = stringResource(Res.string.new_maps_found, newData.newMaps.size),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            newData.newMaps.take(5).forEach { mapId ->
+                                Text(
+                                    text = "  • $mapId",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            if (newData.newMaps.size > 5) {
+                                Text(
+                                    text = "  • ${stringResource(Res.string.and_more, newData.newMaps.size - 5)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
+
+                        if (newData.newLevels.isNotEmpty()) {
+                            Text(
+                                text = stringResource(Res.string.new_levels_found, newData.newLevels.size),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            newData.newLevels.take(5).forEach { levelId ->
+                                Text(
+                                    text = "  • $levelId",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            if (newData.newLevels.size > 5) {
+                                Text(
+                                    text = "  • ${stringResource(Res.string.and_more, newData.newLevels.size - 5)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
+
+                        if (newData.hasNewSequence) {
+                            Text(
+                                text = stringResource(Res.string.sequence_will_be_replaced),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.tertiary,
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
                         Text(
-                            text = stringResource(Res.string.new_levels_found, newData.newLevels.size),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        newData.newLevels.take(5).forEach { levelId ->
-                            Text(
-                                text = "  • $levelId",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                        if (newData.newLevels.size > 5) {
-                            Text(
-                                text = "  • ${stringResource(Res.string.and_more, newData.newLevels.size - 5)}",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(8.dp))
-                    }
-
-                    if (newData.hasNewSequence) {
-                        Text(
-                            text = stringResource(Res.string.sequence_will_be_replaced),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.tertiary,
+                            text = stringResource(Res.string.sequence_backup_warning),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
                         )
                     }
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    Text(
-                        text = stringResource(Res.string.sequence_backup_warning),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
-                    )
+                    SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
                 }
             }
         },

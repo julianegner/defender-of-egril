@@ -5,7 +5,6 @@ package de.egril.defender.ui.feedback
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -19,6 +18,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.TooltipWrapper
 import de.egril.defender.ui.gameplay.ShortcutKeyChip
 import de.egril.defender.ui.settings.AppSettings
@@ -178,12 +178,12 @@ private fun FeedbackDialog(
                 }
 
                 // Scrollable form content
-                Column(
+                ScrollableColumnWithScrollbar(
+                    scrollState = scrollState,
                     modifier =
                         Modifier
                             .weight(1f)
-                            .fillMaxWidth()
-                            .verticalScroll(scrollState),
+                            .fillMaxWidth(),
                 ) {
                     FeedbackFormContent(
                         showTitle = false,

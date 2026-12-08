@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -12,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.*
 import de.egril.defender.model.DefenderType
+import de.egril.defender.ui.IconGridScrollbar
 import de.egril.defender.ui.editor.ConfirmationDialog
 import de.egril.defender.ui.editor.CreateLevelDialog
 import de.egril.defender.ui.editor.getDefaultAuthorName
@@ -166,45 +168,50 @@ internal fun LevelEditorContent(
                 modifier = Modifier.padding(bottom = 8.dp),
             )
 
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(minSize = 300.dp),
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(levels.value) { level ->
-                    LevelCard(
-                        level = level,
-                        isSelected = selectedLevelId == level.id,
-                        onSelect = {
-                            selectedLevelId = level.id
-                            editingLevel = level
-                        },
-                        onCopy = {
-                            // Copy the level with a new ID and " - Copy" suffix
-                            val copyTitle = "${level.title} - Copy"
-                            val sanitizedTitle =
-                                copyTitle
-                                    .trim()
-                                    .lowercase()
-                                    .replace(" ", "_")
-                                    .replace(Regex("[^a-z0-9_]"), "")
-                                    .replace(Regex("_+"), "_") // Collapse consecutive underscores
-                            val newId = "${sanitizedTitle}_${Random.nextInt(1000, 9999)}"
-                            val copiedLevel =
-                                level.copy(
-                                    id = newId,
-                                    title = copyTitle,
-                                    isOfficial = false, // Copied levels are always user levels
-                                )
-                            EditorStorage.saveLevel(copiedLevel)
-                            levels.value = EditorStorage.getAllLevels()
-                        },
-                        onDelete = {
-                            levelToDelete = level
-                        },
-                    )
+            val levelListState = rememberLazyGridState()
+            Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                LazyVerticalGrid(
+                    state = levelListState,
+                    columns = GridCells.Adaptive(minSize = 300.dp),
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(levels.value) { level ->
+                        LevelCard(
+                            level = level,
+                            isSelected = selectedLevelId == level.id,
+                            onSelect = {
+                                selectedLevelId = level.id
+                                editingLevel = level
+                            },
+                            onCopy = {
+                                // Copy the level with a new ID and " - Copy" suffix
+                                val copyTitle = "${level.title} - Copy"
+                                val sanitizedTitle =
+                                    copyTitle
+                                        .trim()
+                                        .lowercase()
+                                        .replace(" ", "_")
+                                        .replace(Regex("[^a-z0-9_]"), "")
+                                        .replace(Regex("_+"), "_") // Collapse consecutive underscores
+                                val newId = "${sanitizedTitle}_${Random.nextInt(1000, 9999)}"
+                                val copiedLevel =
+                                    level.copy(
+                                        id = newId,
+                                        title = copyTitle,
+                                        isOfficial = false, // Copied levels are always user levels
+                                    )
+                                EditorStorage.saveLevel(copiedLevel)
+                                levels.value = EditorStorage.getAllLevels()
+                            },
+                            onDelete = {
+                                levelToDelete = level
+                            },
+                        )
+                    }
                 }
+                IconGridScrollbar(levelListState)
             }
         }
     }

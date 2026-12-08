@@ -2,6 +2,7 @@ package de.egril.defender.ui.gameplay
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +28,8 @@ import androidx.compose.ui.unit.sp
 import com.hyperether.resources.stringResource
 import de.egril.defender.model.GameState
 import de.egril.defender.model.LevelEvent
+import de.egril.defender.ui.SharedVerticalScrollbar
+import de.egril.defender.ui.rememberScrollbarAdapter
 import defender_of_egril.composeapp.generated.resources.Res
 import defender_of_egril.composeapp.generated.resources.in_x_turns
 import defender_of_egril.composeapp.generated.resources.turn
@@ -56,16 +60,21 @@ fun UpcomingEventsPanel(
             defaultExpanded = true,
             forceExpanded = forceExpanded,
         ) {
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                items(
-                    items = upcomingEvents,
-                    key = { event -> "upcoming-event-${event.id}" },
-                ) { event ->
-                    UpcomingEventItem(event, currentTurn)
+            val upcomingListState = rememberLazyListState()
+            Box(modifier = Modifier.fillMaxWidth()) {
+                LazyColumn(
+                    state = upcomingListState,
+                    modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    items(
+                        items = upcomingEvents,
+                        key = { event -> "upcoming-event-${event.id}" },
+                    ) { event ->
+                        UpcomingEventItem(event, currentTurn)
+                    }
                 }
+                SharedVerticalScrollbar(rememberScrollbarAdapter(upcomingListState))
             }
         }
         Spacer(modifier = Modifier.height(16.dp))

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -34,6 +35,7 @@ import de.egril.defender.model.SupportObjectType
 import de.egril.defender.model.SupportSpell
 import de.egril.defender.model.isIndefiniteSupportCount
 import de.egril.defender.model.supportCountDisplayText
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.gameplay.SpellTargetIcon
 import de.egril.defender.ui.gameplay.localizedCooldownPowerName
 import de.egril.defender.ui.gameplay.localizedFiefName
@@ -46,6 +48,7 @@ import de.egril.defender.ui.icon.MoneyIcon
 import de.egril.defender.ui.icon.PentagramIcon
 import de.egril.defender.ui.icon.TrapIcon
 import de.egril.defender.ui.icon.WoodIcon
+import de.egril.defender.ui.rememberScrollbarAdapter
 import defender_of_egril.composeapp.generated.resources.Res
 import defender_of_egril.composeapp.generated.resources.cooldown_turns_label
 import defender_of_egril.composeapp.generated.resources.damage_label
@@ -78,151 +81,156 @@ fun SupportsTab(
     supports: LevelSupports,
     onSupportsChange: (LevelSupports) -> Unit,
 ) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        item {
-            Text(
-                text = stringResource(Res.string.supports_intro),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+    val listState = rememberLazyListState()
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            item {
+                Text(
+                    text = stringResource(Res.string.supports_intro),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
 
-        // Placable objects section
-        item {
-            SectionHeader(stringResource(Res.string.supports_objects_section))
-        }
-        items(SupportObjectType.entries) { type ->
-            val existing = supports.objects.firstOrNull { it.type == type }
-            SupportObjectRow(
-                type = type,
-                supportObject = existing,
-                onToggle = { checked ->
-                    val newObjects =
-                        if (checked) {
-                            supports.objects + SupportObject(type = type)
-                        } else {
-                            supports.objects.filterNot { it.type == type }
-                        }
-                    onSupportsChange(supports.copy(objects = newObjects))
-                },
-                onCountChange = { newCount ->
-                    val newObjects =
-                        supports.objects.map {
-                            if (it.type == type) it.copy(count = newCount) else it
-                        }
-                    onSupportsChange(supports.copy(objects = newObjects))
-                },
-                onDamageChange = { newDamage ->
-                    val newObjects =
-                        supports.objects.map {
-                            if (it.type == type) it.copy(damage = newDamage) else it
-                        }
-                    onSupportsChange(supports.copy(objects = newObjects))
-                },
-                onHealthChange = { newHealth ->
-                    val newObjects =
-                        supports.objects.map {
-                            if (it.type == type) it.copy(healthPoints = newHealth) else it
-                        }
-                    onSupportsChange(supports.copy(objects = newObjects))
-                },
-            )
-        }
+            // Placable objects section
+            item {
+                SectionHeader(stringResource(Res.string.supports_objects_section))
+            }
+            items(SupportObjectType.entries) { type ->
+                val existing = supports.objects.firstOrNull { it.type == type }
+                SupportObjectRow(
+                    type = type,
+                    supportObject = existing,
+                    onToggle = { checked ->
+                        val newObjects =
+                            if (checked) {
+                                supports.objects + SupportObject(type = type)
+                            } else {
+                                supports.objects.filterNot { it.type == type }
+                            }
+                        onSupportsChange(supports.copy(objects = newObjects))
+                    },
+                    onCountChange = { newCount ->
+                        val newObjects =
+                            supports.objects.map {
+                                if (it.type == type) it.copy(count = newCount) else it
+                            }
+                        onSupportsChange(supports.copy(objects = newObjects))
+                    },
+                    onDamageChange = { newDamage ->
+                        val newObjects =
+                            supports.objects.map {
+                                if (it.type == type) it.copy(damage = newDamage) else it
+                            }
+                        onSupportsChange(supports.copy(objects = newObjects))
+                    },
+                    onHealthChange = { newHealth ->
+                        val newObjects =
+                            supports.objects.map {
+                                if (it.type == type) it.copy(healthPoints = newHealth) else it
+                            }
+                        onSupportsChange(supports.copy(objects = newObjects))
+                    },
+                )
+            }
 
-        // Spell tokens section
-        item {
-            SectionHeader(stringResource(Res.string.supports_spells_section))
-        }
-        items(SpellType.entries) { spell ->
-            val existing = supports.spells.firstOrNull { it.spell == spell }
-            SupportSpellRow(
-                spell = spell,
-                supportSpell = existing,
-                onToggle = { checked ->
-                    val newSpells =
-                        if (checked) {
-                            supports.spells + SupportSpell(spell = spell)
-                        } else {
-                            supports.spells.filterNot { it.spell == spell }
-                        }
-                    onSupportsChange(supports.copy(spells = newSpells))
-                },
-                onCountChange = { newCount ->
-                    val newSpells =
-                        supports.spells.map {
-                            if (it.spell == spell) it.copy(count = newCount) else it
-                        }
-                    onSupportsChange(supports.copy(spells = newSpells))
-                },
-            )
-        }
+            // Spell tokens section
+            item {
+                SectionHeader(stringResource(Res.string.supports_spells_section))
+            }
+            items(SpellType.entries) { spell ->
+                val existing = supports.spells.firstOrNull { it.spell == spell }
+                SupportSpellRow(
+                    spell = spell,
+                    supportSpell = existing,
+                    onToggle = { checked ->
+                        val newSpells =
+                            if (checked) {
+                                supports.spells + SupportSpell(spell = spell)
+                            } else {
+                                supports.spells.filterNot { it.spell == spell }
+                            }
+                        onSupportsChange(supports.copy(spells = newSpells))
+                    },
+                    onCountChange = { newCount ->
+                        val newSpells =
+                            supports.spells.map {
+                                if (it.spell == spell) it.copy(count = newCount) else it
+                            }
+                        onSupportsChange(supports.copy(spells = newSpells))
+                    },
+                )
+            }
 
-        // Cooldown powers section
-        item {
-            SectionHeader(stringResource(Res.string.supports_cooldown_powers_section))
-        }
-        items(CooldownPowerType.entries) { type ->
-            val existing = supports.cooldownPowers.firstOrNull { it.type == type }
-            CooldownPowerRow(
-                type = type,
-                power = existing,
-                onToggle = { checked ->
-                    val newPowers =
-                        if (checked) {
-                            supports.cooldownPowers + CooldownPower(type = type)
-                        } else {
-                            supports.cooldownPowers.filterNot { it.type == type }
-                        }
-                    onSupportsChange(supports.copy(cooldownPowers = newPowers))
-                },
-                onCooldownChange = { newCooldown ->
-                    val newPowers =
-                        supports.cooldownPowers.map {
-                            if (it.type == type) it.copy(cooldownTurns = newCooldown) else it
-                        }
-                    onSupportsChange(supports.copy(cooldownPowers = newPowers))
-                },
-                onStartActiveChange = { startActive ->
-                    val newPowers =
-                        supports.cooldownPowers.map {
-                            if (it.type == type) it.copy(startActive = startActive) else it
-                        }
-                    onSupportsChange(supports.copy(cooldownPowers = newPowers))
-                },
-            )
-        }
+            // Cooldown powers section
+            item {
+                SectionHeader(stringResource(Res.string.supports_cooldown_powers_section))
+            }
+            items(CooldownPowerType.entries) { type ->
+                val existing = supports.cooldownPowers.firstOrNull { it.type == type }
+                CooldownPowerRow(
+                    type = type,
+                    power = existing,
+                    onToggle = { checked ->
+                        val newPowers =
+                            if (checked) {
+                                supports.cooldownPowers + CooldownPower(type = type)
+                            } else {
+                                supports.cooldownPowers.filterNot { it.type == type }
+                            }
+                        onSupportsChange(supports.copy(cooldownPowers = newPowers))
+                    },
+                    onCooldownChange = { newCooldown ->
+                        val newPowers =
+                            supports.cooldownPowers.map {
+                                if (it.type == type) it.copy(cooldownTurns = newCooldown) else it
+                            }
+                        onSupportsChange(supports.copy(cooldownPowers = newPowers))
+                    },
+                    onStartActiveChange = { startActive ->
+                        val newPowers =
+                            supports.cooldownPowers.map {
+                                if (it.type == type) it.copy(startActive = startActive) else it
+                            }
+                        onSupportsChange(supports.copy(cooldownPowers = newPowers))
+                    },
+                )
+            }
 
-        // Fiefs section
-        item {
-            SectionHeader(stringResource(Res.string.supports_fiefs_section))
+            // Fiefs section
+            item {
+                SectionHeader(stringResource(Res.string.supports_fiefs_section))
+            }
+            items(FiefType.entries) { type ->
+                val existing = supports.fiefs.firstOrNull { it.type == type }
+                SupportFiefRow(
+                    type = type,
+                    supportFief = existing,
+                    onToggle = { checked ->
+                        val newFiefs =
+                            if (checked) {
+                                supports.fiefs + SupportFief(type = type)
+                            } else {
+                                supports.fiefs.filterNot { it.type == type }
+                            }
+                        onSupportsChange(supports.copy(fiefs = newFiefs))
+                    },
+                    onCountChange = { newCount ->
+                        val newFiefs =
+                            supports.fiefs.map {
+                                if (it.type == type) it.copy(count = newCount) else it
+                            }
+                        onSupportsChange(supports.copy(fiefs = newFiefs))
+                    },
+                )
+            }
         }
-        items(FiefType.entries) { type ->
-            val existing = supports.fiefs.firstOrNull { it.type == type }
-            SupportFiefRow(
-                type = type,
-                supportFief = existing,
-                onToggle = { checked ->
-                    val newFiefs =
-                        if (checked) {
-                            supports.fiefs + SupportFief(type = type)
-                        } else {
-                            supports.fiefs.filterNot { it.type == type }
-                        }
-                    onSupportsChange(supports.copy(fiefs = newFiefs))
-                },
-                onCountChange = { newCount ->
-                    val newFiefs =
-                        supports.fiefs.map {
-                            if (it.type == type) it.copy(count = newCount) else it
-                        }
-                    onSupportsChange(supports.copy(fiefs = newFiefs))
-                },
-            )
-        }
+        SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
     }
 }
 
