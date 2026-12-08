@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import de.egril.defender.ui.rememberScrollbarAdapter
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +29,7 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.model.GameState
 import de.egril.defender.model.LevelEvent
 import de.egril.defender.ui.SharedVerticalScrollbar
+import de.egril.defender.ui.rememberScrollbarAdapter
 import defender_of_egril.composeapp.generated.resources.Res
 import defender_of_egril.composeapp.generated.resources.in_x_turns
 import defender_of_egril.composeapp.generated.resources.turn

@@ -7,7 +7,6 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import de.egril.defender.ui.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -44,11 +43,12 @@ import de.egril.defender.editor.validateAllPrerequisites
 import de.egril.defender.ui.LevelSequenceScrollbar
 import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.SharedVerticalScrollbar
-import de.egril.defender.ui.showDesktopScrollbars
 import de.egril.defender.ui.editor.localizedText
 import de.egril.defender.ui.editor.worldmap.PlaceNewLevelsDialog
 import de.egril.defender.ui.icon.CheckmarkIcon
 import de.egril.defender.ui.icon.WarningIcon
+import de.egril.defender.ui.rememberScrollbarAdapter
+import de.egril.defender.ui.showDesktopScrollbars
 import defender_of_egril.composeapp.generated.resources.*
 import defender_of_egril.composeapp.generated.resources.Res
 

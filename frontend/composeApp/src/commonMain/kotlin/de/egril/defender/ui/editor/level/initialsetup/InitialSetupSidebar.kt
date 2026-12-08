@@ -2,7 +2,6 @@ package de.egril.defender.ui.editor.level.initialsetup
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.rememberLazyListState
-import de.egril.defender.ui.LazyColumnWithScrollbar
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -14,6 +13,7 @@ import de.egril.defender.model.AttackerType
 import de.egril.defender.model.BridgeType
 import de.egril.defender.model.DefenderType
 import de.egril.defender.model.FiefType
+import de.egril.defender.ui.LazyColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
 
 /**

@@ -2,7 +2,6 @@ package de.egril.defender.ui.editor.map
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -12,6 +11,7 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.editor.*
 import de.egril.defender.model.Position
 import de.egril.defender.model.TargetType
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.editor.SaveAsDialog
 import defender_of_egril.composeapp.generated.resources.*
 import kotlinx.coroutines.CoroutineScope

@@ -24,6 +24,7 @@ import com.hyperether.resources.AppLocale
 import com.hyperether.resources.LocalizedStrings
 import com.hyperether.resources.currentLanguage
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.ui.settings.buildShortcutBindingFromEvent
 import de.egril.defender.ui.settings.formatShortcutBindingForDisplay
@@ -50,7 +51,6 @@ import de.egril.defender.ui.settings.saveShortcutToggleEnemyList
 import de.egril.defender.ui.settings.saveShortcutToggleSpellMenu
 import de.egril.defender.ui.settings.saveShortcutUndoOrSellSelectedTower
 import de.egril.defender.ui.settings.saveShortcutUpgradeSelectedTower
-import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
 
 private val SHORTCUT_KEY_COLUMN_MIN_WIDTH = 140.dp

@@ -7,7 +7,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import de.egril.defender.ui.rememberScrollbarAdapter
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,6 +22,7 @@ import de.egril.defender.ui.*
 import de.egril.defender.ui.hexagon.HexagonShape
 import de.egril.defender.ui.icon.enemy.EnemyIcon
 import de.egril.defender.ui.icon.enemy.EnemyTypeIcon
+import de.egril.defender.ui.rememberScrollbarAdapter
 import defender_of_egril.composeapp.generated.resources.*
 
 @Composable
@@ -46,154 +46,154 @@ fun GameLegend(
                 modifier = Modifier.fillMaxSize().padding(end = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-            item {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    "${stringResource(Res.string.areas_label)}:",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
+                item {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        "${stringResource(Res.string.areas_label)}:",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
 
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.BuildStrip,
-                    label = "",
-                    description = stringResource(Res.string.build_strip),
-                    border = borderColor,
-                    tileType = de.egril.defender.editor.TileType.BUILD_AREA,
-                )
-            }
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.Path,
-                    label = "", // ⬡
-                    description = stringResource(Res.string.enemy_path),
-                    border = borderColor,
-                    tileType = de.egril.defender.editor.TileType.PATH,
-                )
-            }
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.River,
-                    label = "",
-                    description = stringResource(Res.string.river),
-                    border = borderColor,
-                    tileType = de.egril.defender.editor.TileType.RIVER,
-                )
-            }
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.NonPlayable,
-                    label = "",
-                    description = stringResource(Res.string.non_playable),
-                    border = borderColor,
-                    tileType = de.egril.defender.editor.TileType.NO_PLAY,
-                )
-            }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.BuildStrip,
+                        label = "",
+                        description = stringResource(Res.string.build_strip),
+                        border = borderColor,
+                        tileType = de.egril.defender.editor.TileType.BUILD_AREA,
+                    )
+                }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.Path,
+                        label = "", // ⬡
+                        description = stringResource(Res.string.enemy_path),
+                        border = borderColor,
+                        tileType = de.egril.defender.editor.TileType.PATH,
+                    )
+                }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.River,
+                        label = "",
+                        description = stringResource(Res.string.river),
+                        border = borderColor,
+                        tileType = de.egril.defender.editor.TileType.RIVER,
+                    )
+                }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.NonPlayable,
+                        label = "",
+                        description = stringResource(Res.string.non_playable),
+                        border = borderColor,
+                        tileType = de.egril.defender.editor.TileType.NO_PLAY,
+                    )
+                }
 
-            item {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    "${stringResource(Res.string.special_label)}:",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
+                item {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        "${stringResource(Res.string.special_label)}:",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
 
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.Path,
-                    label = stringResource(Res.string.spawn),
-                    description = stringResource(Res.string.spawn_desc),
-                    border = GamePlayColors.Warning,
-                    borderWidth = 3.dp,
-                )
-            }
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.Path,
-                    label = stringResource(Res.string.target),
-                    description = stringResource(Res.string.target_desc),
-                    border = GamePlayColors.Success,
-                    borderWidth = 3.dp,
-                )
-            }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.Path,
+                        label = stringResource(Res.string.spawn),
+                        description = stringResource(Res.string.spawn_desc),
+                        border = GamePlayColors.Warning,
+                        borderWidth = 3.dp,
+                    )
+                }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.Path,
+                        label = stringResource(Res.string.target),
+                        description = stringResource(Res.string.target_desc),
+                        border = GamePlayColors.Success,
+                        borderWidth = 3.dp,
+                    )
+                }
 
-            item {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    "${stringResource(Res.string.units_label)}:",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
+                item {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        "${stringResource(Res.string.units_label)}:",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
 
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.Info,
-                    label = "",
-                    description = stringResource(Res.string.tower_ready),
-                    border = GamePlayColors.Info,
-                    borderWidth = 3.dp,
-                )
-            }
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.Building,
-                    label = "",
-                    description = stringResource(Res.string.tower_building),
-                    border = GamePlayColors.Building,
-                    borderWidth = 3.dp,
-                )
-            }
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.InfoLight,
-                    label = "",
-                    description = stringResource(Res.string.tower_no_actions),
-                    border = GamePlayColors.Info,
-                    borderWidth = 3.dp,
-                )
-            }
-            item {
-                LegendItemHex(
-                    color = GamePlayColors.Error,
-                    label = "",
-                    description = stringResource(Res.string.enemy_unit),
-                    border = GamePlayColors.Error,
-                    borderWidth = 3.dp,
-                )
-            }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.Info,
+                        label = "",
+                        description = stringResource(Res.string.tower_ready),
+                        border = GamePlayColors.Info,
+                        borderWidth = 3.dp,
+                    )
+                }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.Building,
+                        label = "",
+                        description = stringResource(Res.string.tower_building),
+                        border = GamePlayColors.Building,
+                        borderWidth = 3.dp,
+                    )
+                }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.InfoLight,
+                        label = "",
+                        description = stringResource(Res.string.tower_no_actions),
+                        border = GamePlayColors.Info,
+                        borderWidth = 3.dp,
+                    )
+                }
+                item {
+                    LegendItemHex(
+                        color = GamePlayColors.Error,
+                        label = "",
+                        description = stringResource(Res.string.enemy_unit),
+                        border = GamePlayColors.Error,
+                        borderWidth = 3.dp,
+                    )
+                }
 
-            item {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    "${stringResource(Res.string.info_label)}:",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
+                item {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        "${stringResource(Res.string.info_label)}:",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
 
-            item {
-                Text(
-                    "• ${stringResource(Res.string.legend_info_ballista)}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = GamePlayColors.WarningDark,
-                )
-            }
-            item {
-                Text("• ${stringResource(Res.string.legend_info_tower_icons)}", style = MaterialTheme.typography.bodySmall)
-            }
-            item {
-                Text(
-                    "• ${stringResource(Res.string.legend_info_tower_actions)}",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-            item {
-                Text("• ${stringResource(Res.string.legend_info_enemy_health)}", style = MaterialTheme.typography.bodySmall)
-            }
+                item {
+                    Text(
+                        "• ${stringResource(Res.string.legend_info_ballista)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = GamePlayColors.WarningDark,
+                    )
+                }
+                item {
+                    Text("• ${stringResource(Res.string.legend_info_tower_icons)}", style = MaterialTheme.typography.bodySmall)
+                }
+                item {
+                    Text(
+                        "• ${stringResource(Res.string.legend_info_tower_actions)}",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                item {
+                    Text("• ${stringResource(Res.string.legend_info_enemy_health)}", style = MaterialTheme.typography.bodySmall)
+                }
             }
             SharedVerticalScrollbar(rememberScrollbarAdapter(legendListState))
         }
@@ -343,85 +343,84 @@ fun EnemyListPanel(
                 modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-
-            if (activeEnemies.isNotEmpty()) {
-                item(key = "header-active") {
-                    Text(
-                        "${stringResource(Res.string.on_map)}:",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = GamePlayColors.ErrorDark,
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                }
-            }
-            items(
-                items = activeEnemies,
-                key = { attacker -> "active-${attacker.id}" },
-            ) { attacker ->
-                // Key by id, position and health to force recomposition when enemy moves or takes damage
-                key(
-                    attacker.id,
-                    attacker.position.value.x,
-                    attacker.position.value.y,
-                    attacker.currentHealth.value,
-                ) {
-                    EnemyItemDetailed(
-                        attacker = attacker,
-                        showPosition = true,
-                        isInShadowFog = attacker.position.value in shadowFogPositions,
-                    )
-                }
-                Spacer(modifier = Modifier.height(4.dp))
-            }
-
-            if (submergedEnemies.isNotEmpty()) {
-                item(key = "header-submerged") {
-                    if (activeEnemies.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(8.dp))
+                if (activeEnemies.isNotEmpty()) {
+                    item(key = "header-active") {
+                        Text(
+                            "${stringResource(Res.string.on_map)}:",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = GamePlayColors.ErrorDark,
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
                     }
-                    Text(
-                        "${stringResource(Res.string.submerged_enemies)}:",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = GamePlayColors.Info,
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
                 }
                 items(
-                    items = submergedEnemies,
-                    key = { attacker -> "submerged-${attacker.id}" },
+                    items = activeEnemies,
+                    key = { attacker -> "active-${attacker.id}" },
                 ) { attacker ->
-                    EnemyItemDetailed(
-                        attacker = attacker,
-                        showPosition = true,
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                }
-            }
-
-            // Planned enemy spawns (show what's left to spawn with turn information)
-            if (plannedSpawns.isNotEmpty()) {
-                item(key = "header-planned") {
-                    if (activeEnemies.isNotEmpty() || submergedEnemies.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(8.dp))
+                    // Key by id, position and health to force recomposition when enemy moves or takes damage
+                    key(
+                        attacker.id,
+                        attacker.position.value.x,
+                        attacker.position.value.y,
+                        attacker.currentHealth.value,
+                    ) {
+                        EnemyItemDetailed(
+                            attacker = attacker,
+                            showPosition = true,
+                            isInShadowFog = attacker.position.value in shadowFogPositions,
+                        )
                     }
-                    Text(
-                        "${stringResource(Res.string.planned_spawns)}:",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = GamePlayColors.Warning,
-                    )
                     Spacer(modifier = Modifier.height(4.dp))
                 }
-                itemsIndexed(
-                    items = plannedSpawns,
-                    key = { index, _ -> "planned-$index" },
-                ) { index, plannedSpawn ->
-                    PlannedEnemyItem(plannedSpawn, gameState.turnNumber.value)
-                    Spacer(modifier = Modifier.height(4.dp))
+
+                if (submergedEnemies.isNotEmpty()) {
+                    item(key = "header-submerged") {
+                        if (activeEnemies.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
+                        Text(
+                            "${stringResource(Res.string.submerged_enemies)}:",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = GamePlayColors.Info,
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
+                    items(
+                        items = submergedEnemies,
+                        key = { attacker -> "submerged-${attacker.id}" },
+                    ) { attacker ->
+                        EnemyItemDetailed(
+                            attacker = attacker,
+                            showPosition = true,
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
                 }
-            }
+
+                // Planned enemy spawns (show what's left to spawn with turn information)
+                if (plannedSpawns.isNotEmpty()) {
+                    item(key = "header-planned") {
+                        if (activeEnemies.isNotEmpty() || submergedEnemies.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
+                        Text(
+                            "${stringResource(Res.string.planned_spawns)}:",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = GamePlayColors.Warning,
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
+                    itemsIndexed(
+                        items = plannedSpawns,
+                        key = { index, _ -> "planned-$index" },
+                    ) { index, plannedSpawn ->
+                        PlannedEnemyItem(plannedSpawn, gameState.turnNumber.value)
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
+                }
             }
             SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
         }

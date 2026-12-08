@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import de.egril.defender.ui.rememberScrollbarAdapter
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -44,6 +43,7 @@ import de.egril.defender.model.TileZone
 import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.icon.TriangleDownIcon
 import de.egril.defender.ui.icon.TriangleUpIcon
+import de.egril.defender.ui.rememberScrollbarAdapter
 import defender_of_egril.composeapp.generated.resources.Res
 import defender_of_egril.composeapp.generated.resources.add_action
 import defender_of_egril.composeapp.generated.resources.add_event
@@ -100,58 +100,58 @@ fun EventsTab(
 
     val listState = rememberLazyListState()
     Box(modifier = Modifier.fillMaxSize()) {
-    LazyColumn(
-        state = listState,
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        item {
-            Text(
-                text = stringResource(Res.string.events_intro),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        val allIssues = listOfNotNull(issueDescription) + issues
-        if (allIssues.isNotEmpty()) {
-            items(allIssues) { issue ->
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
                 Text(
-                    text = issue,
+                    text = stringResource(Res.string.events_intro),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            val allIssues = listOfNotNull(issueDescription) + issues
+            if (allIssues.isNotEmpty()) {
+                items(allIssues) { issue ->
+                    Text(
+                        text = issue,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+            item {
+                Button(
+                    onClick = {
+                        val newEvent =
+                            LevelEvent(
+                                id = generateEventId(events.events),
+                                condition = EventCondition(type = EventConditionType.TURN_START),
+                            )
+                        onEventsChange(events.copy(events = events.events + newEvent))
+                    },
+                ) {
+                    Text(stringResource(Res.string.add_event))
+                }
+            }
+            itemsIndexed(events.events) { index, event ->
+                EventCard(
+                    index = index,
+                    event = event,
+                    onEventChange = { updateEvent(index, it) },
+                    context = context,
+                    onDelete = {
+                        val updated = events.events.toMutableList()
+                        updated.removeAt(index)
+                        onEventsChange(events.copy(events = updated))
+                    },
                 )
             }
         }
-        item {
-            Button(
-                onClick = {
-                    val newEvent =
-                        LevelEvent(
-                            id = generateEventId(events.events),
-                            condition = EventCondition(type = EventConditionType.TURN_START),
-                        )
-                    onEventsChange(events.copy(events = events.events + newEvent))
-                },
-            ) {
-                Text(stringResource(Res.string.add_event))
-            }
-        }
-        itemsIndexed(events.events) { index, event ->
-            EventCard(
-                index = index,
-                event = event,
-                onEventChange = { updateEvent(index, it) },
-                context = context,
-                onDelete = {
-                    val updated = events.events.toMutableList()
-                    updated.removeAt(index)
-                    onEventsChange(events.copy(events = updated))
-                },
-            )
-        }
-    }
-    SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
+        SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
     }
 }
 

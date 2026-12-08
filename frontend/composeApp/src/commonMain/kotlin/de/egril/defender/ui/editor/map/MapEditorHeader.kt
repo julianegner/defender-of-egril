@@ -3,7 +3,6 @@ package de.egril.defender.ui.editor.map
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,6 +21,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.EditorMap
 import de.egril.defender.editor.TileType
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.TooltipWrapper
 import de.egril.defender.ui.common.AppSlider
 import de.egril.defender.ui.editor.localizedText

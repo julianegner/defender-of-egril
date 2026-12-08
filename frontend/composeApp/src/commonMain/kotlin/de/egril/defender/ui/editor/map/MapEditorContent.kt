@@ -29,8 +29,8 @@ import de.egril.defender.editor.saveMapData
 import de.egril.defender.iam.IamService
 import de.egril.defender.save.CommunityFileInfo
 import de.egril.defender.ui.IconGridScrollbar
-import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.MapImageProvider
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.editor.CreateMapDialog
 import de.egril.defender.ui.editor.getDefaultAuthorName
 import de.egril.defender.ui.editor.level.generator.LevelGenerator
@@ -332,63 +332,63 @@ fun MapEditorContent(
 
             val mapListState = rememberLazyGridState()
             Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
-            LazyVerticalGrid(
-                state = mapListState,
-                columns = GridCells.Adaptive(minSize = 400.dp),
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                // Locally-available maps (official + user + already-downloaded community)
-                items(visibleMaps) { map ->
-                    MapListCard(
-                        map = map,
-                        levelsUsingMap = levelsByMapId[map.id].orEmpty(),
-                        isSelected = selectedMapId == map.id,
-                        onSelect = {
-                            selectedMapId = map.id
-                            editingMap = map
-                        },
-                        onDelete = {
-                            EditorStorage.deleteMap(map.id)
-                            maps.value = allMapsForEditor()
-                        },
-                        onCopy = {
-                            // Create a copy with a new ID
-                            val sanitizedName =
-                                map.name
-                                    .trim()
-                                    .lowercase()
-                                    .replace(" ", "_")
-                                    .replace(Regex("[^a-z0-9_]"), "")
-                                    .replace(Regex("_+"), "_")
-                            val copyId =
-                                if (sanitizedName.isNotEmpty()) {
-                                    "map_${sanitizedName}_copy_${Random.nextInt(1000, 9999)}"
-                                } else {
-                                    "map_${map.id}_copy_${Random.nextInt(1000, 9999)}"
-                                }
-                            val copiedMap =
-                                map.copy(
-                                    id = copyId,
-                                    name = "${map.name} (Copy)",
-                                    isOfficial = false, // Copied maps are never official
-                                )
-                            // Copy the existing PNG image instead of regenerating it
-                            coroutineScope.launch {
-                                EditorStorage.copyMap(map, copiedMap)
+                LazyVerticalGrid(
+                    state = mapListState,
+                    columns = GridCells.Adaptive(minSize = 400.dp),
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    // Locally-available maps (official + user + already-downloaded community)
+                    items(visibleMaps) { map ->
+                        MapListCard(
+                            map = map,
+                            levelsUsingMap = levelsByMapId[map.id].orEmpty(),
+                            isSelected = selectedMapId == map.id,
+                            onSelect = {
+                                selectedMapId = map.id
+                                editingMap = map
+                            },
+                            onDelete = {
+                                EditorStorage.deleteMap(map.id)
                                 maps.value = allMapsForEditor()
-                                selectedMapId = copyId
-                                editingMap = copiedMap
-                            }
-                        },
-                    )
+                            },
+                            onCopy = {
+                                // Create a copy with a new ID
+                                val sanitizedName =
+                                    map.name
+                                        .trim()
+                                        .lowercase()
+                                        .replace(" ", "_")
+                                        .replace(Regex("[^a-z0-9_]"), "")
+                                        .replace(Regex("_+"), "_")
+                                val copyId =
+                                    if (sanitizedName.isNotEmpty()) {
+                                        "map_${sanitizedName}_copy_${Random.nextInt(1000, 9999)}"
+                                    } else {
+                                        "map_${map.id}_copy_${Random.nextInt(1000, 9999)}"
+                                    }
+                                val copiedMap =
+                                    map.copy(
+                                        id = copyId,
+                                        name = "${map.name} (Copy)",
+                                        isOfficial = false, // Copied maps are never official
+                                    )
+                                // Copy the existing PNG image instead of regenerating it
+                                coroutineScope.launch {
+                                    EditorStorage.copyMap(map, copiedMap)
+                                    maps.value = allMapsForEditor()
+                                    selectedMapId = copyId
+                                    editingMap = copiedMap
+                                }
+                            },
+                        )
+                    }
+                    // Remote-only community maps
+                    items(remoteOnlyMaps) { fileInfo ->
+                    }
                 }
-                // Remote-only community maps
-                items(remoteOnlyMaps) { fileInfo ->
-                }
-            }
-            IconGridScrollbar(mapListState)
+                IconGridScrollbar(mapListState)
             }
         }
     }

@@ -3,9 +3,8 @@
 package de.egril.defender.ui.editor.worldmap
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.rememberLazyListState
-import de.egril.defender.ui.LazyColumnWithScrollbar
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,6 +24,7 @@ import de.egril.defender.editor.getAllLevels
 import de.egril.defender.editor.getLevelSequence
 import de.egril.defender.editor.getWorldMapData
 import de.egril.defender.editor.saveWorldMapData
+import de.egril.defender.ui.LazyColumnWithScrollbar
 import de.egril.defender.ui.icon.CheckmarkIcon
 import de.egril.defender.ui.settings.AppSettings
 import defender_of_egril.composeapp.generated.resources.*

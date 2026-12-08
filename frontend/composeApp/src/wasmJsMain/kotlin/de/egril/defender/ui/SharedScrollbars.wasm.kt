@@ -18,16 +18,13 @@ import androidx.compose.ui.unit.dp
 actual typealias ScrollbarAdapter = androidx.compose.foundation.v2.ScrollbarAdapter
 
 @Composable
-actual fun rememberScrollbarAdapter(scrollState: ScrollState): ScrollbarAdapter =
-    androidx.compose.foundation.rememberScrollbarAdapter(scrollState)
+actual fun rememberScrollbarAdapter(scrollState: ScrollState): ScrollbarAdapter = androidx.compose.foundation.rememberScrollbarAdapter(scrollState)
 
 @Composable
-actual fun rememberScrollbarAdapter(listState: LazyListState): ScrollbarAdapter =
-    androidx.compose.foundation.rememberScrollbarAdapter(listState)
+actual fun rememberScrollbarAdapter(listState: LazyListState): ScrollbarAdapter = androidx.compose.foundation.rememberScrollbarAdapter(listState)
 
 @Composable
-actual fun rememberScrollbarAdapter(gridState: LazyGridState): ScrollbarAdapter =
-    androidx.compose.foundation.rememberScrollbarAdapter(gridState)
+actual fun rememberScrollbarAdapter(gridState: LazyGridState): ScrollbarAdapter = androidx.compose.foundation.rememberScrollbarAdapter(gridState)
 
 @Composable
 private fun sharedScrollbarStyle(): ScrollbarStyle =

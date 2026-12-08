@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import de.egril.defender.ui.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -35,6 +34,7 @@ import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.editor.RiverFlowIndicator
 import de.egril.defender.ui.editor.TileTypeButton
 import de.egril.defender.ui.icon.PencilIcon
+import de.egril.defender.ui.rememberScrollbarAdapter
 import defender_of_egril.composeapp.generated.resources.Res
 import defender_of_egril.composeapp.generated.resources.flow_direction
 import defender_of_egril.composeapp.generated.resources.flow_speed
