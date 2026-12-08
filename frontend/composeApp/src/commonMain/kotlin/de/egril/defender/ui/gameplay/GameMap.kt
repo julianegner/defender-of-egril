@@ -385,10 +385,11 @@ fun GameGrid(
                     val isHovering = hoveredPosition == position
                     // Only the hovered, already-selected target gets the attack cursor (a click then attacks).
                     // Hovering an unselected target shows no special cursor. Other cells get a stable `false`.
-                    val isReadyAttackTarget = isHovering &&
-                        selectedTargetPosition == position &&
-                        gameState.spellTargeting.value == null &&
-                        selectedDefenderForGrid?.let { gameState.manualAttackTargetAt(it, position) } != null
+                    val isReadyAttackTarget =
+                        isHovering &&
+                            selectedTargetPosition == position &&
+                            gameState.spellTargeting.value == null &&
+                            selectedDefenderForGrid?.let { gameState.manualAttackTargetAt(it, position) } != null
                     val isBuildingMode = selectedDefenderType != null
 
                     // Pre-compute isInPreviewRange here because it depends on hoveredPosition (which

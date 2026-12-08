@@ -72,11 +72,13 @@ internal fun ColumnScope.GamePlayMapArea(
                     }
 
                     // Attack shortcuts: Ctrl+click, long touch press, or clicking the already selected target
-                    val attackGesture = gestureTracker.ctrlPressedOnLastPress ||
-                        gestureTracker.isLongTap ||
-                        selectedTargetPosition == position
-                    val attackingDefender = selectedDefenderId
-                        ?.let { id -> gameState.defenders.find { it.id == id } }
+                    val attackGesture =
+                        gestureTracker.ctrlPressedOnLastPress ||
+                            gestureTracker.isLongTap ||
+                            selectedTargetPosition == position
+                    val attackingDefender =
+                        selectedDefenderId
+                            ?.let { id -> gameState.defenders.find { it.id == id } }
                     if (attackGesture && !showMagicPanel && attackingDefender != null &&
                         gameState.spellTargeting.value == null && selectedSupportObject == null && selectedSupportFief == null
                     ) {

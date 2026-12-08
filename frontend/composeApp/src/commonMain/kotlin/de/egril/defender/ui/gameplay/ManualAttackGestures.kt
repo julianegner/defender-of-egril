@@ -32,7 +32,10 @@ internal class ManualAttackGestureTracker {
     var lastPressDuration: Duration = Duration.ZERO
         private set
 
-    fun onPress(ctrlPressed: Boolean, touch: Boolean) {
+    fun onPress(
+        ctrlPressed: Boolean,
+        touch: Boolean,
+    ) {
         ctrlPressedOnLastPress = ctrlPressed
         touchPressedOnLastPress = touch
         pressMark = TimeSource.Monotonic.markNow()
@@ -56,10 +59,11 @@ internal fun Modifier.manualAttackGestureTracking(tracker: ManualAttackGestureTr
             while (true) {
                 val event = awaitPointerEvent(PointerEventPass.Initial)
                 when (event.type) {
-                    PointerEventType.Press -> tracker.onPress(
-                        ctrlPressed = event.keyboardModifiers.isCtrlPressed,
-                        touch = event.changes.firstOrNull()?.type == PointerType.Touch,
-                    )
+                    PointerEventType.Press ->
+                        tracker.onPress(
+                            ctrlPressed = event.keyboardModifiers.isCtrlPressed,
+                            touch = event.changes.firstOrNull()?.type == PointerType.Touch,
+                        )
                     PointerEventType.Release -> tracker.onRelease()
                     else -> Unit
                 }
@@ -68,8 +72,13 @@ internal fun Modifier.manualAttackGestureTracking(tracker: ManualAttackGestureTr
     }
 
 internal sealed interface ManualAttackTarget {
-    data class Attacker(val attackerId: Int) : ManualAttackTarget
-    data class Ground(val position: Position) : ManualAttackTarget
+    data class Attacker(
+        val attackerId: Int,
+    ) : ManualAttackTarget
+
+    data class Ground(
+        val position: Position,
+    ) : ManualAttackTarget
 }
 
 /**
@@ -80,7 +89,10 @@ internal sealed interface ManualAttackTarget {
  * - AREA/LASTING towers target any enemy-occupiable tile in range; a visible enemy is the attacker.
  * - Single-target towers target a visible enemy, an active bridge, an inactive gargoyle or shadow fog.
  */
-internal fun GameState.manualTargetAt(defender: Defender, position: Position): ManualAttackTarget? {
+internal fun GameState.manualTargetAt(
+    defender: Defender,
+    position: Position,
+): ManualAttackTarget? {
     val range = effectiveRange(defender)
     val distance = defender.position.value.distanceTo(position)
     if (distance < defender.type.minRange || distance > range) return null
@@ -106,7 +118,10 @@ internal fun GameState.manualTargetAt(defender: Defender, position: Position): M
  * Resolves the target a manual attack at [position] would hit. Adds the readiness checks
  * on top of [manualTargetAt] because only a tower that can act may attack.
  */
-internal fun GameState.manualAttackTargetAt(defender: Defender, position: Position): ManualAttackTarget? {
+internal fun GameState.manualAttackTargetAt(
+    defender: Defender,
+    position: Position,
+): ManualAttackTarget? {
     if (defender.type.attackType == AttackType.NONE || !defender.isReady || defender.actionsRemaining.value <= 0) {
         return null
     }

@@ -32,6 +32,7 @@ private enum class ManagedPointerRole(
     DEFAULT(Cursor.DEFAULT_CURSOR, 148, 12),
     TEXT(Cursor.TEXT_CURSOR, 132, 52),
     HAND(Cursor.HAND_CURSOR, 148, 12),
+
     // Marker: Compose requests CROSSHAIR for attackable selected targets (see manualAttackPointerIcon).
     ATTACK(Cursor.CROSSHAIR_CURSOR, 540, 540),
     ;
@@ -345,7 +346,10 @@ private object DesktopMousePointerController {
      * Halves the image repeatedly while it stays at least twice the target width, so the final
      * resampling step is small and does not alias into a pixelated cursor.
      */
-    private fun halveUntilNear(image: BufferedImage, targetWidth: Int): BufferedImage {
+    private fun halveUntilNear(
+        image: BufferedImage,
+        targetWidth: Int,
+    ): BufferedImage {
         var current = image
         while (current.width / 2 >= targetWidth) {
             val halfWidth = current.width / 2
@@ -362,7 +366,10 @@ private object DesktopMousePointerController {
 
     private fun adjustPixel(argb: Int): Int = adjustPixelBrightness(argb, 1f + currentBrightness)
 
-    private fun brightenPixel(argb: Int, factor: Float): Int {
+    private fun brightenPixel(
+        argb: Int,
+        factor: Float,
+    ): Int {
         val alpha = argb ushr 24 and 0xFF
         if (alpha == 0) return argb
         val red = argb ushr 16 and 0xFF

@@ -15,5 +15,4 @@ val MANUAL_ATTACK_POINTER_WIDTH_PX: Int = (GAME_HEX_RADIUS_DP * sqrt(3f)).roundT
  * pointer layer replaces it with the attack pointer image (`mouse_pointer_attack.png`). Without a
  * custom pointer the system hand is shown instead.
  */
-fun manualAttackPointerIcon(customPointerActive: Boolean): PointerIcon =
-    if (customPointerActive) PointerIcon.Crosshair else PointerIcon.Hand
+fun manualAttackPointerIcon(customPointerActive: Boolean): PointerIcon = if (customPointerActive) PointerIcon.Crosshair else PointerIcon.Hand

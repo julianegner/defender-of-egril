@@ -39,9 +39,6 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.audio.GlobalSoundManager
 import de.egril.defender.audio.SoundEvent
 import de.egril.defender.config.LogConfig
-import de.egril.defender.ui.mousepointer.manualAttackPointerIcon
-import de.egril.defender.ui.settings.AppSettings
-import de.egril.defender.ui.settings.MousePointerSource
 import de.egril.defender.game.BridgeSystem
 import de.egril.defender.game.EnemyMovementSystem
 import de.egril.defender.game.PathfindingSystem
@@ -111,8 +108,11 @@ import de.egril.defender.ui.icon.enemy.EnemyIcon
 import de.egril.defender.ui.icon.enemy.EnemyTypeIcon
 import de.egril.defender.ui.icon.enemy.GargoyleIcon
 import de.egril.defender.ui.icon.enemy.shouldShowSeafaringPirateBarge
+import de.egril.defender.ui.mousepointer.manualAttackPointerIcon
 import de.egril.defender.ui.rememberMapImageState
 import de.egril.defender.ui.rememberMapTileZoneImageState
+import de.egril.defender.ui.settings.AppSettings
+import de.egril.defender.ui.settings.MousePointerSource
 import defender_of_egril.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.abs
@@ -847,6 +847,6 @@ fun GridCell(
                 isInSelectedEnemyPath = isInSelectedEnemyPath,
                 mapZoom = mapZoom,
             )
-            }
         }
+    }
 }
