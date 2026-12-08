@@ -43,10 +43,13 @@ internal fun ColumnScope.GamePlayMapArea(
     onBuildBarricade: ((Int, Position) -> Boolean)?,
     onSandboxPaintTile: ((de.egril.defender.model.Position, de.egril.defender.editor.TileType, de.egril.defender.model.RiverFlow, Int) -> Unit)?,
     mapPanController: MapPanController,
+    onDefenderAttack: (Int, Int) -> Boolean,
+    onDefenderAttackPosition: (Int, Position) -> Boolean,
 ) {
     with(state) {
+        val gestureTracker = remember { ManualAttackGestureTracker() }
         // Game Grid with toggle button and overlay
-        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+        Box(modifier = Modifier.weight(1f).fillMaxWidth().manualAttackGestureTracking(gestureTracker)) {
             // Scrollable Game Grid
             GameGrid(
                 gameState = gameState,
@@ -66,6 +69,28 @@ internal fun ColumnScope.GamePlayMapArea(
                     if (paintType != null) {
                         onSandboxPaintTile?.invoke(position, paintType, sandboxRiverFlow, sandboxRiverSpeed)
                         return@GameGrid
+                    }
+
+                    // Attack shortcuts: Ctrl+click, long touch press, or clicking the already selected target
+                    val attackGesture = gestureTracker.ctrlPressedOnLastPress ||
+                        gestureTracker.isLongTap ||
+                        selectedTargetPosition == position
+                    val attackingDefender = selectedDefenderId
+                        ?.let { id -> gameState.defenders.find { it.id == id } }
+                    if (attackGesture && !showMagicPanel && attackingDefender != null &&
+                        gameState.spellTargeting.value == null && selectedSupportObject == null && selectedSupportFief == null
+                    ) {
+                        when (val target = gameState.manualAttackTargetAt(attackingDefender, position)) {
+                            is ManualAttackTarget.Attacker -> {
+                                onDefenderAttack(attackingDefender.id, target.attackerId)
+                                return@GameGrid
+                            }
+                            is ManualAttackTarget.Ground -> {
+                                onDefenderAttackPosition(attackingDefender.id, target.position)
+                                return@GameGrid
+                            }
+                            null -> Unit
+                        }
                     }
 
                     // Handle spell targeting mode first
@@ -313,65 +338,17 @@ internal fun ColumnScope.GamePlayMapArea(
                                 return@GameGrid
                             }
 
-                            // For AREA/LASTING (fireball and acid) attacks, allow targeting path tiles OR river tiles
-                            val effectiveRange = gameState.effectiveRange(selectedDefender)
-                            if (selectedDefender.type.attackType == AttackType.AREA ||
-                                selectedDefender.type.attackType == AttackType.LASTING
-                            ) {
-                                // Check if position is on the path, river, or spawn point and in range
-                                val distance = selectedDefender.position.value.distanceTo(position)
-
-                                if (gameState.level.isEnemyOccupiable(position) &&
-                                    distance >= selectedDefender.type.minRange &&
-                                    distance <= effectiveRange
-                                ) {
+                            // Shared targeting rules (see ManualAttackGestures.kt); sets the target ids for highlighting
+                            when (val target = gameState.manualTargetAt(selectedDefender, position)) {
+                                is ManualAttackTarget.Attacker -> {
+                                    selectedTargetId = target.attackerId
+                                    selectedTargetPosition = position // to be able to show the 3 circles to highlight the target
+                                }
+                                is ManualAttackTarget.Ground -> {
+                                    selectedTargetId = null // Bridges, gargoyles and shadow fog have no attacker id
                                     selectedTargetPosition = position
-                                    // Set targetId only if there's a visible enemy (not hidden in shadow fog)
-                                    val hasFog = gameState.fieldEffects.any { it.type == FieldEffectType.SHADOW_FOG && it.position == position }
-                                    val enemyAtPosition =
-                                        if (hasFog) {
-                                            null
-                                        } else {
-                                            gameState.attackers.find {
-                                                it.position.value == position &&
-                                                    !it.isDefeated.value &&
-                                                    gameState.canManuallyTargetAttacker(it)
-                                            }
-                                        }
-                                    selectedTargetId = enemyAtPosition?.id
                                 }
-                            } else {
-                                // For single-target attacks, allow targeting enemies, bridges, or shadow fog tiles
-                                val distance = selectedDefender.position.value.distanceTo(position)
-                                val attackerForTargeting =
-                                    gameState.attackers.find { it.position.value == position && !it.isDefeated.value }
-                                val bridgeAtPosition = gameState.getBridgeAt(position)
-                                val inactiveGargoyleAtPosition =
-                                    gameState.gargoyles.find { it.position.value == position && !it.isActive.value }
-                                val hasShadowFog =
-                                    gameState.fieldEffects.any { it.type == FieldEffectType.SHADOW_FOG && it.position == position }
-
-                                if (distance >= selectedDefender.type.minRange && distance <= effectiveRange) {
-                                    if (attackerForTargeting != null &&
-                                        !hasShadowFog &&
-                                        gameState.canManuallyTargetAttacker(attackerForTargeting)
-                                    ) {
-                                        selectedTargetId = attackerForTargeting.id
-                                        selectedTargetPosition = position // to be able to show the 3 circles to highlight the target
-                                    } else if (bridgeAtPosition != null && bridgeAtPosition.isActive) {
-                                        // Allow targeting bridge tiles
-                                        selectedTargetId = null // Bridges don't have attacker IDs
-                                        selectedTargetPosition = position
-                                    } else if (inactiveGargoyleAtPosition != null && !hasShadowFog) {
-                                        // Inactive gargoyles are not attackers; they can only be hit by manual targeting
-                                        selectedTargetId = null
-                                        selectedTargetPosition = position
-                                    } else if (hasShadowFog) {
-                                        // Allow targeting shadow fog tiles blind (enemy may be hidden there)
-                                        selectedTargetId = null
-                                        selectedTargetPosition = position
-                                    }
-                                }
+                                null -> Unit
                             }
                         }
                     }

@@ -16,7 +16,7 @@ import defender_of_egril.composeapp.generated.resources.Res
 
 @JsFun(
     """
-    (source, direction, scale, brightness, blobUrl, textBlobUrl) => {
+    (source, direction, scale, brightness, blobUrl, textBlobUrl, attackBlobUrl, attackWidth) => {
         // A native CSS cursor (cursor: url(...)) is not reliable for this app:
         // - Compose for wasmJs renders dialogs/popups (e.g. achievement notifications, the
         //   villains preview) on separate DOM subtrees/canvases, which don't reliably inherit a
@@ -58,7 +58,10 @@ import defender_of_egril.composeapp.generated.resources.Res
                 const variants = window.__defenderPointerVariants;
                 if (!variants) return;
                 const wantText = window.__defenderRequestedCursor === "text";
-                const variant = (wantText && variants.text) ? variants.text : variants.normal;
+                const wantAttack = window.__defenderRequestedCursor === "crosshair";
+                const variant =
+                    (wantAttack && variants.attack) ? variants.attack :
+                    (wantText && variants.text) ? variants.text : variants.normal;
                 if (!variant) return;
                 if (img.src !== variant.src) {
                     img.src = variant.src;
@@ -166,8 +169,8 @@ import defender_of_egril.composeapp.generated.resources.Res
         const revision = (window.__defenderPointerRevision || 0) + 1;
         window.__defenderPointerRevision = revision;
 
-        const applyBrightness = (context, width, height) => {
-            if (source === "GAME" && brightness !== 0) {
+        const applyBrightness = (context, width, height, attack) => {
+            if ((attack || source === "GAME") && brightness !== 0) {
                 const imageData = context.getImageData(0, 0, width, height);
                 const factor = 1 + brightness;
                 for (let index = 0; index < imageData.data.length; index += 4) {
@@ -181,9 +184,9 @@ import defender_of_egril.composeapp.generated.resources.Res
                     }
                 }
                 context.putImageData(imageData, 0, 0);
-            } else if (source === "GAUNTLET") {
+            } else if (source === "GAUNTLET" || attack) {
                 const imageData = context.getImageData(0, 0, width, height);
-                const factor = 1.3;
+                const factor = attack ? 1.18 : 1.3;
                 for (let index = 0; index < imageData.data.length; index += 4) {
                     imageData.data[index] = Math.min(255, Math.round(imageData.data[index] * factor));
                     imageData.data[index + 1] = Math.min(255, Math.round(imageData.data[index + 1] * factor));
@@ -193,16 +196,36 @@ import defender_of_egril.composeapp.generated.resources.Res
             }
         };
 
-        const buildVariant = (image, baseWidth, hotspotSourceX, hotspotSourceY) =>
+        // Halves the source repeatedly so the final resample is small; a single large downscale aliases.
+        const halveUntilNear = (input, targetWidth) => {
+            let current = input;
+            while (current.width / 2 >= targetWidth) {
+                const half = document.createElement("canvas");
+                half.width = Math.round(current.width / 2);
+                half.height = Math.round(current.height / 2);
+                const halfContext = half.getContext("2d");
+                halfContext.imageSmoothingEnabled = true;
+                halfContext.imageSmoothingQuality = "high";
+                halfContext.drawImage(current, 0, 0, half.width, half.height);
+                current = half;
+            }
+            return current;
+        };
+
+        const buildVariant = (image, baseWidth, hotspotSourceX, hotspotSourceY, attack = false) =>
             new Promise((resolve) => {
-                const cursorWidth = Math.min(baseWidth, Math.max(16, Math.round(baseWidth * scale)));
+                const cursorWidth = attack
+                    ? baseWidth
+                    : Math.min(baseWidth, Math.max(16, Math.round(baseWidth * scale)));
                 const cursorHeight = Math.max(16, Math.round(image.height * cursorWidth / image.width));
                 const cursorCanvas = document.createElement("canvas");
                 cursorCanvas.width = cursorWidth;
                 cursorCanvas.height = cursorHeight;
                 const context = cursorCanvas.getContext("2d");
-                context.drawImage(image, 0, 0, cursorWidth, cursorHeight);
-                applyBrightness(context, cursorWidth, cursorHeight);
+                context.imageSmoothingEnabled = true;
+                context.imageSmoothingQuality = "high";
+                context.drawImage(halveUntilNear(image, cursorWidth), 0, 0, cursorWidth, cursorHeight);
+                applyBrightness(context, cursorWidth, cursorHeight, attack);
 
                 const hotspotX = Math.round(hotspotSourceX * cursorWidth / image.width);
                 const hotspotY = Math.round(hotspotSourceY * cursorHeight / image.height);
@@ -226,12 +249,13 @@ import defender_of_egril.composeapp.generated.resources.Res
                 image.src = url;
             });
 
-        Promise.all([loadImage(blobUrl), loadImage(textBlobUrl)]).then(([normalImage, textImage]) => {
+        Promise.all([loadImage(blobUrl), loadImage(textBlobUrl), loadImage(attackBlobUrl)]).then(([normalImage, textImage, attackImage]) => {
             if (window.__defenderPointerRevision !== revision) return;
             if (!normalImage) {
                 resetCursor();
                 if (blobUrl) URL.revokeObjectURL(blobUrl);
                 if (textBlobUrl) URL.revokeObjectURL(textBlobUrl);
+                if (attackBlobUrl) URL.revokeObjectURL(attackBlobUrl);
                 return;
             }
 
@@ -243,9 +267,10 @@ import defender_of_egril.composeapp.generated.resources.Res
             Promise.all([
                 buildVariant(normalImage, 160, sourceHotspotX, 140),
                 textImage ? buildVariant(textImage, 64, 540, 294) : Promise.resolve(null),
-            ]).then(([normalVariant, textVariant]) => {
+                attackImage ? buildVariant(attackImage, attackWidth, 540, 540, true) : Promise.resolve(null),
+            ]).then(([normalVariant, textVariant, attackVariant]) => {
                 if (window.__defenderPointerRevision !== revision) return;
-                window.__defenderPointerVariants = { normal: normalVariant, text: textVariant };
+                window.__defenderPointerVariants = { normal: normalVariant, text: textVariant, attack: attackVariant };
                 window.__defenderPointerActive = true;
                 img.style.display = "block";
                 window.__defenderUpdatePointerVariant();
@@ -254,6 +279,7 @@ import defender_of_egril.composeapp.generated.resources.Res
                 style.textContent = "*, *:hover { cursor: none !important; }";
                 if (blobUrl) URL.revokeObjectURL(blobUrl);
                 if (textBlobUrl) URL.revokeObjectURL(textBlobUrl);
+                if (attackBlobUrl) URL.revokeObjectURL(attackBlobUrl);
             });
         });
     }
@@ -266,6 +292,8 @@ private external fun applyWebMousePointer(
     brightness: Float,
     blobUrl: String?,
     textBlobUrl: String?,
+    attackBlobUrl: String?,
+    attackWidth: Int,
 )
 
 private fun resourceFileNameFor(
@@ -311,6 +339,8 @@ actual fun PlatformMousePointerEffect() {
         val blobUrl = fileName?.let { createBlobUrlForResource(it) }
         val textBlobUrl =
             if (source != MousePointerSource.SYSTEM) createBlobUrlForResource("mouse_pointer_text.png") else null
+        val attackBlobUrl =
+            if (source != MousePointerSource.SYSTEM) createBlobUrlForResource("mouse_pointer_attack.png") else null
         applyWebMousePointer(
             source = source.name,
             direction = directionName,
@@ -318,6 +348,8 @@ actual fun PlatformMousePointerEffect() {
             brightness = if (source == MousePointerSource.GAME) brightness else 0f,
             blobUrl = blobUrl,
             textBlobUrl = textBlobUrl,
+            attackBlobUrl = attackBlobUrl,
+            attackWidth = MANUAL_ATTACK_POINTER_WIDTH_PX,
         )
     }
 }

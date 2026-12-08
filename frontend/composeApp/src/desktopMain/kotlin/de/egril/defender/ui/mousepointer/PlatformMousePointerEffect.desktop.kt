@@ -32,6 +32,8 @@ private enum class ManagedPointerRole(
     DEFAULT(Cursor.DEFAULT_CURSOR, 148, 12),
     TEXT(Cursor.TEXT_CURSOR, 132, 52),
     HAND(Cursor.HAND_CURSOR, 148, 12),
+    // Marker: Compose requests CROSSHAIR for attackable selected targets (see manualAttackPointerIcon).
+    ATTACK(Cursor.CROSSHAIR_CURSOR, 540, 540),
     ;
 
     companion object {
@@ -42,6 +44,7 @@ private enum class ManagedPointerRole(
 private const val GAME_POINTER_BASE_WIDTH = 160
 private const val TEXT_POINTER_BASE_WIDTH = GAME_POINTER_BASE_WIDTH * 0.8f
 private const val GAUNTLET_BRIGHTNESS_FACTOR = 1.3f
+private const val ATTACK_BRIGHTNESS_FACTOR = 1.18f
 
 private object DesktopMousePointerController {
     private val appliedRoles = WeakHashMap<Component, ManagedPointerRole>()
@@ -271,7 +274,9 @@ private object DesktopMousePointerController {
                         else ->
                             if (currentDirection == MousePointerDirection.RIGHT) 306 else 771
                     }
-                ManagedPointerRole.TEXT -> 540
+                ManagedPointerRole.TEXT,
+                ManagedPointerRole.ATTACK,
+                -> 540
             }
         val sourceHotspotY =
             when (role) {
@@ -279,6 +284,7 @@ private object DesktopMousePointerController {
                 ManagedPointerRole.HAND,
                 -> 140
                 ManagedPointerRole.TEXT -> 294
+                ManagedPointerRole.ATTACK -> 540
             }
         val hotspotX = (sourceHotspotX * hotspotScaleX).toInt().coerceIn(0, transformed.width - 1)
         val hotspotY = (sourceHotspotY * hotspotScaleY).toInt().coerceIn(0, transformed.height - 1)
@@ -298,8 +304,10 @@ private object DesktopMousePointerController {
                             output.setRGB(
                                 x,
                                 y,
-                                if (currentSource == MousePointerSource.GAUNTLET) {
-                                    brightenGauntletPixel(pixel)
+                                if (role == ManagedPointerRole.ATTACK) {
+                                    brightenPixel(pixel, ATTACK_BRIGHTNESS_FACTOR)
+                                } else if (currentSource == MousePointerSource.GAUNTLET) {
+                                    brightenPixel(pixel, GAUNTLET_BRIGHTNESS_FACTOR)
                                 } else {
                                     adjustPixel(pixel)
                                 },
@@ -311,36 +319,58 @@ private object DesktopMousePointerController {
                 image
             }
 
+        // The attack pointer matches the hexagon size and ignores the pointer size setting.
         val baseWidth =
-            if (role == ManagedPointerRole.TEXT) {
-                TEXT_POINTER_BASE_WIDTH
-            } else {
-                GAME_POINTER_BASE_WIDTH.toFloat()
+            when (role) {
+                ManagedPointerRole.TEXT -> TEXT_POINTER_BASE_WIDTH
+                ManagedPointerRole.ATTACK -> MANUAL_ATTACK_POINTER_WIDTH_PX.toFloat()
+                else -> GAME_POINTER_BASE_WIDTH.toFloat()
             }
+        val sizeScale = if (role == ManagedPointerRole.ATTACK) 1f else currentSize.scale
         val baseScale = baseWidth / colorAdjusted.width
-        val scaledWidth = (colorAdjusted.width * baseScale * currentSize.scale).toInt().coerceAtLeast(16)
-        val scaledHeight = (colorAdjusted.height * baseScale * currentSize.scale).toInt().coerceAtLeast(16)
+        val scaledWidth = (colorAdjusted.width * baseScale * sizeScale).toInt().coerceAtLeast(16)
+        val scaledHeight = (colorAdjusted.height * baseScale * sizeScale).toInt().coerceAtLeast(16)
         val scaled = BufferedImage(scaledWidth, scaledHeight, BufferedImage.TYPE_INT_ARGB)
+        val reduced = halveUntilNear(colorAdjusted, scaledWidth)
         val graphics: Graphics2D = scaled.createGraphics()
         graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
         graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
         graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
-        graphics.drawImage(colorAdjusted, 0, 0, scaledWidth, scaledHeight, null)
+        graphics.drawImage(reduced, 0, 0, scaledWidth, scaledHeight, null)
         graphics.dispose()
         return scaled
     }
 
+    /**
+     * Halves the image repeatedly while it stays at least twice the target width, so the final
+     * resampling step is small and does not alias into a pixelated cursor.
+     */
+    private fun halveUntilNear(image: BufferedImage, targetWidth: Int): BufferedImage {
+        var current = image
+        while (current.width / 2 >= targetWidth) {
+            val halfWidth = current.width / 2
+            val halfHeight = current.height / 2
+            val half = BufferedImage(halfWidth, halfHeight, BufferedImage.TYPE_INT_ARGB)
+            val graphics = half.createGraphics()
+            graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR)
+            graphics.drawImage(current, 0, 0, halfWidth, halfHeight, null)
+            graphics.dispose()
+            current = half
+        }
+        return current
+    }
+
     private fun adjustPixel(argb: Int): Int = adjustPixelBrightness(argb, 1f + currentBrightness)
 
-    private fun brightenGauntletPixel(argb: Int): Int {
+    private fun brightenPixel(argb: Int, factor: Float): Int {
         val alpha = argb ushr 24 and 0xFF
         if (alpha == 0) return argb
         val red = argb ushr 16 and 0xFF
         val green = argb ushr 8 and 0xFF
         val blue = argb and 0xFF
-        val adjustedRed = (red * GAUNTLET_BRIGHTNESS_FACTOR).toInt().coerceIn(0, 255)
-        val adjustedGreen = (green * GAUNTLET_BRIGHTNESS_FACTOR).toInt().coerceIn(0, 255)
-        val adjustedBlue = (blue * GAUNTLET_BRIGHTNESS_FACTOR).toInt().coerceIn(0, 255)
+        val adjustedRed = (red * factor).toInt().coerceIn(0, 255)
+        val adjustedGreen = (green * factor).toInt().coerceIn(0, 255)
+        val adjustedBlue = (blue * factor).toInt().coerceIn(0, 255)
         return (alpha shl 24) or (adjustedRed shl 16) or (adjustedGreen shl 8) or adjustedBlue
     }
 
@@ -389,11 +419,13 @@ actual fun PlatformMousePointerEffect() {
                 },
             )
         val textBytes = Res.readBytes("drawable/mouse_pointer_text.png")
+        val attackBytes = Res.readBytes("drawable/mouse_pointer_attack.png")
         value =
             mapOf(
                 ManagedPointerRole.DEFAULT to handBytes,
                 ManagedPointerRole.HAND to handBytes,
                 ManagedPointerRole.TEXT to textBytes,
+                ManagedPointerRole.ATTACK to attackBytes,
             )
     }
 

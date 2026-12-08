@@ -1593,6 +1593,7 @@
     <string name="keyboard_shortcut_description_label">Action</string>
     <string name="keyboard_shortcut_where_label">Where</string>
     <string name="keyboard_shortcut_attack">Attack with selected tower (confirm auto-target)</string>
+    <string name="mouse_attack_hint">Mouse attack: double-click an enemy, Ctrl+click it, or click an already selected enemy again to attack. On mobile, a long tap attacks.</string>
     <string name="keyboard_shortcut_auto_attack">Auto-attack all towers and end turn</string>
     <string name="keyboard_shortcut_cheat">Open cheat code dialog</string>
     <string name="keyboard_shortcut_enemy_list">Toggle enemy list overlay</string>
