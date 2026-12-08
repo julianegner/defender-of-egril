@@ -1589,6 +1589,7 @@
     <string name="keyboard_shortcut_description_label">Azione</string>
     <string name="keyboard_shortcut_where_label">Dove</string>
     <string name="keyboard_shortcut_attack">Attacca con la torre selezionata (conferma bersaglio)</string>
+    <string name="mouse_attack_hint">Attacco con il mouse: fai doppio clic su un nemico, Ctrl+clic su di esso oppure clicca di nuovo sul nemico già selezionato. Su mobile, una pressione prolungata attacca.</string>
     <string name="keyboard_shortcut_auto_attack">Attacco automatico di tutte le torri e fine turno</string>
     <string name="keyboard_shortcut_cheat">Apri il dialogo dei codici truffa</string>
     <string name="keyboard_shortcut_enemy_list">Mostra/nascondi la lista dei nemici</string>

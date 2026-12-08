@@ -36,6 +36,9 @@ import defender_of_egril.composeapp.generated.resources.*
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalComposeUiApi::class)
+/** Radius of a grid hexagon (center to corner) in dp. */
+const val GAME_HEX_RADIUS_DP = 40f
+
 @Composable
 fun GameGrid(
     gameState: GameState,
@@ -78,7 +81,7 @@ fun GameGrid(
     // In demo mode use the externally-driven hover; keyboard hover overrides local hover for build tile preview
     val hoveredPosition: Position? = if (isDemoMode) demoHoveredPosition else (keyboardHoveredPosition ?: localHoveredPosition)
 
-    val hexSize = 40.dp // Radius of hexagon (center to corner)
+    val hexSize = GAME_HEX_RADIUS_DP.dp
 
     // Initialize viewport: zoom-to-fit in demo mode, show spawn points otherwise
     LaunchedEffect(containerSize, contentSize) {
@@ -380,6 +383,13 @@ fun GameGrid(
                     //   changed need to recompose — all others see the same `false` value as before
                     //   and are skipped by Compose's strong-skipping pass.
                     val isHovering = hoveredPosition == position
+                    // Only the hovered, already-selected target gets the attack cursor (a click then attacks).
+                    // Hovering an unselected target shows no special cursor. Other cells get a stable `false`.
+                    val isReadyAttackTarget =
+                        isHovering &&
+                            selectedTargetPosition == position &&
+                            gameState.spellTargeting.value == null &&
+                            selectedDefenderForGrid?.let { gameState.manualAttackTargetAt(it, position) } != null
                     val isBuildingMode = selectedDefenderType != null
 
                     // Pre-compute isInPreviewRange here because it depends on hoveredPosition (which
@@ -534,6 +544,7 @@ fun GameGrid(
                         selectedBarricadeAction = selectedBarricadeAction,
                         targetCircleInfo = spellAreaCircleMap[position] ?: targetCircleMap[position] ?: placedBombCircleMap[position],
                         isSelectedAttackTarget = targetCircleMap[position] != null,
+                        isReadyAttackTarget = isReadyAttackTarget,
                         onClick = cellOnClick,
                         hexSize = hexSize,
                         onHoverChange = cellOnHoverChange,

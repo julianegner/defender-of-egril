@@ -731,6 +731,8 @@ private fun GamePlayScreenContent(
                             onBuildBarricade = onBuildBarricade,
                             onSandboxPaintTile = onSandboxPaintTile,
                             mapPanController = mapPanController,
+                            onDefenderAttack = onDefenderAttack,
+                            onDefenderAttackPosition = onDefenderAttackPosition,
                         )
 
                         GamePlayControlsArea(

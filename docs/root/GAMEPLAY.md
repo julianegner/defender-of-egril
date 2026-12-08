@@ -310,6 +310,17 @@ Tile order for placement with the keyboard matches the mouse:
 - If the Auto Tower Base option is on and the surcharge is affordable, empty PATH tiles follow.
 - The affordability check includes the surcharge for PATH tiles.
 
+### Manual Attacks on the Map
+
+In manual attack mode, select a tower, then attack a target without pressing the Attack button:
+
+- **Double-click** the target tile, or **Ctrl+click** it
+- **Click** a target to select it, then **click the same target again** to attack (no timing window)
+- **Long tap** (touch press of about 500 ms) on mobile, mobile web, or a touchscreen
+
+Attacks are only possible after the tower has been selected and has actions left this turn.
+On desktop, once a target is selected, the pointer changes while hovering it, showing that another click performs the attack. With a custom mouse pointer active, the attack pointer image (`mouse_pointer_attack.png`) is slightly brightened (about 18%), sized to the width of one hexagon, and ignores the pointer size setting; otherwise the system hand is used.
+
 ---
 
 ## Troubleshooting

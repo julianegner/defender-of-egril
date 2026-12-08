@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
@@ -107,9 +108,11 @@ import de.egril.defender.ui.icon.enemy.EnemyIcon
 import de.egril.defender.ui.icon.enemy.EnemyTypeIcon
 import de.egril.defender.ui.icon.enemy.GargoyleIcon
 import de.egril.defender.ui.icon.enemy.shouldShowSeafaringPirateBarge
+import de.egril.defender.ui.mousepointer.manualAttackPointerIcon
 import de.egril.defender.ui.rememberMapImageState
 import de.egril.defender.ui.rememberMapTileZoneImageState
 import de.egril.defender.ui.settings.AppSettings
+import de.egril.defender.ui.settings.MousePointerSource
 import defender_of_egril.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.abs
@@ -174,6 +177,9 @@ fun GridCell(
     // for single-target attacks, or a tile within the blast area for AREA/LASTING attacks). Used to
     // gate the enemy attack damage/lethality/immunity preview (issue #591).
     isSelectedAttackTarget: Boolean = false,
+    // True when the tile is the selected target and the selected tower can attack it now. Shows an
+    // attack cursor (a further click executes the attack).
+    isReadyAttackTarget: Boolean = false,
     onClick: () -> Unit,
     hexSize: androidx.compose.ui.unit.Dp = 48.dp,
     onHoverChange: ((Boolean) -> Unit)? = null,
@@ -754,83 +760,93 @@ fun GridCell(
             }
         }
 
-    GridCellFrame(
-        hexSize = hexSize,
-        position = position,
-        tileType = tileType,
-        backgroundColor = finalBackgroundColor,
-        borderColor = borderColor,
-        borderWidth = borderWidth,
-        useDashedBorder = useDashedBorder,
-        backgroundPainter = tilePainter,
-        onClick = onClick,
-        onHover = onHoverChange,
-        shouldUseGradientBlending = shouldUseGradientBlending,
-        getNeighborTileType = getNeighborTileType,
-        neighborPainters = neighborPainters,
+    Box(
+        modifier =
+            if (isReadyAttackTarget) {
+                val customPointerActive = AppSettings.mousePointerSource.value != MousePointerSource.SYSTEM
+                Modifier.pointerHoverIcon(manualAttackPointerIcon(customPointerActive))
+            } else {
+                Modifier
+            },
     ) {
-        GridCellContent(
+        GridCellFrame(
+            hexSize = hexSize,
             position = position,
-            gameState = gameState,
-            attacker = attacker,
-            healingEffect = healingEffect,
-            damageEffect = damageEffect,
-            defender = defender,
-            riverTile = riverTile,
-            fieldEffect = effectiveFieldEffect,
-            trap = trap,
-            barricade = barricade,
-            fief = fief,
-            mushroom = mushroom,
-            gargoyle = gargoyle,
-            isSpawnPoint = isSpawnPoint,
-            isTarget = isTarget,
-            isRiverTile = isRiverTile,
-            showPlacementPreview = showPlacementPreview,
-            showBarricadePreview = showBarricadePreview,
-            supportObjectPreviewType = supportObjectPreviewType,
-            previewDefenderType = previewDefenderType,
-            targetCircleInfo = targetCircleInfo,
-            useDashedBorder = useDashedBorder,
+            tileType = tileType,
+            backgroundColor = finalBackgroundColor,
             borderColor = borderColor,
             borderWidth = borderWidth,
-            hexSize = hexSize,
-            showTrapPreview = showTrapPreview,
-            selectedMineAction = selectedMineAction,
-            selectedWizardAction = selectedWizardAction,
-            isBuildableAndEmpty = isBuildableAndEmpty,
-            canBeUsedAsTowerBase = canBeUsedAsTowerBase,
-            showDiagonalStripes = showDiagonalStripes,
-            isInCoolingArea = isInCoolingArea,
-            coolingAreaTurnsRemaining = coolingAreaTurnsRemaining,
-            isCoolingSpellPreview = isCoolingSpellPreview,
-            bombEffect = bombEffect,
-            bombExplosion = bombExplosion,
-            deathEffect = deathEffect,
-            coinGainEffect = coinGainEffect,
-            towerAttackEffect = towerAttackEffect,
-            constructionCompleteEffect = constructionCompleteEffect,
-            enemySpawnEffect = enemySpawnEffect,
-            trapTriggerEffect = trapTriggerEffect,
-            enemyMoveEffect = enemyMoveEffect,
-            dragonLevelChangeEffect = dragonLevelChangeEffect,
-            mineDigEffect = mineDigEffect,
-            arrowAttackEffect = arrowAttackEffect,
-            isArrowTargetTile = isArrowTargetTile,
-            isBallistaTargetTile = isBallistaTargetTile,
-            isBowTargetTile = isBowTargetTile,
-            isSpearTargetTile = isSpearTargetTile,
-            isPikeTargetTile = isPikeTargetTile,
-            isWizardTargetTile = isWizardTargetTile,
-            isAlchemyTargetTile = isAlchemyTargetTile,
-            isInWizardAttackArea = isInWizardAttackArea,
-            isInAlchemyAttackArea = isInAlchemyAttackArea,
-            dragonIsTargetingMine = dragonIsTargetingMine,
-            suppressEnemyBackground = suppressEnemyBackground,
-            attackPreview = attackPreview,
-            isDangerous = isDangerous,
-            isInSelectedEnemyPath = isInSelectedEnemyPath,
-            mapZoom = mapZoom,
-        )
+            useDashedBorder = useDashedBorder,
+            backgroundPainter = tilePainter,
+            onClick = onClick,
+            onHover = onHoverChange,
+            shouldUseGradientBlending = shouldUseGradientBlending,
+            getNeighborTileType = getNeighborTileType,
+            neighborPainters = neighborPainters,
+        ) {
+            GridCellContent(
+                position = position,
+                gameState = gameState,
+                attacker = attacker,
+                healingEffect = healingEffect,
+                damageEffect = damageEffect,
+                defender = defender,
+                riverTile = riverTile,
+                fieldEffect = effectiveFieldEffect,
+                trap = trap,
+                barricade = barricade,
+                fief = fief,
+                mushroom = mushroom,
+                gargoyle = gargoyle,
+                isSpawnPoint = isSpawnPoint,
+                isTarget = isTarget,
+                isRiverTile = isRiverTile,
+                showPlacementPreview = showPlacementPreview,
+                showBarricadePreview = showBarricadePreview,
+                supportObjectPreviewType = supportObjectPreviewType,
+                previewDefenderType = previewDefenderType,
+                targetCircleInfo = targetCircleInfo,
+                useDashedBorder = useDashedBorder,
+                borderColor = borderColor,
+                borderWidth = borderWidth,
+                hexSize = hexSize,
+                showTrapPreview = showTrapPreview,
+                selectedMineAction = selectedMineAction,
+                selectedWizardAction = selectedWizardAction,
+                isBuildableAndEmpty = isBuildableAndEmpty,
+                canBeUsedAsTowerBase = canBeUsedAsTowerBase,
+                showDiagonalStripes = showDiagonalStripes,
+                isInCoolingArea = isInCoolingArea,
+                coolingAreaTurnsRemaining = coolingAreaTurnsRemaining,
+                isCoolingSpellPreview = isCoolingSpellPreview,
+                bombEffect = bombEffect,
+                bombExplosion = bombExplosion,
+                deathEffect = deathEffect,
+                coinGainEffect = coinGainEffect,
+                towerAttackEffect = towerAttackEffect,
+                constructionCompleteEffect = constructionCompleteEffect,
+                enemySpawnEffect = enemySpawnEffect,
+                trapTriggerEffect = trapTriggerEffect,
+                enemyMoveEffect = enemyMoveEffect,
+                dragonLevelChangeEffect = dragonLevelChangeEffect,
+                mineDigEffect = mineDigEffect,
+                arrowAttackEffect = arrowAttackEffect,
+                isArrowTargetTile = isArrowTargetTile,
+                isBallistaTargetTile = isBallistaTargetTile,
+                isBowTargetTile = isBowTargetTile,
+                isSpearTargetTile = isSpearTargetTile,
+                isPikeTargetTile = isPikeTargetTile,
+                isWizardTargetTile = isWizardTargetTile,
+                isAlchemyTargetTile = isAlchemyTargetTile,
+                isInWizardAttackArea = isInWizardAttackArea,
+                isInAlchemyAttackArea = isInAlchemyAttackArea,
+                dragonIsTargetingMine = dragonIsTargetingMine,
+                suppressEnemyBackground = suppressEnemyBackground,
+                attackPreview = attackPreview,
+                isDangerous = isDangerous,
+                isInSelectedEnemyPath = isInSelectedEnemyPath,
+                mapZoom = mapZoom,
+            )
+        }
     }
 }

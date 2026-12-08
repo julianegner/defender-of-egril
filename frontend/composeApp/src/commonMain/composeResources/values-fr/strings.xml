@@ -1589,6 +1589,7 @@
     <string name="keyboard_shortcut_description_label">Action</string>
     <string name="keyboard_shortcut_where_label">Où</string>
     <string name="keyboard_shortcut_attack">Attaquer avec la tour sélectionnée (confirmer la cible)</string>
+    <string name="mouse_attack_hint">Attaque à la souris : double-cliquez sur un ennemi, faites Ctrl+clic dessus ou recliquez sur l'ennemi déjà sélectionné. Sur mobile, un appui long attaque.</string>
     <string name="keyboard_shortcut_auto_attack">Attaque automatique de toutes les tours et fin de tour</string>
     <string name="keyboard_shortcut_cheat">Ouvrir la boîte de dialogue des codes triche</string>
     <string name="keyboard_shortcut_enemy_list">Afficher/masquer la liste des ennemis</string>

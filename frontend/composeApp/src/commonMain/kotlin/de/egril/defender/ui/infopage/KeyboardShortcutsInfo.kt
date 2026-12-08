@@ -194,6 +194,11 @@ fun KeyboardShortcutsInfo(
 
                 // Gameplay shortcuts
                 ShortcutSection(title = stringResource(Res.string.keyboard_shortcuts_gameplay_section)) {
+                    Text(
+                        text = stringResource(Res.string.mouse_attack_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
                     ShortcutBindingRow(
                         key = AppSettings.shortcutAttackSelectedTarget.value,
                         defaultKey = "F",

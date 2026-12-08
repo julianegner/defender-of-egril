@@ -1586,6 +1586,7 @@
     <string name="keyboard_shortcut_description_label">Aktion</string>
     <string name="keyboard_shortcut_where_label">Wo</string>
     <string name="keyboard_shortcut_attack">Mit ausgewähltem Turm angreifen (Ziel bestätigen)</string>
+    <string name="mouse_attack_hint">Angriff mit der Maus: Doppelklick auf einen Feind, Strg+Klick darauf oder erneut auf den bereits ausgewählten Feind klicken. Auf dem Handy greift ein langer Tipp an.</string>
     <string name="keyboard_shortcut_auto_attack">Alle Türme automatisch angreifen und Runde beenden</string>
     <string name="keyboard_shortcut_cheat">Cheatcode-Dialog öffnen</string>
     <string name="keyboard_shortcut_enemy_list">Feindliste ein-/ausblenden</string>
