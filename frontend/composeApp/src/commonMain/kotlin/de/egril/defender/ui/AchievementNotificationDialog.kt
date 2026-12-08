@@ -3,6 +3,7 @@ package de.egril.defender.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -183,43 +184,52 @@ internal fun AchievementNotificationCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(layout.contentSpacing),
         ) {
+            val scrollState = rememberScrollState()
             SelectionContainer {
-                Column(
+                Box(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .weight(1f, fill = false)
-                            .verticalScroll(rememberScrollState()),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(layout.contentSpacing),
+                            .weight(1f, fill = false),
                 ) {
-                    TrophyIcon(
-                        size = layout.iconSize,
-                        tint = MaterialTheme.colorScheme.tertiary,
-                    )
+                    Column(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .verticalScroll(scrollState)
+                                .padding(end = 12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(layout.contentSpacing),
+                    ) {
+                        TrophyIcon(
+                            size = layout.iconSize,
+                            tint = MaterialTheme.colorScheme.tertiary,
+                        )
 
-                    Text(
-                        text = stringResource(Res.string.achievement_unlocked),
-                        style = titleStyle,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        textAlign = TextAlign.Center,
-                    )
+                        Text(
+                            text = stringResource(Res.string.achievement_unlocked),
+                            style = titleStyle,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            textAlign = TextAlign.Center,
+                        )
 
-                    Text(
-                        text = achievement.id.getLocalizedName(),
-                        style = nameStyle,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        textAlign = TextAlign.Center,
-                    )
+                        Text(
+                            text = achievement.id.getLocalizedName(),
+                            style = nameStyle,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            textAlign = TextAlign.Center,
+                        )
 
-                    Text(
-                        text = achievement.id.getLocalizedDescription(),
-                        style = descriptionStyle,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        textAlign = TextAlign.Center,
-                    )
+                        Text(
+                            text = achievement.id.getLocalizedDescription(),
+                            style = descriptionStyle,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                    SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
                 }
             }
 

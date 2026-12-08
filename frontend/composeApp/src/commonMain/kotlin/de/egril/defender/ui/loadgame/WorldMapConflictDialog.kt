@@ -3,7 +3,6 @@ package de.egril.defender.ui.loadgame
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -11,6 +10,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import de.egril.defender.model.LevelStatus
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.WorldMapConflict
 import defender_of_egril.composeapp.generated.resources.*
 
@@ -28,11 +28,9 @@ fun WorldMapConflictDialog(
         },
         text = {
             SelectionContainer {
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .verticalScroll(rememberScrollState()),
+                ScrollableColumnWithScrollbar(
+                    scrollState = rememberScrollState(),
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
                         text = stringResource(Res.string.world_map_conflict_message),

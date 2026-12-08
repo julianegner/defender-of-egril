@@ -3,6 +3,7 @@ package de.egril.defender.ui.editor.level.events
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -38,6 +41,7 @@ import de.egril.defender.model.LevelEvent
 import de.egril.defender.model.LevelEvents
 import de.egril.defender.model.Position
 import de.egril.defender.model.TileZone
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.icon.TriangleDownIcon
 import de.egril.defender.ui.icon.TriangleUpIcon
 import defender_of_egril.composeapp.generated.resources.Res
@@ -94,7 +98,10 @@ fun EventsTab(
         onEventsChange(events.copy(events = updated))
     }
 
+    val listState = rememberLazyListState()
+    Box(modifier = Modifier.fillMaxSize()) {
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -143,6 +150,8 @@ fun EventsTab(
                 },
             )
         }
+    }
+    SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
     }
 }
 

@@ -17,6 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
@@ -26,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import de.egril.defender.utils.isPlatformMobile
+import kotlin.math.roundToInt
 
 /**
  * Wraps content with hover-based tooltip support.
@@ -35,27 +39,24 @@ import de.egril.defender.utils.isPlatformMobile
  * never clipped by any parent container that clips its content (e.g. the bottom row of a
  * [androidx.compose.foundation.lazy.grid.LazyVerticalGrid]).
  *
- * The tooltip appears **below** the element by default.
- * When there is not enough space below (i.e. the element is near the bottom of the window),
- * the tooltip is shown **above** instead.
- * The tooltip is also clamped horizontally so it is never clipped by the left or right window edge,
- * and always keeps a small margin from both edges so it is never flush against the screen border.
+ * The tooltip is positioned relative to the **mouse pointer**, not the element: it appears
+ * centered above the pointer so the pointer and the cursor graphic never cover the text. It
+ * flips below the pointer only when there is no room above, and is clamped horizontally so it
+ * never touches the window edges.
  *
  * @param text Tooltip text to display, or null/empty to disable the tooltip
  * @param modifier Modifier for the wrapper Box
- * @param preferAbove When true, always show the tooltip above the element. Useful when the element
- *   is inside a container that clips content below it (e.g. the bottom row of a LazyVerticalGrid).
  * @param content The composable content to wrap
  */
 @Composable
 fun TooltipWrapper(
     text: String?,
     modifier: Modifier = Modifier,
-    preferAbove: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     var isHovered by remember { mutableStateOf(false) }
+    var pointerOffset by remember { mutableStateOf(Offset.Zero) }
     val isHoverTooltipEnabled = !isPlatformMobile && !isMobileWebBrowser()
     val density = LocalDensity.current
 
@@ -73,7 +74,16 @@ fun TooltipWrapper(
             modifier
                 .then(
                     if (isHoverTooltipEnabled) {
-                        Modifier.hoverable(interactionSource = interactionSource)
+                        Modifier
+                            .hoverable(interactionSource = interactionSource)
+                            .pointerInput(Unit) {
+                                awaitPointerEventScope {
+                                    while (true) {
+                                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                                        event.changes.firstOrNull()?.let { pointerOffset = it.position }
+                                    }
+                                }
+                            }
                     } else {
                         Modifier
                     },
@@ -81,13 +91,16 @@ fun TooltipWrapper(
     ) {
         content()
         if (isHoverTooltipEnabled && isHovered && !text.isNullOrEmpty()) {
-            val gapPx = with(density) { 4.dp.roundToPx() }
+            val cursorAboveGapPx = with(density) { 4.dp.roundToPx() }
+            val cursorBelowGapPx = with(density) { 24.dp.roundToPx() }
             val edgeMarginPx = with(density) { 8.dp.roundToPx() }
+            val pointerPx = pointerOffset
             Popup(
                 popupPositionProvider =
                     TooltipPositionProvider(
-                        preferAbove = preferAbove,
-                        gapPx = gapPx,
+                        pointerOffset = pointerPx,
+                        cursorAboveGapPx = cursorAboveGapPx,
+                        cursorBelowGapPx = cursorBelowGapPx,
                         edgeMarginPx = edgeMarginPx,
                     ),
             ) {
@@ -98,13 +111,16 @@ fun TooltipWrapper(
 }
 
 /**
- * Positions the tooltip relative to its anchor element. The tooltip is placed below the anchor by
- * default, or above it when [preferAbove] is set or when there is not enough space below.
+ * Positions the tooltip relative to the mouse pointer. [pointerOffset] is local to the anchor, so
+ * it is converted to window coordinates using [anchorBounds]. The tooltip sits above the pointer,
+ * leaving [cursorAboveGapPx] between the tooltip and the pointer tip. It falls back below the
+ * pointer, clearing the cursor graphic by [cursorBelowGapPx], only when there is no room above.
  * It is clamped horizontally so it always keeps [edgeMarginPx] from both window edges.
  */
 private class TooltipPositionProvider(
-    private val preferAbove: Boolean,
-    private val gapPx: Int,
+    private val pointerOffset: Offset,
+    private val cursorAboveGapPx: Int,
+    private val cursorBelowGapPx: Int,
     private val edgeMarginPx: Int,
 ) : PopupPositionProvider {
     override fun calculatePosition(
@@ -113,41 +129,24 @@ private class TooltipPositionProvider(
         layoutDirection: LayoutDirection,
         popupContentSize: IntSize,
     ): IntOffset {
-        val spaceBelow = windowSize.height - anchorBounds.bottom
-        val spaceAbove = anchorBounds.top
-        val needed = popupContentSize.height + gapPx
-        // Prefer the requested side, but fall back to whichever side actually has room.
-        val showAbove =
+        val pointerX = anchorBounds.left + pointerOffset.x.roundToInt()
+        val pointerY = anchorBounds.top + pointerOffset.y.roundToInt()
+
+        val aboveY = pointerY - cursorAboveGapPx - popupContentSize.height
+        val belowY = pointerY + cursorBelowGapPx
+        val fitsAbove = aboveY >= 0
+        val fitsBelow = belowY + popupContentSize.height <= windowSize.height
+        val y =
             when {
-                preferAbove && spaceAbove >= needed -> true
-                preferAbove -> spaceBelow < needed
-                spaceBelow >= needed -> false
-                else -> spaceAbove > spaceBelow
+                fitsAbove -> aboveY
+                fitsBelow -> belowY
+                // Neither side fits fully: prefer the side with more room, clamped to the window.
+                else -> aboveY.coerceAtLeast(0)
             }
 
-        var y =
-            if (showAbove) {
-                anchorBounds.top - popupContentSize.height - gapPx
-            } else {
-                anchorBounds.bottom + gapPx
-            }
-        // Clamp vertically so the tooltip is never clipped by the top or bottom window edge.
-        val maxY = windowSize.height - popupContentSize.height
-        if (y > maxY) {
-            y = maxY
-        }
-        if (y < 0) {
-            y = 0
-        }
-
-        var x = anchorBounds.left
         val maxX = windowSize.width - edgeMarginPx - popupContentSize.width
-        if (x > maxX) {
-            x = maxX
-        }
-        if (x < edgeMarginPx) {
-            x = edgeMarginPx
-        }
+        val centeredX = pointerX - popupContentSize.width / 2
+        val x = centeredX.coerceIn(edgeMarginPx, maxX.coerceAtLeast(edgeMarginPx))
 
         return IntOffset(x, y)
     }

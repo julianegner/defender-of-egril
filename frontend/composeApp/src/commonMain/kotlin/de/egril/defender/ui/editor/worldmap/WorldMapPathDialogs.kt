@@ -5,10 +5,9 @@ package de.egril.defender.ui.editor.worldmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,6 +21,8 @@ import de.egril.defender.editor.WorldMapData
 import de.egril.defender.editor.WorldMapLocationData
 import de.egril.defender.editor.WorldMapPathData
 import de.egril.defender.editor.WorldMapPoint
+import de.egril.defender.ui.LazyColumnWithScrollbar
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.icon.RightArrowIcon
 import defender_of_egril.composeapp.generated.resources.*
 import defender_of_egril.composeapp.generated.resources.Res
@@ -65,7 +66,7 @@ internal fun EditPathDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.edit_connection)) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            ScrollableColumnWithScrollbar(scrollState = rememberScrollState()) {
                 Text(
                     "Connection: ${path.fromLocationId}",
                     style = MaterialTheme.typography.bodyMedium,
@@ -212,7 +213,8 @@ internal fun EditPathDialog(
 
                 Text(stringResource(Res.string.waypoints_range), style = MaterialTheme.typography.bodySmall)
 
-                LazyColumn(
+                LazyColumnWithScrollbar(
+                    listState = rememberLazyListState(),
                     modifier = Modifier.height(120.dp),
                 ) {
                     items(controlPoints.size) { index ->
@@ -314,7 +316,8 @@ internal fun AddConnectionDialog(
 
                 // From location selector
                 Text(stringResource(Res.string.from), style = MaterialTheme.typography.bodySmall)
-                LazyColumn(
+                LazyColumnWithScrollbar(
+                    listState = rememberLazyListState(),
                     modifier = Modifier.height(120.dp).padding(bottom = 8.dp),
                 ) {
                     items(locations) { location ->
@@ -344,7 +347,8 @@ internal fun AddConnectionDialog(
 
                 // To location selector
                 Text(stringResource(Res.string.to), style = MaterialTheme.typography.bodySmall)
-                LazyColumn(
+                LazyColumnWithScrollbar(
+                    listState = rememberLazyListState(),
                     modifier = Modifier.height(120.dp).padding(bottom = 8.dp),
                 ) {
                     items(locations) { location ->

@@ -238,6 +238,17 @@ Defender of Egril is a turn-based tower defense game built with Kotlin Multiplat
   3. Add it as `emoji_*.png` in `composeResources/drawable/`
   4. Create an Icon component in `ui/icon/IconUtils.kt`
 
+### Tooltips
+
+- **Position above the mouse pointer**: Hover tooltips are positioned relative to the pointer (`TooltipWrapper` in `ui/Tooltip.kt`), centered above the cursor
+- **Never hidden under the pointer**: A tooltip must never cover the pointer or be hidden under it; flip below the pointer only when there is no room above
+- **Custom tooltips**: Any custom pointer-based tooltip (e.g. `Popup` with pointer position) must follow the same rule
+
+### Scrollbars
+
+- **Desktop and desktop browser**: Every scrollable container (`verticalScroll`, `horizontalScroll`, `LazyColumn`, `LazyRow`, lazy grids) in editor and game screens must show a visible scrollbar on desktop and desktop browser, so the user can scroll without a mouse wheel
+- **Reuse the scrollbar helpers**: Use the existing expect/actual scrollbar helpers in `ui/` (e.g. `EditorListScrollbar`, `EditorHorizontalScrollbar`) for new containers
+
 ### Text Selection
 
 - **Info pages and full content screens**: Wrap the top-level content `Column` in `SelectionContainer { }` so the user can select and copy large spans of text. Use plain `Text()` inside. Import: `import androidx.compose.foundation.text.selection.SelectionContainer`

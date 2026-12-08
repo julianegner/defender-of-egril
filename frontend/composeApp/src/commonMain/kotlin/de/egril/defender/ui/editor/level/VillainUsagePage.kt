@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.hyperether.resources.currentLanguage
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.EditorLevel
+import de.egril.defender.ui.LazyColumnWithScrollbar
 import de.egril.defender.ui.getLocalizedDescription
 import de.egril.defender.ui.getLocalizedName
 import de.egril.defender.ui.getLocalizedTitle
@@ -109,7 +110,8 @@ internal fun VillainUsagePage(
 
         VillainUsageHeaderRow()
 
-        LazyColumn(
+        LazyColumnWithScrollbar(
+            listState = rememberLazyListState(),
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

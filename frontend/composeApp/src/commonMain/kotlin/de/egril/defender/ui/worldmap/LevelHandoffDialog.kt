@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -19,6 +20,7 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.model.Level
 import de.egril.defender.model.WorldLevel
 import de.egril.defender.save.LevelHandoffSave
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.gameplay.ShortcutKeyChip
 import de.egril.defender.ui.hexagon.HexagonMinimap
 import de.egril.defender.ui.hexagon.MinimapConfig
@@ -83,93 +85,98 @@ fun LevelHandoffDialog(
                     containerColor = if (isDarkMode) Color(0xFF2C2C2C) else Color(0xFFF5F5F5),
                 ),
         ) {
-            Column(
-                modifier =
-                    Modifier
-                        .padding(16.dp)
-                        .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                // Header
-                Text(
-                    text = stringResource(Res.string.level_handoff_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = if (isDarkMode) Color.White else Color.Black,
-                )
-                Text(
-                    text = worldLevel.level.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = if (isDarkMode) Color.LightGray else Color.DarkGray,
-                )
-
-                // Two cards side by side
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+            val scrollState = rememberScrollState()
+            Box {
+                Column(
+                    modifier =
+                        Modifier
+                            .padding(16.dp)
+                            .padding(end = 12.dp)
+                            .verticalScroll(scrollState),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    // Continue card (left, default)
-                    HandoffOptionCard(
-                        title = stringResource(Res.string.level_handoff_continue),
-                        isSelected = selectedOption == HandoffOption.CONTINUE,
-                        modifier = Modifier.weight(1f),
-                        isDarkMode = isDarkMode,
-                        onClick = { selectedOption = HandoffOption.CONTINUE },
-                    ) {
-                        HandoffContinueCardContent(
-                            handoff = handoff,
-                            level = worldLevel.level,
-                            isDarkMode = isDarkMode,
-                        )
-                    }
+                    // Header
+                    Text(
+                        text = stringResource(Res.string.level_handoff_title),
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = if (isDarkMode) Color.White else Color.Black,
+                    )
+                    Text(
+                        text = worldLevel.level.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (isDarkMode) Color.LightGray else Color.DarkGray,
+                    )
 
-                    // Fresh start card (right)
-                    HandoffOptionCard(
-                        title = stringResource(Res.string.level_handoff_fresh_start),
-                        isSelected = selectedOption == HandoffOption.FRESH_START,
-                        modifier = Modifier.weight(1f),
-                        isDarkMode = isDarkMode,
-                        onClick = { selectedOption = HandoffOption.FRESH_START },
+                    // Two cards side by side
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        HandoffFreshStartCardContent(
-                            level = worldLevel.level,
+                        // Continue card (left, default)
+                        HandoffOptionCard(
+                            title = stringResource(Res.string.level_handoff_continue),
+                            isSelected = selectedOption == HandoffOption.CONTINUE,
+                            modifier = Modifier.weight(1f),
                             isDarkMode = isDarkMode,
-                        )
-                    }
-                }
+                            onClick = { selectedOption = HandoffOption.CONTINUE },
+                        ) {
+                            HandoffContinueCardContent(
+                                handoff = handoff,
+                                level = worldLevel.level,
+                                isDarkMode = isDarkMode,
+                            )
+                        }
 
-                // Start button
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                ) {
-                    OutlinedButton(onClick = onDismiss) {
-                        Text(stringResource(Res.string.cancel))
-                        if (AppSettings.showButtonShortcutHints.value) {
-                            Spacer(modifier = Modifier.width(4.dp))
-                            ShortcutKeyChip(text = "Esc")
+                        // Fresh start card (right)
+                        HandoffOptionCard(
+                            title = stringResource(Res.string.level_handoff_fresh_start),
+                            isSelected = selectedOption == HandoffOption.FRESH_START,
+                            modifier = Modifier.weight(1f),
+                            isDarkMode = isDarkMode,
+                            onClick = { selectedOption = HandoffOption.FRESH_START },
+                        ) {
+                            HandoffFreshStartCardContent(
+                                level = worldLevel.level,
+                                isDarkMode = isDarkMode,
+                            )
                         }
                     }
-                    Button(
-                        onClick = {
-                            if (selectedOption == HandoffOption.CONTINUE) {
-                                onStartWithHandoff()
-                            } else {
-                                onStartFresh()
+
+                    // Start button
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                    ) {
+                        OutlinedButton(onClick = onDismiss) {
+                            Text(stringResource(Res.string.cancel))
+                            if (AppSettings.showButtonShortcutHints.value) {
+                                Spacer(modifier = Modifier.width(4.dp))
+                                ShortcutKeyChip(text = "Esc")
                             }
-                        },
-                        colors =
-                            ButtonDefaults.buttonColors(
-                                containerColor = if (isDarkMode) Color(0xFF2E7D32) else Color(0xFF4CAF50),
-                                contentColor = Color.White,
-                            ),
-                    ) {
-                        Text(stringResource(Res.string.start_battle))
-                        if (AppSettings.showButtonShortcutHints.value) {
-                            Spacer(modifier = Modifier.width(4.dp))
-                            ShortcutKeyChip(text = "Enter", color = Color.White.copy(alpha = 0.75f))
+                        }
+                        Button(
+                            onClick = {
+                                if (selectedOption == HandoffOption.CONTINUE) {
+                                    onStartWithHandoff()
+                                } else {
+                                    onStartFresh()
+                                }
+                            },
+                            colors =
+                                ButtonDefaults.buttonColors(
+                                    containerColor = if (isDarkMode) Color(0xFF2E7D32) else Color(0xFF4CAF50),
+                                    contentColor = Color.White,
+                                ),
+                        ) {
+                            Text(stringResource(Res.string.start_battle))
+                            if (AppSettings.showButtonShortcutHints.value) {
+                                Spacer(modifier = Modifier.width(4.dp))
+                                ShortcutKeyChip(text = "Enter", color = Color.White.copy(alpha = 0.75f))
+                            }
                         }
                     }
                 }
+                SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
             }
         }
     }

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -12,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.*
 import de.egril.defender.model.DefenderType
+import de.egril.defender.ui.IconGridScrollbar
 import de.egril.defender.ui.editor.ConfirmationDialog
 import de.egril.defender.ui.editor.CreateLevelDialog
 import de.egril.defender.ui.editor.getDefaultAuthorName
@@ -166,9 +168,12 @@ internal fun LevelEditorContent(
                 modifier = Modifier.padding(bottom = 8.dp),
             )
 
+            val levelListState = rememberLazyGridState()
+            Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
             LazyVerticalGrid(
+                state = levelListState,
                 columns = GridCells.Adaptive(minSize = 300.dp),
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -205,6 +210,8 @@ internal fun LevelEditorContent(
                         },
                     )
                 }
+            }
+            IconGridScrollbar(levelListState)
             }
         }
     }

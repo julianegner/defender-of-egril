@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -28,6 +30,7 @@ import de.egril.defender.model.FiefType
 import de.egril.defender.model.INDEFINITE_SUPPORT_COUNT
 import de.egril.defender.model.LevelSupports
 import de.egril.defender.model.SpellType
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.model.SupportFief
 import de.egril.defender.model.SupportObject
 import de.egril.defender.model.SupportObjectType
@@ -78,7 +81,10 @@ fun SupportsTab(
     supports: LevelSupports,
     onSupportsChange: (LevelSupports) -> Unit,
 ) {
+    val listState = rememberLazyListState()
+    Box(modifier = Modifier.fillMaxSize()) {
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -223,6 +229,8 @@ fun SupportsTab(
                 },
             )
         }
+    }
+    SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
     }
 }
 

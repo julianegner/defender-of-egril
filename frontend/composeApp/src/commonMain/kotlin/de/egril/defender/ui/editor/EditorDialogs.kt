@@ -5,7 +5,6 @@ package de.egril.defender.ui.editor
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -17,6 +16,7 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.editor.MapSizeLimits
 import de.egril.defender.editor.MapTemplateDefinition
 import de.egril.defender.iam.IamState
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.editor.level.EditorLevelTemplate
 import de.egril.defender.utils.getCurrentUsername
 import defender_of_egril.composeapp.generated.resources.*
@@ -296,7 +296,7 @@ fun ConfirmationDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            ScrollableColumnWithScrollbar(scrollState = rememberScrollState()) {
                 Text(message)
                 extraContent?.invoke()
                 if (requireLicenseAgreement) {

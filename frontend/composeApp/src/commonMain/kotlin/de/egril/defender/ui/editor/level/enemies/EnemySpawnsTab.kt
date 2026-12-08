@@ -3,6 +3,7 @@
 package de.egril.defender.ui.editor.level.enemies
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -39,6 +41,7 @@ import de.egril.defender.editor.getSpawnTurnTemplates
 import de.egril.defender.editor.resolveLoopNesting
 import de.egril.defender.editor.saveSpawnTurnTemplate
 import de.egril.defender.model.AttackerType
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.common.SelectableText
 import de.egril.defender.ui.editor.level.ChangeAllSpawnPointsDialog
 import de.egril.defender.ui.editor.level.ChangeLevelDialog
@@ -122,6 +125,7 @@ internal fun EnemySpawnsTab(
     }
 
     // Items are not spaced by the list itself so the loop lines on the left stay continuous.
+    Box(modifier = Modifier.fillMaxSize()) {
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize(),
@@ -381,6 +385,8 @@ internal fun EnemySpawnsTab(
                 }
             }
         }
+    }
+    SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
     }
 
     spawnForLoopOptions?.let { spawn ->

@@ -83,7 +83,7 @@ fun ColumnScope.TurnButton(
         } else {
             null
         }
-    TooltipWrapper(text = tooltipText, preferAbove = true) {
+    TooltipWrapper(text = tooltipText) {
         Button(
             onClick = onPrimaryAction,
             // modifier = Modifier.fillMaxWidth(),

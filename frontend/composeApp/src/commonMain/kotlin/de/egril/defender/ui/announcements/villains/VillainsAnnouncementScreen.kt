@@ -2,6 +2,7 @@ package de.egril.defender.ui.announcements.villains
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -35,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.utils.DeepLink
 import de.egril.defender.utils.observeBrowserPathChanges
@@ -155,48 +158,53 @@ fun VillainsAnnouncementScreen(
     }
 
     Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Top,
-        ) {
-            Button(
-                onClick = onBack,
-                modifier = Modifier.align(Alignment.Start),
+        val scrollState = rememberScrollState()
+        Box(modifier = Modifier.fillMaxSize()) {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .verticalScroll(scrollState)
+                        .padding(16.dp)
+                        .padding(end = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Top,
             ) {
-                Text(stringResource(Res.string.back))
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Image(
-                painter = painter,
-                contentDescription = stringResource(Res.string.villains_announcement_content_description),
-                modifier = Modifier.fillMaxWidth(0.7f).widthIn(max = 460.dp),
-                contentScale = ContentScale.Fit,
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            SelectionContainer {
-                Column(
-                    modifier = Modifier.fillMaxWidth().widthIn(max = 740.dp),
+                Button(
+                    onClick = onBack,
+                    modifier = Modifier.align(Alignment.Start),
                 ) {
-                    Text(
-                        text = stringResource(Res.string.villains_announcement_page_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                    )
-                    MarkdownContent(markdown = stringResource(Res.string.villains_announcement_page_text))
+                    Text(stringResource(Res.string.back))
                 }
-            }
 
-            Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Image(
+                    painter = painter,
+                    contentDescription = stringResource(Res.string.villains_announcement_content_description),
+                    modifier = Modifier.fillMaxWidth(0.7f).widthIn(max = 460.dp),
+                    contentScale = ContentScale.Fit,
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                SelectionContainer {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().widthIn(max = 740.dp),
+                    ) {
+                        Text(
+                            text = stringResource(Res.string.villains_announcement_page_title),
+                            style = MaterialTheme.typography.headlineMedium,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                        )
+                        MarkdownContent(markdown = stringResource(Res.string.villains_announcement_page_text))
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(32.dp))
+            }
+            SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
         }
     }
 }

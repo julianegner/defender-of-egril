@@ -8,8 +8,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -244,31 +245,39 @@ fun FinalCreditsScreen(
         // ── Upper layer: scrolling credits text ───────────────────────────────
         // Bottom padding reserves space for the "Click anywhere" hint so credits
         // text never scrolls behind it.
-        Column(
+        Box(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .padding(bottom = 48.dp)
-                    .verticalScroll(scrollState),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                    .padding(bottom = 48.dp),
         ) {
-            Spacer(modifier = Modifier.height(600.dp))
-            CreditsTitle()
-            Spacer(modifier = Modifier.height(48.dp))
-            CreditsDeveloperSection()
-            Spacer(modifier = Modifier.height(48.dp))
-            CreditsContributorsSection()
-            Spacer(modifier = Modifier.height(48.dp))
-            CreditsSoundEffectsSection()
-            Spacer(modifier = Modifier.height(48.dp))
-            CreditsBackgroundMusicSection()
-            Spacer(modifier = Modifier.height(48.dp))
-            CreditsSoftwareSection()
-            Spacer(modifier = Modifier.height(48.dp))
-            CreditsSpecialThanksSection()
-            Spacer(modifier = Modifier.height(64.dp))
-            CreditsThankYou()
-            Spacer(modifier = Modifier.height(600.dp))
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(end = 12.dp)
+                        .verticalScroll(scrollState),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Spacer(modifier = Modifier.height(600.dp))
+                CreditsTitle()
+                Spacer(modifier = Modifier.height(48.dp))
+                CreditsDeveloperSection()
+                Spacer(modifier = Modifier.height(48.dp))
+                CreditsContributorsSection()
+                Spacer(modifier = Modifier.height(48.dp))
+                CreditsSoundEffectsSection()
+                Spacer(modifier = Modifier.height(48.dp))
+                CreditsBackgroundMusicSection()
+                Spacer(modifier = Modifier.height(48.dp))
+                CreditsSoftwareSection()
+                Spacer(modifier = Modifier.height(48.dp))
+                CreditsSpecialThanksSection()
+                Spacer(modifier = Modifier.height(64.dp))
+                CreditsThankYou()
+                Spacer(modifier = Modifier.height(600.dp))
+            }
+            SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
         }
 
         // Hint at the bottom

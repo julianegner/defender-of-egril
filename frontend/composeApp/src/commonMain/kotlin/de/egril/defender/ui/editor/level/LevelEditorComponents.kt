@@ -2,7 +2,7 @@ package de.egril.defender.ui.editor.level
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -114,7 +114,8 @@ fun AddEnemyDialog(
                         text = { Text(stringResource(Res.string.villains)) },
                     )
                 }
-                LazyColumn(
+                LazyColumnWithScrollbar(
+                    listState = rememberLazyListState(),
                     modifier = Modifier.height(150.dp).padding(bottom = 8.dp),
                 ) {
                     when (selectedCategory) {

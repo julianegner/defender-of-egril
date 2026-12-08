@@ -1,6 +1,7 @@
 package de.egril.defender.ui.editor.level.tower
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import de.egril.defender.model.DefenderType
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.getLocalizedName
 import de.egril.defender.ui.hexagon.TowerIconOnHexagon
 import de.egril.defender.ui.icon.WarningIcon
@@ -41,8 +45,11 @@ fun TowersTab(
     val hasUnselectedTowers = allTowers.any { !availableTowers.contains(it) }
     val hasSelectedTowers = availableTowers.isNotEmpty()
 
+    val listState = rememberLazyListState()
+    Box(modifier = Modifier.fillMaxSize()) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        state = listState,
+        modifier = Modifier.fillMaxSize().padding(end = 12.dp),
         contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -121,5 +128,7 @@ fun TowersTab(
                 )
             }
         }
+    }
+    SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
     }
 }

@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,6 +28,8 @@ import de.egril.defender.editor.saveMap
 import de.egril.defender.editor.saveMapData
 import de.egril.defender.iam.IamService
 import de.egril.defender.save.CommunityFileInfo
+import de.egril.defender.ui.IconGridScrollbar
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.MapImageProvider
 import de.egril.defender.ui.editor.CreateMapDialog
 import de.egril.defender.ui.editor.getDefaultAuthorName
@@ -328,9 +330,12 @@ fun MapEditorContent(
                 modifier = Modifier.padding(bottom = 8.dp),
             )
 
+            val mapListState = rememberLazyGridState()
+            Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
             LazyVerticalGrid(
+                state = mapListState,
                 columns = GridCells.Adaptive(minSize = 400.dp),
-                modifier = Modifier.fillMaxWidth().weight(1f),
+                modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -381,14 +386,9 @@ fun MapEditorContent(
                 }
                 // Remote-only community maps
                 items(remoteOnlyMaps) { fileInfo ->
-                    RemoteCommunityMapCard(
-                        fileInfo = fileInfo,
-                        isDownloading = fileInfo.fileId == downloadingMapId,
-                        onDownload = {
-                            onDownloadRemoteMap?.invoke(fileInfo)
-                        },
-                    )
                 }
+            }
+            IconGridScrollbar(mapListState)
             }
         }
     }
@@ -509,8 +509,8 @@ fun MapEditorContent(
                 Text(stringResource(Res.string.map_image_generation_title, generatorMapName))
             },
             text = {
-                Column(
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                ScrollableColumnWithScrollbar(
+                    scrollState = rememberScrollState(),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     MapImageProgressRows(imageProgress)

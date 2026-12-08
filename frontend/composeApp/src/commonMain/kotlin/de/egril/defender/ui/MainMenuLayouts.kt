@@ -5,6 +5,7 @@ package de.egril.defender.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -404,93 +405,98 @@ internal fun MainMenuCompactLayout(
 
         // Scrollable content: subtitle + action buttons
         val scrollState = rememberScrollState()
-        Column(
-            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(scrollState),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Top,
+        Box(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = stringResource(Res.string.app_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            MainMenuButtonRow(
-                onStartGame = onStartGame,
-                onContinueGame = onContinueGame,
-                hasAutosave = hasAutosave,
-                isDataLoaded = isDataLoaded,
-                onShowRules = onShowRules,
-                onOpenEditor = onOpenEditor,
-                showEditorButton = showEditorButton,
-                buttonHeight = if (isPlatformMobile) 40.dp else 34.dp,
-                textStyle = if (isPlatformMobile) MaterialTheme.typography.bodySmall else MaterialTheme.typography.labelSmall,
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            if (isPlatformWasm && WithImpressum.withImpressum) {
-                Spacer(modifier = Modifier.height(16.dp))
-                Button(
-                    onClick = onShowDownloadInfo,
-                    modifier = Modifier.fillMaxWidth().widthIn(max = 280.dp).heightIn(min = 34.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
-                ) {
-                    Text(stringResource(Res.string.download_button), style = MaterialTheme.typography.labelSmall)
-                    Spacer(modifier = Modifier.width(4.dp))
-                    ShortcutKeyChip(text = "D", color = LocalContentColor.current.copy(alpha = 0.75f))
-                }
-            }
-            if (!isDataLoaded) {
-                Spacer(modifier = Modifier.height(16.dp))
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(16.dp),
-                            strokeWidth = 2.dp,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(
-                            text = stringResource(Res.string.loading_data),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onBackground,
-                        )
-                    }
-                    if (loadingProgress != null) {
-                        Text(
-                            text = "${loadingProgress.loadedCount}/${loadingProgress.totalCount}: ${loadingProgress.currentFile}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-            // Accessibility banner - shown only on first run, above bottom spacer
-            if (!showAccessibilityBanner) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(end = 12.dp).verticalScroll(scrollState),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Top,
+            ) {
                 Spacer(modifier = Modifier.height(8.dp))
-                AccessibilityBanner(
-                    onOpenAccessibilitySettings = {
-                        AppSettings.markAccessibilityBannerShown()
-                        onAccessibilitySettingsRequested()
-                    },
-                    onDismiss = {
-                        AppSettings.markAccessibilityBannerShown()
-                    },
-                    modifier = Modifier.fillMaxWidth(),
+                Text(
+                    text = stringResource(Res.string.app_subtitle),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
+                Spacer(modifier = Modifier.height(16.dp))
+                MainMenuButtonRow(
+                    onStartGame = onStartGame,
+                    onContinueGame = onContinueGame,
+                    hasAutosave = hasAutosave,
+                    isDataLoaded = isDataLoaded,
+                    onShowRules = onShowRules,
+                    onOpenEditor = onOpenEditor,
+                    showEditorButton = showEditorButton,
+                    buttonHeight = if (isPlatformMobile) 40.dp else 34.dp,
+                    textStyle = if (isPlatformMobile) MaterialTheme.typography.bodySmall else MaterialTheme.typography.labelSmall,
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                if (isPlatformWasm && WithImpressum.withImpressum) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Button(
+                        onClick = onShowDownloadInfo,
+                        modifier = Modifier.fillMaxWidth().widthIn(max = 280.dp).heightIn(min = 34.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
+                    ) {
+                        Text(stringResource(Res.string.download_button), style = MaterialTheme.typography.labelSmall)
+                        Spacer(modifier = Modifier.width(4.dp))
+                        ShortcutKeyChip(text = "D", color = LocalContentColor.current.copy(alpha = 0.75f))
+                    }
+                }
+                if (!isDataLoaded) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = stringResource(Res.string.loading_data),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onBackground,
+                            )
+                        }
+                        if (loadingProgress != null) {
+                            Text(
+                                text = "${loadingProgress.loadedCount}/${loadingProgress.totalCount}: ${loadingProgress.currentFile}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+                // Accessibility banner - shown only on first run, above bottom spacer
+                if (!showAccessibilityBanner) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    AccessibilityBanner(
+                        onOpenAccessibilitySettings = {
+                            AppSettings.markAccessibilityBannerShown()
+                            onAccessibilitySettingsRequested()
+                        },
+                        onDismiss = {
+                            AppSettings.markAccessibilityBannerShown()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (shouldShowInlineMainMenuVersionInfo(usesStackedLayout, isMobileWeb)) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    MainMenuVersionInfo(onShowCommitInfo = onShowCommitInfo)
+                }
+                // Bottom spacer for version/impressum overlay clearance
+                Spacer(modifier = Modifier.height(28.dp))
             }
-            if (shouldShowInlineMainMenuVersionInfo(usesStackedLayout, isMobileWeb)) {
-                Spacer(modifier = Modifier.height(12.dp))
-                MainMenuVersionInfo(onShowCommitInfo = onShowCommitInfo)
-            }
-            // Bottom spacer for version/impressum overlay clearance
-            Spacer(modifier = Modifier.height(28.dp))
+            SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
         }
     }
 }

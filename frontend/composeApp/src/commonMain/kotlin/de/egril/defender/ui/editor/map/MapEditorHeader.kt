@@ -3,7 +3,7 @@ package de.egril.defender.ui.editor.map
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -110,8 +110,9 @@ fun MapEditorHeader(
                 shape = MaterialTheme.shapes.large,
                 color = MaterialTheme.colorScheme.surface,
             ) {
-                Column(
-                    modifier = Modifier.verticalScroll(rememberScrollState()).padding(8.dp),
+                ScrollableColumnWithScrollbar(
+                    scrollState = rememberScrollState(),
+                    modifier = Modifier.padding(8.dp),
                 ) {
                     ExpandedMapEditorHeader(
                         map = map,

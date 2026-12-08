@@ -7,6 +7,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -41,6 +42,9 @@ import de.egril.defender.editor.saveLevel
 import de.egril.defender.editor.updateLevelSequence
 import de.egril.defender.editor.validateAllPrerequisites
 import de.egril.defender.ui.LevelSequenceScrollbar
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
+import de.egril.defender.ui.SharedVerticalScrollbar
+import de.egril.defender.ui.showDesktopScrollbars
 import de.egril.defender.ui.editor.localizedText
 import de.egril.defender.ui.editor.worldmap.PlaceNewLevelsDialog
 import de.egril.defender.ui.icon.CheckmarkIcon
@@ -598,12 +602,13 @@ fun LevelTreeCard(
             ),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
+            val detailsScrollState = rememberScrollState()
             Column(
                 modifier =
                     Modifier
                         .padding(8.dp)
                         .fillMaxSize()
-                        .then(if (isReady) Modifier else Modifier.verticalScroll(rememberScrollState())),
+                        .then(if (isReady) Modifier else Modifier.verticalScroll(detailsScrollState)),
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 // Title with ready indicator
@@ -684,6 +689,9 @@ fun LevelTreeCard(
                     }
                 }
             }
+            if (!isReady && showDesktopScrollbars()) {
+                SharedVerticalScrollbar(rememberScrollbarAdapter(detailsScrollState))
+            }
 
             // Test Level badge in lower right corner
             if (level.testingOnly) {
@@ -726,12 +734,9 @@ fun PrerequisiteEditorDialog(
             Text(text = "${stringResource(Res.string.edit_prerequisites)}: ${level.title}")
         },
         text = {
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 400.dp)
-                        .verticalScroll(rememberScrollState()),
+            ScrollableColumnWithScrollbar(
+                scrollState = rememberScrollState(),
+                modifier = Modifier.fillMaxWidth().heightIn(max = 400.dp),
             ) {
                 Text(
                     text = stringResource(Res.string.select_prerequisites),

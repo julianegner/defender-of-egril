@@ -21,6 +21,7 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.iam.IamState
 import de.egril.defender.save.PlayerProfile
 import de.egril.defender.ui.ProfileTabScrollbar
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.feedback.FeedbackButton
 import de.egril.defender.ui.gameplay.ShortcutKeyChip
 import de.egril.defender.ui.icon.UnlockIcon
@@ -359,11 +360,9 @@ fun PlayerProfileScreen(
                                 if (isPortrait) {
                                     // Mobile/portrait: stacked, scrollable
                                     val cardsScrollState = rememberScrollState()
-                                    Column(
-                                        modifier =
-                                            Modifier
-                                                .fillMaxWidth()
-                                                .verticalScroll(cardsScrollState),
+                                    ScrollableColumnWithScrollbar(
+                                        scrollState = cardsScrollState,
+                                        modifier = Modifier.fillMaxWidth(),
                                     ) {
                                         PlayerInfoCard(
                                             playerProfile = playerProfile,

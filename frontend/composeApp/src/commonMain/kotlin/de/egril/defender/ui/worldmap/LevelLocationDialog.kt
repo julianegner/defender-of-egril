@@ -8,6 +8,7 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -23,6 +24,7 @@ import androidx.compose.ui.window.Dialog
 import com.hyperether.resources.stringResource
 import de.egril.defender.model.LevelStatus
 import de.egril.defender.model.WorldLevel
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.a11y.accessibilityVisualFilter
 import de.egril.defender.ui.gameplay.ShortcutKeyChip
 import de.egril.defender.ui.getLocalizedName
@@ -133,83 +135,93 @@ fun LevelLocationDialog(
 
                     // Show all levels using the same LevelCard component from LevelCardsView
                     // Use scrollable column for multiple levels
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    val scrollState = rememberScrollState()
+                    Box(
                         modifier =
                             Modifier
                                 .weight(1f, fill = false)
-                                .verticalScroll(rememberScrollState()),
+                                .fillMaxWidth(),
                     ) {
-                        levelsAtLocation.forEachIndexed { index, worldLevel ->
-                            val isSelected = index == selectedIndex
-                            Box(
-                                modifier =
-                                    Modifier
-                                        .bringIntoViewRequester(bringIntoViewRequesters[index])
-                                        .then(
-                                            if (isSelected) Modifier.padding(2.dp) else Modifier,
-                                        ),
-                            ) {
-                                Card(
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(end = 12.dp)
+                                    .verticalScroll(scrollState),
+                        ) {
+                            levelsAtLocation.forEachIndexed { index, worldLevel ->
+                                val isSelected = index == selectedIndex
+                                Box(
                                     modifier =
-                                        Modifier.fillMaxWidth().then(
-                                            if (isSelected) Modifier else Modifier,
-                                        ),
-                                    border =
-                                        if (isSelected) {
-                                            BorderStroke(
-                                                2.dp,
-                                                MaterialTheme.colorScheme.primary,
-                                            )
-                                        } else {
-                                            null
-                                        },
-                                    colors =
-                                        CardDefaults.cardColors(
-                                            containerColor =
-                                                if (isSelected) {
-                                                    MaterialTheme.colorScheme.primaryContainer
-                                                } else {
-                                                    CardDefaults.cardColors().containerColor
-                                                },
-                                        ),
+                                        Modifier
+                                            .bringIntoViewRequester(bringIntoViewRequesters[index])
+                                            .then(
+                                                if (isSelected) Modifier.padding(2.dp) else Modifier,
+                                            ),
                                 ) {
-                                    LevelCard(
-                                        worldLevel = worldLevel,
-                                        onClick = {
-                                            selectedIndex = index
-                                            if (worldLevel.status != LevelStatus.LOCKED) {
-                                                onPlayLevel(worldLevel.level.id)
-                                            }
-                                        },
-                                    )
-                                }
-                                // Shortcut chip on preselected card - bottom row with "to select" text
-                                if (isSelected && AppSettings.showButtonShortcutHints.value) {
-                                    Surface(
-                                        modifier = Modifier.align(Alignment.BottomStart).padding(start = 8.dp, bottom = 8.dp),
-                                        shape = RoundedCornerShape(6.dp),
-                                        color = Color(0xB3404040),
+                                    Card(
+                                        modifier =
+                                            Modifier.fillMaxWidth().then(
+                                                if (isSelected) Modifier else Modifier,
+                                            ),
+                                        border =
+                                            if (isSelected) {
+                                                BorderStroke(
+                                                    2.dp,
+                                                    MaterialTheme.colorScheme.primary,
+                                                )
+                                            } else {
+                                                null
+                                            },
+                                        colors =
+                                            CardDefaults.cardColors(
+                                                containerColor =
+                                                    if (isSelected) {
+                                                        MaterialTheme.colorScheme.primaryContainer
+                                                    } else {
+                                                        CardDefaults.cardColors().containerColor
+                                                    },
+                                            ),
                                     ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        LevelCard(
+                                            worldLevel = worldLevel,
+                                            onClick = {
+                                                selectedIndex = index
+                                                if (worldLevel.status != LevelStatus.LOCKED) {
+                                                    onPlayLevel(worldLevel.level.id)
+                                                }
+                                            },
+                                        )
+                                    }
+                                    // Shortcut chip on preselected card - bottom row with "to select" text
+                                    if (isSelected && AppSettings.showButtonShortcutHints.value) {
+                                        Surface(
+                                            modifier = Modifier.align(Alignment.BottomStart).padding(start = 8.dp, bottom = 8.dp),
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = Color(0xB3404040),
                                         ) {
-                                            ShortcutKeyChip(
-                                                text = "Enter",
-                                                color = Color.White,
-                                            )
-                                            Text(
-                                                stringResource(Res.string.to_select),
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = Color.White,
-                                            )
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                            ) {
+                                                ShortcutKeyChip(
+                                                    text = "Enter",
+                                                    color = Color.White,
+                                                )
+                                                Text(
+                                                    stringResource(Res.string.to_select),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = Color.White,
+                                                )
+                                            }
                                         }
                                     }
                                 }
                             }
                         }
+                        SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))

@@ -3,7 +3,8 @@
 package de.egril.defender.ui.editor.worldmap
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import de.egril.defender.ui.LazyColumnWithScrollbar
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -511,7 +512,8 @@ fun WorldMapPositionEditorContent() {
                         }
                     }
 
-                    LazyColumn(
+                    LazyColumnWithScrollbar(
+                        listState = rememberLazyListState(),
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
@@ -563,7 +565,8 @@ fun WorldMapPositionEditorContent() {
                         }
                     }
 
-                    LazyColumn(
+                    LazyColumnWithScrollbar(
+                        listState = rememberLazyListState(),
                         modifier = Modifier.weight(1f).padding(top = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {

@@ -5,15 +5,14 @@ package de.egril.defender.ui.editor.worldmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,6 +24,8 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.editor.WorldMapLocationData
 import de.egril.defender.editor.WorldMapPoint
 import de.egril.defender.ui.IconGridScrollbar
+import de.egril.defender.ui.LazyColumnWithScrollbar
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
 import defender_of_egril.composeapp.generated.resources.Res
 
@@ -51,7 +52,7 @@ internal fun AddLocationDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.add_location_dialog_title)) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            ScrollableColumnWithScrollbar(scrollState = rememberScrollState()) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -63,7 +64,8 @@ internal fun AddLocationDialog(
 
                 Text(stringResource(Res.string.select_levels), style = MaterialTheme.typography.bodyMedium)
 
-                LazyColumn(
+                LazyColumnWithScrollbar(
+                    listState = rememberLazyListState(),
                     modifier = Modifier.height(150.dp),
                 ) {
                     items(availableLevels) { level ->
@@ -262,7 +264,7 @@ internal fun EditLocationDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.edit_location)) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            ScrollableColumnWithScrollbar(scrollState = rememberScrollState()) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -274,7 +276,8 @@ internal fun EditLocationDialog(
 
                 Text(stringResource(Res.string.select_levels), style = MaterialTheme.typography.bodyMedium)
 
-                LazyColumn(
+                LazyColumnWithScrollbar(
+                    listState = rememberLazyListState(),
                     modifier = Modifier.height(150.dp),
                 ) {
                     items(availableLevels) { level ->

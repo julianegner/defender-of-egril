@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +41,7 @@ import de.egril.defender.editor.TileType
 import de.egril.defender.editor.WaypointValidationResult
 import de.egril.defender.model.Position
 import de.egril.defender.model.TargetType
+import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.editor.ConfirmationDialog
 import de.egril.defender.ui.icon.RightArrowIcon
 import de.egril.defender.ui.icon.WarningIcon
@@ -145,8 +148,11 @@ fun WaypointsTab(
             (pathTiles + existingWaypointPositions + targets).distinct()
         }
 
+    val listState = rememberLazyListState()
+    Box(modifier = Modifier.fillMaxSize()) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        state = listState,
+        modifier = Modifier.fillMaxSize().padding(end = 12.dp),
         contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -631,6 +637,8 @@ fun WaypointsTab(
                 }
             }
         }
+    }
+    SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
     }
 
     // Remove all confirmation dialog

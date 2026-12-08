@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
@@ -33,6 +32,7 @@ import com.hyperether.resources.stringResource
 import de.egril.defender.editor.EditorLevel
 import de.egril.defender.editor.WorldMapData
 import de.egril.defender.editor.findUnreachableLevels
+import de.egril.defender.ui.LazyColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.Res
 import defender_of_egril.composeapp.generated.resources.close
 import defender_of_egril.composeapp.generated.resources.unreachable_create_location
@@ -91,9 +91,9 @@ fun UnreachableLevelsDialog(
                 } else {
                     val listState = rememberLazyListState()
                     Box(modifier = Modifier.fillMaxWidth().height(360.dp)) {
-                        LazyColumn(
-                            state = listState,
-                            modifier = Modifier.fillMaxSize().padding(end = 12.dp),
+                        LazyColumnWithScrollbar(
+                            listState = listState,
+                            modifier = Modifier.fillMaxSize(),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             items(unreachable) { level ->

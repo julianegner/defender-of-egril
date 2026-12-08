@@ -8,7 +8,6 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -51,6 +50,7 @@ import de.egril.defender.ui.settings.saveShortcutToggleEnemyList
 import de.egril.defender.ui.settings.saveShortcutToggleSpellMenu
 import de.egril.defender.ui.settings.saveShortcutUndoOrSellSelectedTower
 import de.egril.defender.ui.settings.saveShortcutUpgradeSelectedTower
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
 
 private val SHORTCUT_KEY_COLUMN_MIN_WIDTH = 140.dp
@@ -168,11 +168,9 @@ fun KeyboardShortcutsInfo(
     LocalKeybindFocusManager.current?.resetRegistration()
 
     SelectionContainer {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(scrollState),
+        ScrollableColumnWithScrollbar(
+            scrollState = scrollState,
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
                 text = stringResource(Res.string.keyboard_shortcuts_title),

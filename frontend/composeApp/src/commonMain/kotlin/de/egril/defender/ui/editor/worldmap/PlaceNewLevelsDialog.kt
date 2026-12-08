@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -44,6 +43,7 @@ import de.egril.defender.editor.WorldMapData
 import de.egril.defender.editor.WorldMapPoint
 import de.egril.defender.editor.proposeLevelPlacement
 import de.egril.defender.editor.restrictTo
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
 import defender_of_egril.composeapp.generated.resources.Res
 
@@ -177,8 +177,9 @@ fun PlaceNewLevelsDialog(
                             )
                         }
                     }
-                    Column(
-                        modifier = Modifier.weight(2f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                    ScrollableColumnWithScrollbar(
+                        scrollState = rememberScrollState(),
+                        modifier = Modifier.weight(2f).fillMaxHeight(),
                     ) {
                         if (visibleOrder.isEmpty()) {
                             Text(

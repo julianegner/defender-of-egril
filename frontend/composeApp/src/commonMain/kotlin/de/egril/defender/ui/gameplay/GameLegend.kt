@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -38,10 +39,13 @@ fun GameLegend(
         defaultExpanded = false,
         forceExpanded = forceExpanded,
     ) {
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth().heightIn(max = 400.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
+        val legendListState = rememberLazyListState()
+        Box(modifier = Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
+            LazyColumn(
+                state = legendListState,
+                modifier = Modifier.fillMaxSize().padding(end = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
             item {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
@@ -190,6 +194,8 @@ fun GameLegend(
             item {
                 Text("• ${stringResource(Res.string.legend_info_enemy_health)}", style = MaterialTheme.typography.bodySmall)
             }
+            }
+            SharedVerticalScrollbar(rememberScrollbarAdapter(legendListState))
         }
     }
 }
@@ -331,11 +337,13 @@ fun EnemyListPanel(
             )}: ${activeEnemies.size} | ${stringResource(Res.string.planned_label)}: ${plannedSpawns.size}",
             style = MaterialTheme.typography.bodySmall,
         )
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            // Active enemies on the map
+        Box(modifier = Modifier.fillMaxWidth()) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+
             if (activeEnemies.isNotEmpty()) {
                 item(key = "header-active") {
                     Text(
@@ -414,6 +422,8 @@ fun EnemyListPanel(
                     Spacer(modifier = Modifier.height(4.dp))
                 }
             }
+            }
+            SharedVerticalScrollbar(rememberScrollbarAdapter(listState))
         }
     }
 }

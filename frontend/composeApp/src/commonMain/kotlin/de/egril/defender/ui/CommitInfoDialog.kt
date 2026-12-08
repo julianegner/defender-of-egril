@@ -3,6 +3,7 @@ package de.egril.defender.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -47,49 +48,53 @@ fun CommitInfoDialog(onDismiss: () -> Unit) {
                 },
         title = { Text(stringResource(Res.string.commit_info_title)) },
         text = {
+            val scrollState = rememberScrollState()
             SelectionContainer {
-                Column(
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    // Commit Hash
-                    Column {
-                        Text(
-                            text = stringResource(Res.string.commit_hash_label),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            text = AppBuildInfo.COMMIT_HASH,
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    }
+                Box {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().verticalScroll(scrollState).padding(end = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        // Commit Hash
+                        Column {
+                            Text(
+                                text = stringResource(Res.string.commit_hash_label),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                text = AppBuildInfo.COMMIT_HASH,
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                        }
 
-                    // Commit Date
-                    Column {
-                        Text(
-                            text = stringResource(Res.string.commit_date_label),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            text = AppBuildInfo.COMMIT_DATE,
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    }
+                        // Commit Date
+                        Column {
+                            Text(
+                                text = stringResource(Res.string.commit_date_label),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                text = AppBuildInfo.COMMIT_DATE,
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                        }
 
-                    // Commit Message
-                    Column {
-                        Text(
-                            text = stringResource(Res.string.commit_message_label),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            text = AppBuildInfo.COMMIT_MESSAGE,
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
+                        // Commit Message
+                        Column {
+                            Text(
+                                text = stringResource(Res.string.commit_message_label),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                text = AppBuildInfo.COMMIT_MESSAGE,
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                        }
                     }
+                    SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
                 }
             }
         },

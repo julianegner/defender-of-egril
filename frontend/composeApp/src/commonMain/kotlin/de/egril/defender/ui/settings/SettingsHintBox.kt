@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -12,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
 
 /**
@@ -53,12 +53,9 @@ fun SettingsHintBox(
             )
 
             // Scrollable area bounded to 140.dp: wraps content when short, scrolls when long
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 140.dp)
-                        .verticalScroll(rememberScrollState()),
+            ScrollableColumnWithScrollbar(
+                scrollState = rememberScrollState(),
+                modifier = Modifier.fillMaxWidth().heightIn(max = 140.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(

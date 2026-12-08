@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -33,6 +32,7 @@ import de.egril.defender.save.BackendFeedbackService
 import de.egril.defender.save.FeedbackAttachmentData
 import de.egril.defender.save.FeedbackSubmitRequest
 import de.egril.defender.save.serializeSettingsJson
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.ui.settings.toSettingsMap
 import de.egril.defender.utils.currentTimeMillis
@@ -847,8 +847,10 @@ private fun LanguageSelector(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
             modifier = Modifier.fillMaxWidth().heightIn(max = 200.dp),
         ) {
-            Column(
-                modifier = Modifier.padding(4.dp).verticalScroll(rememberScrollState()),
+            val languageListScrollState = rememberScrollState()
+            ScrollableColumnWithScrollbar(
+                scrollState = languageListScrollState,
+                modifier = Modifier.padding(4.dp),
             ) {
                 if (filteredLanguages.isEmpty()) {
                     Text(

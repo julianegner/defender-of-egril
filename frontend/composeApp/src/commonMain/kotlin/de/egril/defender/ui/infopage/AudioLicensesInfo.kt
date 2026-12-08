@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,6 +15,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
 
 /**
@@ -35,11 +35,9 @@ fun AudioLicensesInfo(scrollState: androidx.compose.foundation.ScrollState = rem
                 color = MaterialTheme.colorScheme.onBackground,
             )
 
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(scrollState),
+            ScrollableColumnWithScrollbar(
+                scrollState = scrollState,
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 // Background Music Section
                 AudioSection(

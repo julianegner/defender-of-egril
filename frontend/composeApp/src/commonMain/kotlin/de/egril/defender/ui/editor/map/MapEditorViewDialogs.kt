@@ -2,7 +2,7 @@ package de.egril.defender.ui.editor.map
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -41,8 +41,8 @@ internal fun MapEditorViewState.MapEditorViewDialogs(
             onDismissRequest = { if (!mapImageGenerationRunning) showMapImageGenerationDialog = false },
             title = { Text(stringResource(Res.string.map_image_generation_title, currentMap.name)) },
             text = {
-                Column(
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                ScrollableColumnWithScrollbar(
+                    scrollState = rememberScrollState(),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     MapImageProgressRows(mapImageProgress)

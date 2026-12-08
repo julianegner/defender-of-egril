@@ -3,8 +3,8 @@
 package de.egril.defender.ui.loadgame
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.sp
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.getFileStorage
 import de.egril.defender.save.SaveFileStorage
+import de.egril.defender.ui.LazyColumnWithScrollbar
 import de.egril.defender.save.SaveGameMetadata
 import de.egril.defender.save.getFileExportImport
 import de.egril.defender.ui.feedback.FeedbackButton
@@ -397,7 +398,8 @@ private fun LoadGameScreenDesktop(
                         }
                     }
                 } else {
-                    LazyColumn(
+                    LazyColumnWithScrollbar(
+                        listState = rememberLazyListState(),
                         modifier = Modifier.weight(1f).fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
@@ -669,7 +671,8 @@ private fun LoadGameScreenMobile(
                         )
                     }
                 } else {
-                    LazyColumn(
+                    LazyColumnWithScrollbar(
+                        listState = rememberLazyListState(),
                         modifier = Modifier.weight(1f).fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {

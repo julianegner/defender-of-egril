@@ -495,7 +495,7 @@ private fun SupportBox(
     val alpha = if (enabled) 1f else 0.4f
     val shape = if (isSpell) RoundedCornerShape(14.dp) else RoundedCornerShape(0.dp)
 
-    TooltipWrapper(text = tooltip, preferAbove = true) {
+    TooltipWrapper(text = tooltip) {
         SupportFocusRing(isFocused = isFocused, shape = shape) {
             Box(
                 modifier =
@@ -640,7 +640,7 @@ private fun CooldownPowerBox(
     val shape = RoundedCornerShape(14.dp)
     val borderColor = SupportBarColors.CooldownBorder
 
-    TooltipWrapper(text = tooltip, preferAbove = true) {
+    TooltipWrapper(text = tooltip) {
         SupportFocusRing(isFocused = isFocused, shape = shape) {
             Box(
                 modifier =
@@ -896,7 +896,7 @@ private fun FiefSupportBox(
     val alpha = if (enabled) 1f else 0.4f
     val hexShape = HexagonShape()
 
-    TooltipWrapper(text = tooltip, preferAbove = true) {
+    TooltipWrapper(text = tooltip) {
         SupportFocusRing(isFocused = isFocused, shape = hexShape) {
             Box(
                 modifier =

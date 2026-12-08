@@ -3,6 +3,7 @@ package de.egril.defender.ui
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -112,154 +113,160 @@ fun AbilitiesUpgradeScreen(
                 Spacer(modifier = Modifier.height(if (isMobileUI) 12.dp else 24.dp))
 
                 // Scrollable content
-                Column(
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .verticalScroll(rememberScrollState())
-                            .fillMaxWidth(),
+                val scrollState = rememberScrollState()
+                Box(
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
                 ) {
-                    // Available ability points
-                    if (abilities.availableAbilityPoints > 0) {
+                    Column(
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .verticalScroll(scrollState)
+                                .padding(end = 12.dp),
+                    ) {
+                        // Available ability points
+                        if (abilities.availableAbilityPoints > 0) {
+                            Text(
+                                text = stringResource(Res.string.available_stat_points, abilities.availableAbilityPoints),
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(bottom = 16.dp),
+                            )
+                        }
+
+                        // Abilities Section
                         Text(
-                            text = stringResource(Res.string.available_stat_points, abilities.availableAbilityPoints),
+                            text = stringResource(Res.string.abilities),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(bottom = 16.dp),
+                            modifier = Modifier.padding(bottom = 8.dp),
                         )
-                    }
 
-                    // Abilities Section
-                    Text(
-                        text = stringResource(Res.string.abilities),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(bottom = 8.dp),
-                    )
-
-                    // Info text: changes do not affect savegames
-                    Text(
-                        text = stringResource(Res.string.abilities_savegame_info),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 12.dp),
-                    )
-
-                    // Abilities Grid (3 columns)
-                    var showConstructionInfo by remember { mutableStateOf(false) }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Box(modifier = Modifier.weight(1f)) {
-                            AbilityCardGrid(
-                                name = stringResource(Res.string.stat_health),
-                                currentLevel = abilities.healthAbility,
-                                effect = stringResource(Res.string.stat_health_effect, abilities.getBonusHealth()),
-                                canUpgrade = abilities.availableAbilityPoints > 0,
-                                onUpgrade = { onUpgradeAbility(AbilityType.HEALTH) },
-                                icon = { HeartIcon(size = 32.dp) },
-                            )
-                        }
-                        Box(modifier = Modifier.weight(1f)) {
-                            AbilityCardGrid(
-                                name = stringResource(Res.string.stat_treasury),
-                                currentLevel = abilities.treasuryAbility,
-                                effect = stringResource(Res.string.stat_treasury_effect, abilities.getBonusStartCoins()),
-                                canUpgrade = abilities.availableAbilityPoints > 0,
-                                onUpgrade = { onUpgradeAbility(AbilityType.TREASURY) },
-                                icon = { MoneyIcon(size = 32.dp) },
-                            )
-                        }
-                        Box(modifier = Modifier.weight(1f)) {
-                            AbilityCardGrid(
-                                name = stringResource(Res.string.stat_income),
-                                currentLevel = abilities.incomeAbility,
-                                effect = stringResource(Res.string.stat_income_effect, abilities.incomeAbility * 10),
-                                canUpgrade = abilities.availableAbilityPoints > 0,
-                                onUpgrade = { onUpgradeAbility(AbilityType.INCOME) },
-                                icon = { MoneyIcon(size = 32.dp) },
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Box(modifier = Modifier.weight(1f)) {
-                            AbilityCardWithInfoGrid(
-                                name = stringResource(Res.string.stat_construction),
-                                currentLevel = abilities.constructionAbility,
-                                effect = buildConstructionEffect(abilities.constructionAbility),
-                                canUpgrade = abilities.availableAbilityPoints > 0,
-                                onUpgrade = { onUpgradeAbility(AbilityType.CONSTRUCTION) },
-                                icon = { HammerIcon(size = 32.dp) },
-                                onShowInfo = { showConstructionInfo = true },
-                            )
-                        }
-                        Box(modifier = Modifier.weight(1f)) {
-                            AbilityCardGrid(
-                                name = stringResource(Res.string.stat_mana),
-                                currentLevel = abilities.manaAbility,
-                                effect = stringResource(Res.string.stat_mana_effect, abilities.getMaxMana()),
-                                canUpgrade = abilities.availableAbilityPoints > 0,
-                                onUpgrade = { onUpgradeAbility(AbilityType.MANA) },
-                                icon = { StarIcon(size = 32.dp) },
-                            )
-                        }
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
-
-                    if (showConstructionInfo) {
-                        ConstructionInfoDialog(
-                            onDismiss = { showConstructionInfo = false },
+                        // Info text: changes do not affect savegames
+                        Text(
+                            text = stringResource(Res.string.abilities_savegame_info),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(bottom = 12.dp),
                         )
-                    }
 
-                    Spacer(modifier = Modifier.height(24.dp))
-
-                    // Spells Section
-                    Text(
-                        text = stringResource(Res.string.spells),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(bottom = 8.dp),
-                    )
-
-                    Text(
-                        text = stringResource(Res.string.spells_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 16.dp),
-                    )
-
-                    // Spells Grid (3 columns)
-                    SpellType.values().toList().chunked(3).forEach { chunk ->
+                        // Abilities Grid (3 columns)
+                        var showConstructionInfo by remember { mutableStateOf(false) }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            chunk.forEach { spell ->
-                                val isUnlocked = abilities.isSpellUnlocked(spell)
-                                Box(modifier = Modifier.weight(1f)) {
-                                    SpellCardGrid(
-                                        spell = spell,
-                                        isUnlocked = isUnlocked,
-                                        canUnlock = !isUnlocked && abilities.availableAbilityPoints > 0,
-                                        onUnlock = { onUnlockSpell(spell) },
-                                    )
-                                }
+                            Box(modifier = Modifier.weight(1f)) {
+                                AbilityCardGrid(
+                                    name = stringResource(Res.string.stat_health),
+                                    currentLevel = abilities.healthAbility,
+                                    effect = stringResource(Res.string.stat_health_effect, abilities.getBonusHealth()),
+                                    canUpgrade = abilities.availableAbilityPoints > 0,
+                                    onUpgrade = { onUpgradeAbility(AbilityType.HEALTH) },
+                                    icon = { HeartIcon(size = 32.dp) },
+                                )
                             }
-                            repeat(3 - chunk.size) {
-                                Spacer(modifier = Modifier.weight(1f))
+                            Box(modifier = Modifier.weight(1f)) {
+                                AbilityCardGrid(
+                                    name = stringResource(Res.string.stat_treasury),
+                                    currentLevel = abilities.treasuryAbility,
+                                    effect = stringResource(Res.string.stat_treasury_effect, abilities.getBonusStartCoins()),
+                                    canUpgrade = abilities.availableAbilityPoints > 0,
+                                    onUpgrade = { onUpgradeAbility(AbilityType.TREASURY) },
+                                    icon = { MoneyIcon(size = 32.dp) },
+                                )
+                            }
+                            Box(modifier = Modifier.weight(1f)) {
+                                AbilityCardGrid(
+                                    name = stringResource(Res.string.stat_income),
+                                    currentLevel = abilities.incomeAbility,
+                                    effect = stringResource(Res.string.stat_income_effect, abilities.incomeAbility * 10),
+                                    canUpgrade = abilities.availableAbilityPoints > 0,
+                                    onUpgrade = { onUpgradeAbility(AbilityType.INCOME) },
+                                    icon = { MoneyIcon(size = 32.dp) },
+                                )
                             }
                         }
+
                         Spacer(modifier = Modifier.height(8.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Box(modifier = Modifier.weight(1f)) {
+                                AbilityCardWithInfoGrid(
+                                    name = stringResource(Res.string.stat_construction),
+                                    currentLevel = abilities.constructionAbility,
+                                    effect = buildConstructionEffect(abilities.constructionAbility),
+                                    canUpgrade = abilities.availableAbilityPoints > 0,
+                                    onUpgrade = { onUpgradeAbility(AbilityType.CONSTRUCTION) },
+                                    icon = { HammerIcon(size = 32.dp) },
+                                    onShowInfo = { showConstructionInfo = true },
+                                )
+                            }
+                            Box(modifier = Modifier.weight(1f)) {
+                                AbilityCardGrid(
+                                    name = stringResource(Res.string.stat_mana),
+                                    currentLevel = abilities.manaAbility,
+                                    effect = stringResource(Res.string.stat_mana_effect, abilities.getMaxMana()),
+                                    canUpgrade = abilities.availableAbilityPoints > 0,
+                                    onUpgrade = { onUpgradeAbility(AbilityType.MANA) },
+                                    icon = { StarIcon(size = 32.dp) },
+                                )
+                            }
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+
+                        if (showConstructionInfo) {
+                            ConstructionInfoDialog(
+                                onDismiss = { showConstructionInfo = false },
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(24.dp))
+
+                        // Spells Section
+                        Text(
+                            text = stringResource(Res.string.spells),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(bottom = 8.dp),
+                        )
+
+                        Text(
+                            text = stringResource(Res.string.spells_description),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(bottom = 16.dp),
+                        )
+
+                        // Spells Grid (3 columns)
+                        SpellType.values().toList().chunked(3).forEach { chunk ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                chunk.forEach { spell ->
+                                    val isUnlocked = abilities.isSpellUnlocked(spell)
+                                    Box(modifier = Modifier.weight(1f)) {
+                                        SpellCardGrid(
+                                            spell = spell,
+                                            isUnlocked = isUnlocked,
+                                            canUnlock = !isUnlocked && abilities.availableAbilityPoints > 0,
+                                            onUnlock = { onUnlockSpell(spell) },
+                                        )
+                                    }
+                                }
+                                repeat(3 - chunk.size) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
                     }
+                    SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
                 }
 
                 // Back button and optional "Continue with Next Level" button
