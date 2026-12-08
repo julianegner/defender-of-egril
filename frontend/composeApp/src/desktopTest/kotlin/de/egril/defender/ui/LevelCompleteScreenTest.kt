@@ -164,7 +164,6 @@ class LevelCompleteScreenTest {
         composeTestRule
             .onNodeWithText("Ability Points Gained", substring = true, ignoreCase = true)
             .assertExists()
-
     }
 
     @Test
@@ -260,6 +259,5 @@ class LevelCompleteScreenTest {
         composeTestRule
             .onNodeWithText("Reached Level", substring = true, ignoreCase = true)
             .assertExists()
-
     }
 }

@@ -114,6 +114,7 @@ class GameHeaderTextScaleTest {
         }
         composeTestRule.waitForIdle()
     }
+
     private fun createTestGameState(): GameState {
         val level = LevelData.createLevels().first { it.id == 1 }
         return GameState(level).also {

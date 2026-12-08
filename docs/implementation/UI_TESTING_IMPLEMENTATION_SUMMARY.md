@@ -199,10 +199,10 @@ desktopTest.dependencies {
 ### Potential Improvements
 
 1. **Visual Regression Testing**: Compare rendered UI output between runs
-3. **Android Tests**: Add Android instrumented tests
-4. **iOS Tests**: Add iOS UI tests with XCTest
-5. **Accessibility Tests**: Add accessibility checks
-6. **Performance Tests**: Add UI rendering performance benchmarks
+2. **Android Tests**: Add Android instrumented tests
+3. **iOS Tests**: Add iOS UI tests with XCTest
+4. **Accessibility Tests**: Add accessibility checks
+5. **Performance Tests**: Add UI rendering performance benchmarks
 
 ### Extension Points
 
