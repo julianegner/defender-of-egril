@@ -55,7 +55,7 @@ A complete CI workflow that:
 8. 📤 Uploads two types of artifacts:
    - `playwright-report`: Interactive HTML test report
    - `test-videos`: Video recordings of failed tests
-10. 🛑 Cleans up by stopping the server
+9. 🛑 Cleans up by stopping the server
 
 **Trigger**: Manual only (workflow_dispatch) - can be run on-demand from GitHub UI
 **Timeout**: 30 minutes maximum
