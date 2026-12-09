@@ -19,8 +19,7 @@ import kotlin.test.assertEquals
 /**
  * UI tests for the Settings Dialog.
  *
- * These tests verify that the Settings Dialog renders correctly
- * and captures screenshots for visual verification.
+ * These tests verify that the Settings Dialog renders correctly.
  */
 class SettingsDialogTest {
     @get:Rule
@@ -62,20 +61,6 @@ class SettingsDialogTest {
             .onNodeWithContentDescription("Close", substring = true, ignoreCase = true)
             .assertExists()
             .assertHasClickAction()
-
-        // Capture screenshot - wrap in try/catch as dialogs may have multiple roots
-        try {
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule,
-                "settings-dialog",
-                width = 600,
-                height = 500,
-            )
-        } catch (e: Exception) {
-            println("Note: Could not capture screenshot for dialog (expected): ${e.message}")
-        } catch (e: AssertionError) {
-            println("Note: Could not capture screenshot for dialog (expected): ${e.message}")
-        }
     }
 
     @Test
@@ -124,7 +109,7 @@ class SettingsDialogTest {
     }
 
     @Test
-    fun testSettingsDialogShortcutRemapScreenshot() {
+    fun testSettingsDialogShortcutRemap() {
         currentLanguage.value = AppLocale.DEFAULT
         composeTestRule.setContent {
             SettingsDialog(onDismiss = {})
@@ -135,19 +120,6 @@ class SettingsDialogTest {
             .onNodeWithText("Shortcuts", substring = true, ignoreCase = true)
             .performClick()
         composeTestRule.waitForIdle()
-
-        try {
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule,
-                "settings-dialog-shortcut-remap",
-                width = 700,
-                height = 700,
-            )
-        } catch (e: Exception) {
-            println("Note: Could not capture screenshot for dialog (expected): ${e.message}")
-        } catch (e: AssertionError) {
-            println("Note: Could not capture screenshot for dialog (expected): ${e.message}")
-        }
     }
 
     @Test
@@ -170,19 +142,6 @@ class SettingsDialogTest {
         composeTestRule
             .onNodeWithText("Requires holding", substring = true, ignoreCase = true)
             .assertExists()
-
-        try {
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule,
-                "settings-dialog-accessibility-tab",
-                width = 700,
-                height = 700,
-            )
-        } catch (e: Exception) {
-            println("Note: Could not capture screenshot for dialog (expected): ${e.message}")
-        } catch (e: AssertionError) {
-            println("Note: Could not capture screenshot for dialog (expected): ${e.message}")
-        }
     }
 
     @Test

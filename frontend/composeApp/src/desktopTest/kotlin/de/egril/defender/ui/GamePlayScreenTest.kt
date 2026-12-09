@@ -18,7 +18,7 @@ import kotlin.test.assertTrue
  * UI tests for the Game Play screen.
  *
  * These tests verify that the Game Play screen renders correctly
- * in different game states and captures screenshots for visual verification.
+ * in different game states.
  */
 class GamePlayScreenTest {
     @get:Rule
@@ -57,14 +57,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders (basic check)
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot of initial state
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-initial",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -97,14 +89,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot with game started
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-with-enemies",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -140,14 +124,6 @@ class GamePlayScreenTest {
         composeTestRule
             .onNodeWithText("Start", substring = true, ignoreCase = true)
             .assertExists()
-
-        // Capture screenshot of building phase
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-building-phase",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -354,14 +330,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot with 3 towers at turn 3
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-three-towers-turn3",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -440,14 +408,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot with bow tower ready to attack enemies
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-bow-tower-with-enemies",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -538,14 +498,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot with wizard tower ready for area attack
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-wizard-tower-area-attack",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -638,14 +590,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot with alchemy tower ready for acid attack
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-alchemy-tower-acid-attack",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -753,14 +697,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot with dwarven mine showing both actions
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-dwarven-mine-with-actions",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -802,14 +738,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot showing legend panel
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-legend-panel",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -881,14 +809,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot showing enemies panel expanded at turn 1
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-enemies-panel-turn1",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -937,18 +857,6 @@ class GamePlayScreenTest {
                 .assertExists()
         } catch (e: Throwable) {
             println("Note: Could not find Settings text: ${e.message}")
-        }
-
-        // Capture screenshot showing settings panel
-        try {
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule,
-                "gameplay-screen-settings-panel",
-                width = 1400,
-                height = 900,
-            )
-        } catch (e: Throwable) {
-            println("Note: Could not capture settings panel screenshot: ${e.message}")
         }
     }
 
@@ -1094,14 +1002,6 @@ class GamePlayScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot showing raft on river with tower
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "gameplay-screen-raft-on-river",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -1192,7 +1092,6 @@ class GamePlayScreenTest {
             assert(endTurnCalled) { "End turn should be called directly when no enemies are in range" }
         } catch (e: AssertionError) {
             // If we can't find the button, the test setup might be incomplete
-            // This is acceptable for UI tests that are primarily for screenshots
             println("Could not interact with End Turn button in test")
         }
     }

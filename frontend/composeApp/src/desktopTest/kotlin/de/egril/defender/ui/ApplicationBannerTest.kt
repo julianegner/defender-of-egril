@@ -10,7 +10,7 @@ import org.junit.Test
 
 /**
  * Simple test for the Application Banner on the Main Menu screen.
- * This test captures a screenshot of the main menu with the new banner.
+ * This test verifies the main menu renders with the new banner.
  */
 class ApplicationBannerTest {
     @get:Rule
@@ -67,13 +67,5 @@ class ApplicationBannerTest {
             .onNodeWithText("Rules", substring = true, ignoreCase = true)
             .assertExists()
             .assertHasClickAction()
-
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "main-menu-with-banner",
-            width = 1200,
-            height = 800,
-        )
     }
 }

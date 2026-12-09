@@ -92,16 +92,9 @@ class TargetRingsOverlayTest {
         // Verify the grid renders
         composeTestRule.onRoot().assertExists()
 
-        // Capture screenshot showing wizard tower with target rings overlay
         // The rings should appear as:
         // - 3 inner circles on the target tile (Position(7, 4))
         // - Arc segments on neighboring path tiles showing parts of 3 outer rings
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "target-rings-wizard-tower-area-attack",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -169,16 +162,9 @@ class TargetRingsOverlayTest {
         // Verify the grid renders
         composeTestRule.onRoot().assertExists()
 
-        // Capture screenshot showing alchemy tower with target rings overlay
         // The rings should appear with green color (acid attack):
         // - 3 inner circles on the target tile
         // - Arc segments on neighboring path tiles
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "target-rings-alchemy-tower-acid-attack",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -236,14 +222,6 @@ class TargetRingsOverlayTest {
 
         // Verify the grid renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot showing bow tower targeting (should have ONLY inner circles, no outer rings)
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "target-rings-bow-tower-no-outer-rings",
-            width = 1400,
-            height = 900,
-        )
     }
 
     @Test
@@ -302,13 +280,6 @@ class TargetRingsOverlayTest {
         // Verify the grid renders
         composeTestRule.onRoot().assertExists()
 
-        // Capture screenshot showing NO target circles when tower has no actions
         // This should show selected tower and target enemy, but NO target circles
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "target-rings-no-circles-when-no-actions",
-            width = 1400,
-            height = 900,
-        )
     }
 }

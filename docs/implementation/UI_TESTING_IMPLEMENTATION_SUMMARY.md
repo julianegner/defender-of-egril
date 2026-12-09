@@ -10,7 +10,7 @@ This document summarizes the implementation of automated UI/frontend tests for t
 
 - **Testing Framework**: Compose Multiplatform UI Testing with JUnit 4
 - **Platform**: Desktop/JVM (easily extendable to other platforms)
-- **Screenshot Capture**: Automated screenshot generation for all test scenarios
+- **Screenshot Capture**: None (screenshot generation removed)
 
 ### 2. Test Coverage
 
@@ -29,35 +29,7 @@ This document summarizes the implementation of automated UI/frontend tests for t
 
 ### 3. Screenshot Generation
 
-13 screenshots automatically captured during test runs:
-
-#### Main Menu (1 screenshot)
-
-- `main-menu-screen.png` - Main application menu
-
-#### Level Complete (3 screenshots)
-
-- `level-complete-victory.png` - Battle won screen
-- `level-complete-defeat.png` - Defeat screen
-- `level-complete-final-victory.png` - Game completed screen
-
-#### World Map (4 screenshots)
-
-- `world-map-screen.png` - Mixed level states
-- `world-map-all-locked.png` - All levels locked
-- `world-map-all-unlocked.png` - All levels unlocked
-- `world-map-all-won.png` - All levels completed
-
-#### Gameplay (3 screenshots)
-
-- `gameplay-screen-initial.png` - Initial state
-- `gameplay-screen-with-enemies.png` - With enemies spawned
-- `gameplay-screen-building-phase.png` - Building phase
-
-#### Settings & Rules (2 screenshots)
-
-- `settings-dialog.png` - Settings dialog
-- `rules-screen.png` - Rules screen
+Screenshot generation has been removed from the UI tests; test results are reported through the Gradle test reports.
 
 ### 4. Documentation
 
@@ -67,7 +39,6 @@ Three comprehensive documentation files added:
    - Test structure and organization
    - Running tests
    - Test coverage details
-   - Screenshot usage
    - Adding new tests
    - Troubleshooting guide
 
@@ -78,10 +49,7 @@ Three comprehensive documentation files added:
    - Security considerations
    - Accessibility details
 
-3. **test-screenshots/README.md** (67 lines)
-   - Screenshot directory documentation
-   - Usage guidelines
-   - Accessibility notes
+3. **Screenshot generation removed** from the UI tests
 
 ## GitHub Copilot / MCP Configuration
 
@@ -99,14 +67,13 @@ The implementation is designed to work without any special configuration:
 
 ### How It Works
 
-1. **Screenshot Storage**: `composeApp/test-screenshots/`
+1. **Test Reports**: `composeApp/build/reports/tests/desktopTest/`
    - Standard repository location
    - Accessible via normal file operations
    - No special permissions needed
 
 2. **Git Integration**:
    - Documentation committed to Git
-   - Screenshots optionally committable
    - Standard Git operations work
 
 3. **CI/CD Ready**:
@@ -124,9 +91,6 @@ The implementation is designed to work without any special configuration:
 
 # View test report
 open composeApp/build/reports/tests/desktopTest/index.html
-
-# View screenshots
-ls -la composeApp/test-screenshots/
 ```
 
 ### Clean Build Verification
@@ -153,7 +117,6 @@ ls -la composeApp/test-screenshots/
    - Configured desktop test source set
 
 2. **.gitignore** (+4 lines)
-   - Excluded generated screenshot images
    - Kept directory structure
 
 ### Dependencies Added
@@ -177,7 +140,6 @@ desktopTest.dependencies {
 | Lines of Test Code | ~954 |
 | Test Methods | 22 |
 | Test Assertions | 60+ |
-| Screenshot Captures | 13 |
 
 ## Key Features
 
@@ -188,28 +150,21 @@ desktopTest.dependencies {
 - ✅ Reproducible results
 - ✅ Fast execution (~10 seconds)
 
-### 2. Screenshot Capture
-
-- ✅ Automatic screenshot generation
-- ✅ Configurable dimensions
-- ✅ PNG format (standard, widely compatible)
-- ✅ Organized directory structure
-
-### 3. Multiple UI States
+### 2. Multiple UI States
 
 - ✅ Different game states tested
 - ✅ Victory and defeat scenarios
 - ✅ Various level progressions
 - ✅ Dialog and settings screens
 
-### 4. CI/CD Ready
+### 3. CI/CD Ready
 
 - ✅ Headless execution support
 - ✅ GitHub Actions compatible
 - ✅ Artifact generation
 - ✅ HTML reports
 
-### 5. Developer Friendly
+### 4. Developer Friendly
 
 - ✅ Clear test names
 - ✅ Good code organization
@@ -221,13 +176,13 @@ desktopTest.dependencies {
 ### For Developers
 
 1. **Confidence**: Know that UI changes don't break existing screens
-2. **Documentation**: Screenshots serve as visual documentation
+2. **Documentation**: Comprehensive guides explain the system
 3. **Regression Testing**: Catch UI regressions early
 4. **Onboarding**: New developers can see expected UI states
 
 ### For GitHub Copilot
 
-1. **Context**: Screenshots provide visual context for understanding the UI
+1. **Context**: Test reports and source documentation explain the UI
 2. **Accessibility**: Files stored in standard locations
 3. **Documentation**: Comprehensive guides explain the system
 4. **No Barriers**: No special configuration required
@@ -243,12 +198,11 @@ desktopTest.dependencies {
 
 ### Potential Improvements
 
-1. **Real Screenshot Capture**: Implement actual UI rendering capture (currently placeholder)
-2. **Visual Regression Testing**: Compare screenshots between runs
-3. **Android Tests**: Add Android instrumented tests
-4. **iOS Tests**: Add iOS UI tests with XCTest
-5. **Accessibility Tests**: Add accessibility checks
-6. **Performance Tests**: Add UI rendering performance benchmarks
+1. **Visual Regression Testing**: Compare rendered UI output between runs
+2. **Android Tests**: Add Android instrumented tests
+3. **iOS Tests**: Add iOS UI tests with XCTest
+4. **Accessibility Tests**: Add accessibility checks
+5. **Performance Tests**: Add UI rendering performance benchmarks
 
 ### Extension Points
 
@@ -256,7 +210,7 @@ The architecture supports:
 
 - Adding new test suites
 - Testing new screens
-- Different screenshot dimensions
+- Different viewport sizes
 - Custom test utilities
 - Platform-specific tests
 
@@ -293,7 +247,7 @@ The UI testing implementation is:
 - ✅ **Complete**: All requested features implemented
 - ✅ **Working**: 100% test pass rate
 - ✅ **Documented**: Comprehensive documentation provided
-- ✅ **Accessible**: Screenshots and reports available to GitHub Copilot
+- ✅ **Accessible**: Test reports available to GitHub Copilot
 - ✅ **Secure**: No security issues detected
 - ✅ **Ready**: No configuration changes required
 

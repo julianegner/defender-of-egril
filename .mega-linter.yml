@@ -26,7 +26,7 @@ ENABLE_LINTERS:
   - KOTLIN_KTLINT
 
 # Paths and files to exclude from linting (build artefacts, generated files, etc.)
-FILTER_REGEX_EXCLUDE: '(\.gradle/|/build/|\.idea/|node_modules/|\.kotlin/|META-INF/|frontend/composeApp/build/|servers/keycloak/theme/node_modules/|servers/keycloak/theme/dist/|servers/keycloak/theme/dist_keycloak/|gradle/wrapper/gradle-wrapper\.jar|\.tmp/|frontend/test-screenshots/|kotlin-js-store/)'
+FILTER_REGEX_EXCLUDE: '(\.gradle/|/build/|\.idea/|node_modules/|\.kotlin/|META-INF/|frontend/composeApp/build/|servers/keycloak/theme/node_modules/|servers/keycloak/theme/dist/|servers/keycloak/theme/dist_keycloak/|gradle/wrapper/gradle-wrapper\.jar|\.tmp/|kotlin-js-store/)'
 
 # yamllint uses a project-level config file (created alongside this file)
 YAML_YAMLLINT_CONFIG_FILE: .yamllint.yml

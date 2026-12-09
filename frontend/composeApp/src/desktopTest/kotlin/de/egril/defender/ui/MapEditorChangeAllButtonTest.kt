@@ -9,7 +9,7 @@ import org.junit.Test
 /**
  * UI test for the tile replacement button in the map editor.
  *
- * This test verifies that the button appears and captures a screenshot
+ * This test verifies that the button appears
  * showing the new functionality.
  */
 class MapEditorChangeAllButtonTest {
@@ -59,13 +59,5 @@ class MapEditorChangeAllButtonTest {
         } catch (e: Throwable) {
             println("Note: Could not find button (might not be visible in current view): ${e.message}")
         }
-
-        // Capture screenshot showing the map editor with the new button
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "editor-map-editor-with-changeall-button",
-            width = 1600,
-            height = 1200,
-        )
     }
 }

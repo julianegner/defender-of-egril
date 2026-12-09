@@ -2,7 +2,7 @@
 
 ## Overview
 
-Successfully implemented a comprehensive Playwright-based UI testing system for Defender of Egril. The system provides automated end-to-end testing of the game through real browser interactions, with full screenshot capture and reporting capabilities.
+Successfully implemented a comprehensive Playwright-based UI testing system for Defender of Egril. The system provides automated end-to-end testing of the game through real browser interactions, with reporting capabilities.
 
 ## What Was Implemented
 
@@ -18,7 +18,7 @@ Successfully implemented a comprehensive Playwright-based UI testing system for 
 - Configured test execution with 5-minute timeout per test
 - Set up automatic WASM development server startup before tests
 - Configured Chromium browser for testing
-- Set up screenshot and video capture on failures
+- Set up video capture on failures
 - Configured HTML and list reporters for test results
 
 #### tests/game.spec.ts
@@ -33,9 +33,8 @@ Successfully implemented a comprehensive Playwright-based UI testing system for 
     - Targeting enemies
     - Clicking "Next Turn"
   - Continues for up to 30 turns or until game ends
-  - Captures sequential screenshots at every step
-  
-- **Test 2: Error Detection**
+
+  - **Test 2: Error Detection**
   - Monitors console and page errors during game load
   - Reports any JavaScript errors detected
   - Useful for catching runtime issues
@@ -53,12 +52,10 @@ A complete CI workflow that:
 5. 🎭 Installs Playwright and Chromium browser
 6. 🌐 Starts the WASM development server on port 8080
 7. 🎮 Runs the Playwright test suite
-8. 📸 Captures screenshots throughout the gameplay
-9. 📤 Uploads three types of artifacts:
-   - `test-screenshots`: Sequential PNG screenshots of gameplay
+8. 📤 Uploads two types of artifacts:
    - `playwright-report`: Interactive HTML test report
    - `test-videos`: Video recordings of failed tests
-10. 🛑 Cleans up by stopping the server
+9. 🛑 Cleans up by stopping the server
 
 **Trigger**: Manual only (workflow_dispatch) - can be run on-demand from GitHub UI
 **Timeout**: 30 minutes maximum
@@ -70,7 +67,7 @@ A complete CI workflow that:
 
 Quick reference guide covering:
 
-- How to run tests via GitHub Actions (step-by-step with screenshots)
+- How to run tests via GitHub Actions (step-by-step)
 - How to run tests locally
 - How to download and interpret results
 - Troubleshooting common issues
@@ -96,7 +93,6 @@ Comprehensive guide (9,800+ words) covering:
 
 - **README.md**: Added UI Testing section with quick start
 - **docs/README.md**: Added Playwright reference to testing section
-- **test-screenshots/README.md**: Updated with Playwright artifacts info
 
 ### 4. Configuration Updates
 
@@ -106,7 +102,6 @@ Added exclusions for:
 
 - `node_modules/` - npm dependencies
 - `package-lock.json` - npm lock file
-- `test-screenshots/playwright/` - Test screenshots directory
 - `playwright-report/` - Test report directory
 - `test-results/` - Test videos and results
 
@@ -121,10 +116,7 @@ Added exclusions for:
 
 ### Visual Documentation
 
-- Sequential screenshot capture at every major action
-- Numbered filenames for easy ordering (001_, 002_, etc.)
-- Descriptive names indicating the action (e.g., "built_bow_tower_1")
-- Full-page screenshots showing entire game state
+- Sequential video recording of failed tests
 
 ### Error Detection
 
@@ -142,7 +134,6 @@ Added exclusions for:
 
 ### Artifact Management
 
-- Screenshots accessible via GitHub UI
 - Interactive HTML report with embedded media
 - Video recordings for debugging failures
 - 30-day retention period
@@ -159,7 +150,7 @@ Since Defender of Egril uses Compose for Web with a canvas-based UI, traditional
    - Adapts to different canvas sizes automatically
 
 2. **Visual Verification**
-   - Relies on screenshots for verification
+   - Relies on DOM state and game logic assertions
    - No direct DOM element access
    - Manual review needed for complex validations
 
@@ -202,7 +193,7 @@ The tests use these approximate positions (% of canvas dimensions):
 ├── .gitignore                           # Added Playwright exclusions
 ├── README.md                            # Added UI Testing section
 ├── docs/README.md                       # Added Playwright reference
-└── test-screenshots/README.md           # Updated with Playwright info
+└── frontend/playwright/                 # Playwright test suite
 ```
 
 ## How to Use
@@ -234,7 +225,7 @@ npx playwright show-report
 The implementation follows these principles:
 
 1. **Minimal but Complete**: Tests core gameplay path without excessive coverage
-2. **Visual Documentation**: Every step is screenshot for debugging
+2. **Visual Documentation**: Every step is recorded in the test report
 3. **Error Detection**: Catches runtime errors automatically
 4. **Manual Trigger**: Runs on-demand to avoid CI noise
 5. **Comprehensive Artifacts**: All results easily accessible
@@ -247,7 +238,7 @@ The implementation follows these principles:
 - **No text detection**: Can't verify button labels or game text
 - **Single browser**: Only tests on Chromium
 - **Single level**: Only tests tutorial level
-- **Manual verification**: Screenshots need manual review
+- **Manual verification**: Test results need manual review
 
 ### Future Enhancements
 
@@ -266,7 +257,7 @@ The implementation provides:
 ✅ **Automated Testing**: Game can be tested end-to-end without manual intervention
 ✅ **Visual Verification**: Complete visual record of gameplay for debugging
 ✅ **CI Integration**: Seamless integration with GitHub Actions
-✅ **Accessible Results**: Screenshots and reports easily accessible via GitHub UI
+✅ **Accessible Results**: Reports easily accessible via GitHub UI
 ✅ **Developer-Friendly**: Clear documentation and easy to run locally
 ✅ **Extensible**: Easy to add more tests or modify existing ones
 

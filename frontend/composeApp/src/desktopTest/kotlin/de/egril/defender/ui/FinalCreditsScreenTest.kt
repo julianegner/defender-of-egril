@@ -13,7 +13,7 @@ import org.junit.Test
  * UI tests for the Final Credits screen.
  *
  * Verifies that the credits screen renders with the expected sections
- * and captures a screenshot for visual verification.
+ * and verifies it renders.
  */
 
 class FinalCreditsScreenTest {
@@ -195,18 +195,11 @@ class FinalCreditsScreenTest {
     }
 
     @Test
-    fun testFinalCreditsScreenScreenshot() {
+    fun testFinalCreditsScreenRenders() {
         composeTestRule.setContent {
             FinalCreditsScreen(onDismiss = {}, animationsEnabled = false)
         }
 
         composeTestRule.waitForIdle()
-
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "final-credits-screen",
-            width = 1200,
-            height = 800,
-        )
     }
 }

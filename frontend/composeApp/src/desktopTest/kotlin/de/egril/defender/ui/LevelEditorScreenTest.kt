@@ -12,8 +12,7 @@ import org.junit.Test
 /**
  * UI tests for the Level Editor screens.
  *
- * These tests verify that the Editor screens render correctly
- * and capture screenshots for visual verification.
+ * These tests verify that the Editor screens render correctly.
  * Note: Editor is only available on desktop and web/wasm platforms.
  */
 class LevelEditorScreenTest {
@@ -38,14 +37,6 @@ class LevelEditorScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot of level editor at top
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "editor-level-editor-overview",
-            width = 1600,
-            height = 1000,
-        )
     }
 
     @Test
@@ -82,18 +73,6 @@ class LevelEditorScreenTest {
         // Wait a bit for the UI to update
         Thread.sleep(500)
         composeTestRule.waitForIdle()
-
-        // Capture screenshot (should show editing view or overview if click failed)
-        try {
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule,
-                "editor-level-editor-with-open-level",
-                width = 1600,
-                height = 1000,
-            )
-        } catch (e: Exception) {
-            println("Note: Screenshot capture handled: ${e.message}")
-        }
     }
 
     @Test
@@ -129,18 +108,6 @@ class LevelEditorScreenTest {
         // Wait for UI to update
         Thread.sleep(500)
         composeTestRule.waitForIdle()
-
-        // Capture screenshot with extra tall height to show the full form scrolled down
-        try {
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule,
-                "editor-level-editor-scrolled",
-                width = 1600,
-                height = 2000, // Very tall to show complete form
-            )
-        } catch (e: Exception) {
-            println("Note: Screenshot capture handled: ${e.message}")
-        }
     }
 
     @Test
@@ -166,14 +133,6 @@ class LevelEditorScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot of map editor list
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "editor-map-editor-overview",
-            width = 1600,
-            height = 1000,
-        )
     }
 
     @Test
@@ -217,18 +176,6 @@ class LevelEditorScreenTest {
         } catch (e: Throwable) {
             println("Note: Could not verify map text: ${e.message}")
         }
-
-        // Capture screenshot of map editor with open map
-        try {
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule,
-                "editor-map-editor-content",
-                width = 1600,
-                height = 1000,
-            )
-        } catch (e: Throwable) {
-            println("Note: Could not capture screenshot: ${e.message}")
-        }
     }
 
     @Test
@@ -254,13 +201,5 @@ class LevelEditorScreenTest {
 
         // Verify the screen renders
         composeTestRule.onRoot().assertExists()
-
-        // Capture screenshot of sequence editor
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "editor-level-sequence",
-            width = 1600,
-            height = 1000,
-        )
     }
 }

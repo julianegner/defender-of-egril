@@ -1,6 +1,4 @@
 import { test, expect, Page } from '@playwright/test';
-import * as path from 'path';
-import * as fs from 'fs';
 
 /**
  * UI Test Suite for Defender of Egril
@@ -39,12 +37,6 @@ const UI_POSITIONS = {
   enemyTarget: { x: 0.65, y: 0.5 },         // Middle-right for enemies
 };
 
-// Create screenshots directory if it doesn't exist
-const screenshotsDir = path.join(process.cwd(), 'test-screenshots', 'playwright');
-if (!fs.existsSync(screenshotsDir)) {
-  fs.mkdirSync(screenshotsDir, { recursive: true });
-}
-
 /**
  * Helper to navigate to tutorial level from main menu
  */
@@ -63,17 +55,6 @@ async function navigateToTutorial(page: Page, boundingBox: { width: number, heig
   await clickCanvas(page, boundingBox.width * UI_POSITIONS.confirmButton.x,
                          boundingBox.height * UI_POSITIONS.confirmButton.y);
   await page.waitForTimeout(2000);
-}
-
-/**
- * Helper function to take a screenshot with a descriptive name
- * Uses a timestamp-based approach to ensure unique filenames
- */
-async function takeScreenshot(page: Page, description: string, counter: number) {
-  const filename = `${String(counter).padStart(3, '0')}_${description.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.png`;
-  const filepath = path.join(screenshotsDir, filename);
-  await page.screenshot({ path: filepath, fullPage: true });
-  console.log(`📸 Screenshot saved: ${filename}`);
 }
 
 /**
@@ -114,26 +95,13 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
   test('should complete tutorial level with bow towers', async ({ page }) => {
     console.log('🎮 Starting Defender of Egril UI test...');
     
-    // Screenshot counter for this test run
-    let screenshotCounter = 0;
-    
-    // Helper to take screenshot with auto-incrementing counter
-    const screenshot = async (description: string) => {
-      screenshotCounter++;
-      await takeScreenshot(page, description, screenshotCounter);
-    };
-    
     // Navigate to the game
     await page.goto('/');
     console.log('📍 Navigated to game URL');
     
-    // Take initial screenshot
-    await screenshot('initial_load');
-    
     // Wait for game to load
     console.log('⏳ Waiting for game to load...');
     await waitForGameLoad(page);
-    await screenshot('game_loaded');
     
     // Step 1: Click "Start Game" button
     console.log('🎯 Step 1: Clicking Start Game...');
@@ -155,7 +123,6 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
     const startGameY = boundingBox.height * UI_POSITIONS.startGameButton.y;
     await clickCanvas(page, startGameX, startGameY);
     await page.waitForTimeout(2000);
-    await screenshot('clicked_start_game');
     
     // Step 2: Select tutorial level from world map
     console.log('🎯 Step 2: Selecting tutorial level...');
@@ -166,14 +133,12 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
     const tutorialY = boundingBox.height * UI_POSITIONS.tutorialLevel.y;
     await clickCanvas(page, tutorialX, tutorialY);
     await page.waitForTimeout(1000);
-    await screenshot('selected_tutorial_level');
     
     // Click to confirm/start the level
     const confirmX = boundingBox.width * UI_POSITIONS.confirmButton.x;
     const confirmY = boundingBox.height * UI_POSITIONS.confirmButton.y;
     await clickCanvas(page, confirmX, confirmY);
     await page.waitForTimeout(2000);
-    await screenshot('tutorial_level_started');
     
     // Step 3: Build bow towers
     console.log('🎯 Step 3: Building bow towers...');
@@ -201,7 +166,6 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
       const loc = buildLocations[i];
       await clickCanvas(page, loc.x, loc.y);
       await page.waitForTimeout(1000);
-      await screenshot(`built_bow_tower_${i + 1}`);
     }
     
     // Step 4: Start the battle by clicking "Next Turn"
@@ -210,7 +174,6 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
     const nextTurnY = boundingBox.height * 0.9; // Bottom
     await clickCanvas(page, nextTurnX, nextTurnY);
     await page.waitForTimeout(2000);
-    await screenshot('battle_started');
     
     // Step 5: Play through the level
     console.log('🎯 Step 5: Playing through the level...');
@@ -222,10 +185,6 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
     while (turnCount < maxTurns && !gameOver) {
       turnCount++;
       console.log(`🔄 Turn ${turnCount}...`);
-      
-      // Check for victory or defeat messages by taking a screenshot
-      // and checking if the game is still active
-      await screenshot(`turn_${turnCount}_start`);
       
       // Attack enemies with bow towers
       // Click on towers and then on enemies
@@ -254,8 +213,6 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
         await page.waitForTimeout(300);
       }
       
-      await screenshot(`turn_${turnCount}_after_attacks`);
-      
       // Click "Next Turn" button
       await clickCanvas(page, nextTurnX, nextTurnY);
       await page.waitForTimeout(2000);
@@ -268,26 +225,11 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
       }
     }
     
-    await screenshot('game_complete');
-    
     console.log('✨ Test completed successfully!');
     console.log(`📊 Total turns played: ${turnCount}`);
-    console.log(`📸 Total screenshots taken: ${screenshotCounter}`);
-    
-    // Verify we took screenshots
-    expect(screenshotCounter).toBeGreaterThan(10);
   });
   
   test('should handle errors gracefully', async ({ page }) => {
-    // Screenshot counter for this test run
-    let screenshotCounter = 0;
-    
-    // Helper to take screenshot with auto-incrementing counter
-    const screenshot = async (description: string) => {
-      screenshotCounter++;
-      await takeScreenshot(page, description, screenshotCounter);
-    };
-    
     // Set up error listener
     const errors: string[] = [];
     
@@ -306,7 +248,6 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
     // Navigate to the game
     await page.goto('/');
     await waitForGameLoad(page);
-    await screenshot('error_test_loaded');
     
     // Wait a bit to catch any immediate errors
     await page.waitForTimeout(5000);
@@ -320,9 +261,6 @@ test.describe('Defender of Egril - Tutorial Level Playthrough', () => {
     } else {
       console.log('✅ No errors detected during game load');
     }
-    
-    // Take final screenshot
-    await screenshot('error_test_complete');
   });
 });
 
@@ -332,16 +270,9 @@ test.describe('Defender of Egril - Main Menu and Navigation', () => {
   test('should navigate through main menu and settings', async ({ page }) => {
     console.log('🎮 Testing main menu navigation...');
     
-    let screenshotCounter = 0;
-    const screenshot = async (description: string) => {
-      screenshotCounter++;
-      await takeScreenshot(page, description, screenshotCounter);
-    };
-
     // Navigate to the game
     await page.goto('/');
     await waitForGameLoad(page);
-    await screenshot('main_menu_loaded');
     
     const canvas = page.locator('canvas#ComposeTarget');
     const boundingBox = await canvas.boundingBox();
@@ -354,37 +285,26 @@ test.describe('Defender of Egril - Main Menu and Navigation', () => {
     await clickCanvas(page, boundingBox.width * UI_POSITIONS.settingsButton.x, 
                            boundingBox.height * UI_POSITIONS.settingsButton.y);
     await page.waitForTimeout(1000);
-    await screenshot('settings_opened');
 
     // Close settings (click in center or ESC)
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
-    await screenshot('settings_closed');
 
     // Try to access rules/help (often middle button)
     await clickCanvas(page, boundingBox.width * UI_POSITIONS.rulesButton.x, 
                            boundingBox.height * UI_POSITIONS.rulesButton.y);
     await page.waitForTimeout(1000);
-    await screenshot('rules_screen');
 
     // Go back
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
-    await screenshot('back_to_main_menu');
 
     console.log('✅ Main menu navigation test completed');
-    expect(screenshotCounter).toBeGreaterThan(4);
   });
 
   test('should navigate world map and view level details', async ({ page }) => {
     console.log('🎮 Testing world map navigation...');
     
-    let screenshotCounter = 0;
-    const screenshot = async (description: string) => {
-      screenshotCounter++;
-      await takeScreenshot(page, description, screenshotCounter);
-    };
-
     await page.goto('/');
     await waitForGameLoad(page);
     
@@ -399,7 +319,6 @@ test.describe('Defender of Egril - Main Menu and Navigation', () => {
     await clickCanvas(page, boundingBox.width * UI_POSITIONS.startGameButton.x, 
                            boundingBox.height * UI_POSITIONS.startGameButton.y);
     await page.waitForTimeout(2000);
-    await screenshot('world_map_displayed');
 
     // Try clicking different level positions to view details
     const levelPositions = [
@@ -415,16 +334,12 @@ test.describe('Defender of Egril - Main Menu and Navigation', () => {
       const pos = levelPositions[i];
       await clickCanvas(page, pos.x, pos.y);
       await page.waitForTimeout(1000);
-      await screenshot(`level_${i + 1}_details`);
-      
       // Close dialog with ESC
       await page.keyboard.press('Escape');
       await page.waitForTimeout(500);
     }
 
-    await screenshot('world_map_final');
     console.log('✅ World map navigation test completed');
-    expect(screenshotCounter).toBeGreaterThan(4);
   });
 });
 
@@ -434,15 +349,8 @@ test.describe('Defender of Egril - Different Tower Strategies', () => {
   test('should complete tutorial with mixed tower types', async ({ page }) => {
     console.log('🎮 Testing mixed tower strategy...');
     
-    let screenshotCounter = 0;
-    const screenshot = async (description: string) => {
-      screenshotCounter++;
-      await takeScreenshot(page, description, screenshotCounter);
-    };
-
     await page.goto('/');
     await waitForGameLoad(page);
-    await screenshot('game_start');
     
     const canvas = page.locator('canvas#ComposeTarget');
     const boundingBox = await canvas.boundingBox();
@@ -453,7 +361,6 @@ test.describe('Defender of Egril - Different Tower Strategies', () => {
 
     // Navigate to tutorial level using helper
     await navigateToTutorial(page, boundingBox);
-    await screenshot('tutorial_started');
 
     // Build mixed towers: spike, bow, and spear
     const towerTypes = [
@@ -481,7 +388,6 @@ test.describe('Defender of Egril - Different Tower Strategies', () => {
       const loc = buildLocations[i];
       await clickCanvas(page, loc.x, loc.y);
       await page.waitForTimeout(1000);
-      await screenshot(`built_${tower.name}_tower_${i + 1}`);
     }
 
     // Start battle
@@ -489,12 +395,9 @@ test.describe('Defender of Egril - Different Tower Strategies', () => {
     const nextTurnY = boundingBox.height * UI_POSITIONS.nextTurnButton.y;
     await clickCanvas(page, nextTurnX, nextTurnY);
     await page.waitForTimeout(2000);
-    await screenshot('mixed_strategy_battle_started');
 
     // Play a few turns
     for (let turn = 1; turn <= 10; turn++) {
-      await screenshot(`mixed_turn_${turn}_start`);
-      
       // Attack with towers
       for (let i = 0; i < buildLocations.length; i++) {
         const tower = buildLocations[i];
@@ -512,20 +415,12 @@ test.describe('Defender of Egril - Different Tower Strategies', () => {
       await page.waitForTimeout(1500);
     }
 
-    await screenshot('mixed_strategy_complete');
     console.log('✅ Mixed tower strategy test completed');
-    expect(screenshotCounter).toBeGreaterThan(15);
   });
 
   test('should test tower upgrades', async ({ page }) => {
     console.log('🎮 Testing tower upgrade functionality...');
     
-    let screenshotCounter = 0;
-    const screenshot = async (description: string) => {
-      screenshotCounter++;
-      await takeScreenshot(page, description, screenshotCounter);
-    };
-
     await page.goto('/');
     await waitForGameLoad(page);
     
@@ -544,7 +439,6 @@ test.describe('Defender of Egril - Different Tower Strategies', () => {
     await clickCanvas(page, boundingBox.width / 2, boundingBox.height * 0.7);
     // Navigate to tutorial using helper
     await navigateToTutorial(page, boundingBox);
-    await screenshot('upgrade_test_started');
 
     // Build one tower at a specific location (save position for later)
     const towerPos = { 
@@ -556,7 +450,6 @@ test.describe('Defender of Egril - Different Tower Strategies', () => {
     await page.waitForTimeout(500);
     await clickCanvas(page, towerPos.x, towerPos.y);
     await page.waitForTimeout(1000);
-    await screenshot('tower_built_for_upgrade');
 
     // Start battle
     await clickCanvas(page, boundingBox.width * UI_POSITIONS.nextTurnButton.x, 
@@ -568,14 +461,10 @@ test.describe('Defender of Egril - Different Tower Strategies', () => {
       // Click tower (using saved position)
       await clickCanvas(page, towerPos.x, towerPos.y);
       await page.waitForTimeout(500);
-      await screenshot(`tower_selected_turn_${turn}`);
-      
       // Try clicking upgrade button (typically in tower details panel)
       await clickCanvas(page, boundingBox.width * UI_POSITIONS.upgradeButton.x, 
                              boundingBox.height * UI_POSITIONS.upgradeButton.y);
       await page.waitForTimeout(500);
-      await screenshot(`upgrade_attempt_turn_${turn}`);
-      
       // Attack enemy
       await clickCanvas(page, boundingBox.width * UI_POSITIONS.enemyTarget.x, 
                              boundingBox.height * UI_POSITIONS.enemyTarget.y);
@@ -588,9 +477,7 @@ test.describe('Defender of Egril - Different Tower Strategies', () => {
       await page.waitForTimeout(1500);
     }
 
-    await screenshot('upgrade_test_complete');
     console.log('✅ Tower upgrade test completed');
-    expect(screenshotCounter).toBeGreaterThan(8);
   });
 });
 
@@ -600,12 +487,6 @@ test.describe('Defender of Egril - Save and Load', () => {
   test('should test save game functionality', async ({ page }) => {
     console.log('🎮 Testing save game functionality...');
     
-    let screenshotCounter = 0;
-    const screenshot = async (description: string) => {
-      screenshotCounter++;
-      await takeScreenshot(page, description, screenshotCounter);
-    };
-
     await page.goto('/');
     await waitForGameLoad(page);
     
@@ -618,7 +499,6 @@ test.describe('Defender of Egril - Save and Load', () => {
 
     // Navigate to tutorial using helper
     await navigateToTutorial(page, boundingBox);
-    await screenshot('game_started_for_save');
 
     // Build a tower
     await clickCanvas(page, boundingBox.width * UI_POSITIONS.towerButtons.bow.x, 
@@ -626,26 +506,21 @@ test.describe('Defender of Egril - Save and Load', () => {
     await page.waitForTimeout(500);
     await clickCanvas(page, boundingBox.width * 0.45, boundingBox.height * 0.50);
     await page.waitForTimeout(1000);
-    await screenshot('tower_built_before_save');
 
     // Try to access save menu (typically ESC or menu button)
     await page.keyboard.press('Escape');
     await page.waitForTimeout(1000);
-    await screenshot('game_menu_opened');
 
     // Try clicking save button
     await clickCanvas(page, boundingBox.width * UI_POSITIONS.saveButton.x, 
                            boundingBox.height * UI_POSITIONS.saveButton.y);
     await page.waitForTimeout(1000);
-    await screenshot('save_dialog_opened');
 
     // Try to save
     await clickCanvas(page, boundingBox.width * UI_POSITIONS.saveConfirm.x, 
                            boundingBox.height * UI_POSITIONS.saveConfirm.y);
     await page.waitForTimeout(1000);
-    await screenshot('game_saved');
 
     console.log('✅ Save game test completed');
-    expect(screenshotCounter).toBeGreaterThan(4);
   });
 });

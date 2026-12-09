@@ -4,14 +4,13 @@ This document describes the UI/Frontend testing infrastructure for Defender of E
 
 ## Overview
 
-The project includes automated UI tests for all major screens and components using Compose Multiplatform's testing framework. These tests verify that UI components render correctly and capture screenshots for visual verification.
+The project includes automated UI tests for all major screens and components using Compose Multiplatform's testing framework. These tests verify that UI components render correctly.
 
 ## Test Structure
 
 ### Test Location
 
 - **Desktop Tests**: `composeApp/src/desktopTest/kotlin/com/defenderofegril/ui/`
-- **Screenshot Output**: `test-screenshots/`
 
 ### Test Files
 
@@ -21,14 +20,6 @@ The project includes automated UI tests for all major screens and components usi
 4. **GamePlayScreenTest.kt** - Tests for the gameplay screen
 5. **SettingsDialogTest.kt** - Tests for the settings dialog
 6. **RulesScreenTest.kt** - Tests for the rules screen
-
-### Screenshot Test Utility
-
-The `ScreenshotTestUtils.kt` provides functionality to:
-
-- Capture screenshots of Compose UI components during tests
-- Save screenshots to the `test-screenshots/` directory
-- Make screenshots accessible for visual verification
 
 ## Running Tests
 
@@ -98,26 +89,6 @@ The UI tests cover:
 - ✅ Content is displayed
 - ✅ Scrollable content
 
-## Screenshots
-
-Screenshots are automatically captured during test execution and saved to the `test-screenshots/` directory. Each test captures one or more screenshots showing different states of the UI.
-
-### Screenshot Files
-
-- `main-menu-screen.png` - Main menu
-- `level-complete-victory.png` - Victory screen
-- `level-complete-defeat.png` - Defeat screen
-- `level-complete-final-victory.png` - Final victory screen
-- `world-map-screen.png` - World map with mixed level states
-- `world-map-all-locked.png` - All levels locked
-- `world-map-all-unlocked.png` - All levels unlocked
-- `world-map-all-won.png` - All levels completed
-- `gameplay-screen-initial.png` - Gameplay initial state
-- `gameplay-screen-with-enemies.png` - Gameplay with enemies
-- `gameplay-screen-building-phase.png` - Initial building phase
-- `settings-dialog.png` - Settings dialog
-- `rules-screen.png` - Rules screen
-
 ## Test Implementation Details
 
 ### Testing Framework
@@ -142,14 +113,6 @@ fun testScreenRendersCorrectly() {
     // Verify UI elements
     composeTestRule.onNodeWithText("Expected Text")
         .assertExists()
-    
-    // Capture screenshot
-    ScreenshotTestUtils.captureScreenshot(
-        composeTestRule,
-        "screen-name",
-        width = 1200,
-        height = 800
-    )
 }
 ```
 
@@ -184,7 +147,6 @@ fun testStateVariations() {
         }
         
         // Verify state-specific UI
-        // Capture screenshot for each state
     }
 }
 ```
@@ -195,17 +157,14 @@ The UI tests are designed to run in CI environments:
 
 - Tests run on Linux/Ubuntu
 - No display/graphics required (headless testing)
-- Screenshots captured to git-tracked directory
 - Test reports generated as HTML artifacts
 
 ## Accessibility to GitHub Copilot
 
-Screenshots and test results are:
+Test results are:
 
-1. **Saved to `test-screenshots/`** - A git-tracked directory accessible to all users and tools
-2. **Referenced in test reports** - HTML reports link to screenshots
-3. **Generated during CI** - Available in CI artifacts and logs
-4. **Viewable in repository** - Screenshots committed to git can be viewed by GitHub Copilot and users
+1. **Available in Gradle test reports** - HTML reports under `composeApp/build/reports/tests/desktopTest/`
+2. **Generated during CI** - Available in CI artifacts and logs
 
 ## Adding New UI Tests
 
@@ -215,8 +174,7 @@ Screenshots and test results are:
 2. Follow the naming convention: `<ComponentName>Test.kt`
 3. Use `@get:Rule val composeTestRule = createComposeRule()`
 4. Write tests using `@Test` annotation
-5. Capture screenshots using `ScreenshotTestUtils.captureScreenshot()`
-6. Run tests with `./gradlew :composeApp:desktopTest`
+5. Run tests with `./gradlew :composeApp:desktopTest`
 
 ### Example New Test
 
@@ -243,14 +201,6 @@ class NewComponentTest {
         
         // Add assertions
         composeTestRule.onRoot().assertExists()
-        
-        // Capture screenshot
-        ScreenshotTestUtils.captureScreenshot(
-            composeTestRule,
-            "new-component",
-            width = 800,
-            height = 600
-        )
     }
 }
 ```
@@ -259,14 +209,11 @@ class NewComponentTest {
 
 ### Current Limitations
 
-1. **Screenshot Quality**: Screenshots are currently placeholder images. Full rendering capture requires platform-specific implementations.
-2. **Platform Support**: Tests currently run on desktop/JVM only. Android and iOS UI tests would require platform-specific test infrastructure.
-3. **Localization**: Tests avoid checking specific text strings since the app supports multiple languages.
+1. **Platform Support**: Tests currently run on desktop/JVM only. Android and iOS UI tests would require platform-specific test infrastructure.
+2. **Localization**: Tests avoid checking specific text strings since the app supports multiple languages.
 
 ### Future Improvements
 
-- Implement actual screenshot capture using platform-specific rendering APIs
-- Add visual regression testing (screenshot comparison)
 - Extend to Android instrumented tests
 - Add iOS UI tests using XCTest
 - Implement accessibility testing
@@ -281,14 +228,6 @@ This usually means localized text is being tested. Avoid testing specific text s
 - Test for component existence using `onRoot()`
 - Test for clickable elements using `assertHasClickAction()`
 - Test for display using `assertIsDisplayed()`
-
-### Screenshots Not Generated
-
-Check that:
-
-- The `test-screenshots/` directory exists
-- Tests are actually running (check test reports)
-- ScreenshotTestUtils is being called in tests
 
 ### Tests Pass Locally But Fail in CI
 

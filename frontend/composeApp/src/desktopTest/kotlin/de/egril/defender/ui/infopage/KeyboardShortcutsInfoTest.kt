@@ -5,7 +5,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.hyperether.resources.AppLocale
 import com.hyperether.resources.currentLanguage
-import de.egril.defender.ui.ScreenshotTestUtils
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.ui.settings.resetToDefaults
 import de.egril.defender.ui.settings.saveShortcutCenterNextSpawnPoint
@@ -47,13 +46,6 @@ class KeyboardShortcutsInfoTest {
             composeTestRule.onNodeWithText("Build Phase (before battle)").assertExists()
             composeTestRule.onNodeWithText("Battle Phase (your turn)").assertExists()
             composeTestRule.onNodeWithText("Map Navigation").assertExists()
-
-            ScreenshotTestUtils.captureScreenshot(
-                composeTestRule = composeTestRule,
-                filename = "keyboard-shortcuts-workflow-guide",
-                width = 1200,
-                height = 900,
-            )
         } finally {
             AppSettings.resetToDefaults()
         }
@@ -74,17 +66,6 @@ class KeyboardShortcutsInfoTest {
             composeTestRule.runOnIdle {
                 assertEquals("T", AppSettings.shortcutCenterSelectedTower.value)
                 assertEquals("Y", AppSettings.shortcutCenterNextSpawnPoint.value)
-            }
-
-            try {
-                ScreenshotTestUtils.captureScreenshot(
-                    composeTestRule = composeTestRule,
-                    filename = "keyboard-shortcuts-remapped-keys",
-                    width = 1200,
-                    height = 900,
-                )
-            } catch (_: Throwable) {
-                // screenshot capture can fail in multi-root desktop test environments
             }
         } finally {
             AppSettings.resetToDefaults()
