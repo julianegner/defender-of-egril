@@ -844,13 +844,23 @@ afterEvaluate {
         dependsOn(":assetPack:syncMaterialSymbolsFonts")
     }
 
+    // Depending on the production compile-sync tasks here would pull the expensive production
+    // Kotlin/WASM optimize step into development runs, so each variant only depends on its own outputs.
+    val wasmProductionCompileSync =
+        tasks.matching {
+            it.name.contains("wasmJs", ignoreCase = true) &&
+                it.name.contains("CompileSync", ignoreCase = true) &&
+                it.name.contains("Production", ignoreCase = true)
+        }
     sanitizeWasmImportObjects.configure {
         dependsOn(
             tasks.matching {
                 it.name.contains("wasmJs", ignoreCase = true) &&
-                    it.name.contains("CompileSync", ignoreCase = true)
+                    it.name.contains("CompileSync", ignoreCase = true) &&
+                    !it.name.contains("Production", ignoreCase = true)
             },
         )
+        mustRunAfter(wasmProductionCompileSync)
     }
 
     tasks.matching {
@@ -858,6 +868,9 @@ afterEvaluate {
             !it.name.startsWith("clean", ignoreCase = true)
     }.configureEach {
         dependsOn(sanitizeWasmImportObjects)
+        if (name.contains("Production", ignoreCase = true)) {
+            dependsOn(wasmProductionCompileSync)
+        }
     }
 }
 
