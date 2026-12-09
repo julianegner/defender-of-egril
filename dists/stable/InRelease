@@ -8,26 +8,26 @@ Codename: stable
 Architectures: amd64
 Components: main
 Description: Official APT repository for Defender of Egril
-Date: Thu, 03 Dec 2026 20:34:18 +0000
+Date: Wed, 09 Dec 2026 09:08:49 +0000
 MD5Sum:
- 6716be4997ae1a4d209f06e7a1a4d1ff  718 main/binary-amd64/Packages
- ff8cabed031b5f43190fd7d8d93c9750  462 main/binary-amd64/Packages.gz
+ 1044dd04e3b9502d58247cfd2a9955a9  718 main/binary-amd64/Packages
+ 20d1d7a35f2e6f59dd594ee5f04618ed  460 main/binary-amd64/Packages.gz
 SHA256:
- 3d8820c7ea6f308a6934aff9cf2794f0925c0d6f41fee994bc79fa2c3dec9c06  718 main/binary-amd64/Packages
- 3b49efb7f8e90f292bda974f752075cd0ca3152d78790b703a79cc28f3f83cf7  462 main/binary-amd64/Packages.gz
+ 89fc0e2e03b89dd22cc19c6a1db72538a3a04a22d15a3be89d239e9d126c8954  718 main/binary-amd64/Packages
+ bf8b667ca531c0e8f5ca421587d172402dc9475ee3c5cc416710766f5b4f433f  460 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEI0gMxwxWsGmkDs266ko6pgnrnpcFAmsR0kwACgkQ6ko6pgnr
-npfrmg//XSbx5zIl3e4o2fDsi8lFxevVxy0Sp0KIulgFucJu1jeKhCQsbUiVRdwr
-oU4vs4KVxvxH+XqPwF6PQXoMDICKj1Z5GnTcfJq0OonOPC9YAvAjWj5HioE7TNiP
-BsfAeUxWnbiE8t2LiBSoV/wuxXRALp0TL4Jtmbo0gmny8oL83of0/2fspbeuVL0a
-jl8N/FIYRjcTiEm1SX50SLLMhBg5nhOKlLnuU+rhgU1bYIPz20xKk+uAB9osKWQF
-4XjbwVerWnl7xU79ZrPIaMH30qAMiXIyBcz05lXn4itNt7RgKM0UboBoOkWkom5X
-aMO/dy+MzxkML6WRik1o1wELDFIT6z6oo7PJFBSJaYrGs0YQDGI2TTwVJsVmgopc
-5brenubtTh/pA5QmcHMkoOURlbjksnDdjINFg9rXykCsLkVyK2jtDcDDa58MAcvH
-fGJXQtpWO3ZFeuHmxDsFlDYfNOAAQsbHdvhS6ij1a549IOyxocCNELCrV10QInOl
-rplxosoKjFauZi69Kk+q0oGFKzuWcFixzhacEuMRP0dvDIf+l9yPRikO/tJN5Wvj
-JGPyspy28R361UTX40nmQAHGgzWttgRB8hTlLDW1qzclpWGrQRzxQo1UrFOKE4b3
-ixbYGJWIS38eKlAb9SRD/COxRPiAh0xXPRo8RvQS7Kdt8hHQXaM=
-=DW2X
+iQIzBAEBCgAdFiEEI0gMxwxWsGmkDs266ko6pgnrnpcFAmsZGqMACgkQ6ko6pgnr
+npf0ARAAtKoIdAHjXRITGpLXYQK++3fHq/NDc7/lEbyOVVdjdKy5kDIcRmTFhaeh
+2FblpZ/FXjcBOZMH8aaQ81YL3Qn7oGySt9QeeCZ1459zCSmfnQBNfHEIY5oimU8n
+S8efKEhp6jpDEnMrbXQ48Qe70FfTwgYdsLJMS0+Jg+2Z/ni/j00+k/fGwVLIQR7g
+yc8k/6LWAh69IEJ9X6LBU1VIxOg/0mSgoVhKenO6hTsTg+SBviTyQIkqilkOUq7b
+QB0iMnKMhYIQQHrI2eMvTwr1GiVCYW/NTwA4kcM0fec7RybwiUXOFqcnujheUM7s
+UJiVqCz79JBV8VlMIRJUx6iEOX9w7yjjkCsHjGEqTZogmOTkXCBdGwHfh/QdGDeW
+EkOu/s//IEHo/LmGLM1b4qToTGhO8pzNWAel+tc5+K8w6LEIqN7nVarfIwRcO8+M
+2Rr6KpBZtNSTc6lc4o7AcIL2W2gAyD+QRDKCHGz5XecE8UmU0IV8U1Rx7YFgj73c
+Ntf9aTgx8DCRma4clEAidKw1usjE2fR7EdaTAXKcJUgHgKtlJJfbqnjivE0N7z20
+uPm3YHyVW9xmyhZHsGYex0WYU4b48NirA/urLMPVXLot1ZJHIT1LSkinsNA16MYr
+RbtuLz0XGOOzjAusEXnexqPWPtITR6XNuzI2SYel6tCMENSlzvQ=
+=dBu1
 -----END PGP SIGNATURE-----
