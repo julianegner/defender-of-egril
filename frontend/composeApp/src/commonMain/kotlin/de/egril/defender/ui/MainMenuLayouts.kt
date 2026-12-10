@@ -53,6 +53,7 @@ internal fun MainMenuCompactLayout(
     isDataLoaded: Boolean,
     hasAutosave: Boolean,
     currentPlayerName: String?,
+    currentPlayerAbilityPoints: Int?,
     iamState: IamState,
     iamLoginInProgress: Boolean,
     loadingProgress: LoadingProgress?,
@@ -122,6 +123,9 @@ internal fun MainMenuCompactLayout(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
                             )
+                            if (currentPlayerAbilityPoints != null) {
+                                PlayerAbilityPointsLabel(availableAbilityPoints = currentPlayerAbilityPoints)
+                            }
                             if (iamState.isAuthenticated && iamState.username != null) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
@@ -284,6 +288,9 @@ internal fun MainMenuCompactLayout(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
                             )
+                            if (currentPlayerAbilityPoints != null) {
+                                PlayerAbilityPointsLabel(availableAbilityPoints = currentPlayerAbilityPoints)
+                            }
                             if (iamState.isAuthenticated && iamState.username != null) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
@@ -513,6 +520,7 @@ internal fun BoxScope.MainMenuDesktopLayout(
     isDataLoaded: Boolean,
     hasAutosave: Boolean,
     currentPlayerName: String?,
+    currentPlayerAbilityPoints: Int?,
     iamState: IamState,
     iamLoginInProgress: Boolean,
     loadingProgress: LoadingProgress?,
@@ -613,6 +621,9 @@ internal fun BoxScope.MainMenuDesktopLayout(
                             color = MaterialTheme.colorScheme.primary,
                         )
                         ShortcutKeyChip(text = "P")
+                    }
+                    if (currentPlayerAbilityPoints != null) {
+                        PlayerAbilityPointsLabel(availableAbilityPoints = currentPlayerAbilityPoints)
                     }
                     if (iamState.isAuthenticated && iamState.username != null) {
                         Row(

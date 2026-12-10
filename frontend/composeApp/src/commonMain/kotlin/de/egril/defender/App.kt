@@ -418,6 +418,7 @@ fun App() {
                             onOpenVillainsAnnouncement = { viewModel.navigateToVillainsAnnouncement() },
                             onEditPlayerName = { viewModel.navigateToPlayerProfile() },
                             currentPlayerName = currentPlayer?.name,
+                            currentPlayerAbilityPoints = currentPlayer?.abilities?.availableAbilityPoints?.takeIf { it > 0 },
                             iamState = iamState,
                             iamLoginInProgress = iamLoginInProgress,
                             onIamLogin = {
@@ -458,6 +459,7 @@ fun App() {
                             onSwitchPlayer = { showPlayerSelection = true },
                             onEditPlayerName = { viewModel.navigateToPlayerProfile() },
                             currentPlayerName = currentPlayer?.name,
+                            currentPlayerAbilityPoints = currentPlayer?.abilities?.availableAbilityPoints?.takeIf { it > 0 },
                             iamState = iamState,
                             showPlatformInfo = showPlatformInfo,
                             onClearPlatformInfo = { viewModel.clearPlatformInfo() },

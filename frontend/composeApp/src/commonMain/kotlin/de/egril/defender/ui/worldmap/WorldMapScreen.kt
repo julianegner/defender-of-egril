@@ -23,6 +23,7 @@ import de.egril.defender.editor.getWorldMapData
 import de.egril.defender.iam.IamState
 import de.egril.defender.model.WorldLevel
 import de.egril.defender.ui.CheatCodeDialog
+import de.egril.defender.ui.PlayerAbilityPointsLabel
 import de.egril.defender.ui.a11y.accessibilityVisualFilter
 import de.egril.defender.ui.feedback.FeedbackButton
 import de.egril.defender.ui.gameplay.ShortcutKeyChip
@@ -55,6 +56,7 @@ private const val IMAGE_MAP_TAB_COUNT = 3
 @Composable
 private fun PlayerNameWithIam(
     currentPlayerName: String,
+    currentPlayerAbilityPoints: Int?,
     iamState: IamState,
     onEditPlayerName: () -> Unit,
     onSwitchPlayer: () -> Unit,
@@ -76,6 +78,9 @@ private fun PlayerNameWithIam(
                     color = MaterialTheme.colorScheme.primary,
                 )
                 ShortcutKeyChip(text = "P")
+            }
+            if (currentPlayerAbilityPoints != null) {
+                PlayerAbilityPointsLabel(availableAbilityPoints = currentPlayerAbilityPoints)
             }
             // Show Keycloak username below the local player name when logged in
             if (iamState.isAuthenticated && iamState.username != null) {
@@ -126,6 +131,7 @@ fun WorldMapScreen(
     onSwitchPlayer: (() -> Unit)? = null, // Callback to switch player
     onEditPlayerName: (() -> Unit)? = null, // Callback to edit player name
     currentPlayerName: String? = null, // Current player name for display
+    currentPlayerAbilityPoints: Int? = null, // Unspent ability points shown under the name
     iamState: IamState = IamState(), // IAM state for showing Keycloak username
     showPlatformInfo: Boolean = false, // Show platform info from cheat code
     onClearPlatformInfo: (() -> Unit)? = null, // Callback to clear platform info
@@ -610,6 +616,7 @@ fun WorldMapScreen(
                             if (currentPlayerName != null && onSwitchPlayer != null && onEditPlayerName != null) {
                                 PlayerNameWithIam(
                                     currentPlayerName = currentPlayerName,
+                                    currentPlayerAbilityPoints = currentPlayerAbilityPoints,
                                     iamState = iamState,
                                     onEditPlayerName = onEditPlayerName,
                                     onSwitchPlayer = onSwitchPlayer,
@@ -649,6 +656,7 @@ fun WorldMapScreen(
                                 Spacer(modifier = Modifier.height(8.dp))
                                 PlayerNameWithIam(
                                     currentPlayerName = currentPlayerName,
+                                    currentPlayerAbilityPoints = currentPlayerAbilityPoints,
                                     iamState = iamState,
                                     onEditPlayerName = onEditPlayerName,
                                     onSwitchPlayer = onSwitchPlayer,
