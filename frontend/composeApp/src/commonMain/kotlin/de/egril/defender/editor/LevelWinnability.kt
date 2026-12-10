@@ -117,7 +117,11 @@ fun EditorStorage.checkLevelWinnability(
     val readinessIssues = getLevelReadinessIssues(level)
     if (readinessIssues.isNotEmpty()) return LevelWinnabilityResult.NotReady(readinessIssues)
 
-    val numericId = -level.id.hashCode().absoluteValue.coerceAtLeast(1)
+    val numericId =
+        -level.id
+            .hashCode()
+            .absoluteValue
+            .coerceAtLeast(1)
     val gameLevel =
         convertToGameLevel(level, numericId)
             ?: return LevelWinnabilityResult.NotReady(listOf(LevelReadinessIssue.MapMissing))

@@ -7,9 +7,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import de.egril.defender.editor.*
 import de.egril.defender.ui.TooltipWrapper
 import de.egril.defender.ui.editor.localizedText

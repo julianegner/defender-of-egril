@@ -93,11 +93,12 @@ private fun WinnabilityResultText(result: LevelWinnabilityResult) {
 
         is LevelWinnabilityResult.Winnable -> {
             Text(
-                text = stringResource(
-                    Res.string.winnability_result_winnable,
-                    result.turns,
-                    result.loadout.requirementText(),
-                ),
+                text =
+                    stringResource(
+                        Res.string.winnability_result_winnable,
+                        result.turns,
+                        result.loadout.requirementText(),
+                    ),
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold,
             )
@@ -132,5 +133,4 @@ private fun BotLoadout.requirementText(): String {
 }
 
 /** Formats a resource factor for display, e.g. 1.0 -> "1x", 1.5 -> "1.5x". */
-private fun multiplierLabel(multiplier: Double): String =
-    if (multiplier % 1.0 == 0.0) "${multiplier.toInt()}x" else "${multiplier}x"
+private fun multiplierLabel(multiplier: Double): String = if (multiplier % 1.0 == 0.0) "${multiplier.toInt()}x" else "${multiplier}x"

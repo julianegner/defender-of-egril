@@ -97,8 +97,7 @@ object LevelWinnabilityBot {
         return if (state.isLevelWon()) won(state) else BotRunOutcome.Undecided
     }
 
-    private fun won(state: GameState): BotRunOutcome.Won =
-        BotRunOutcome.Won(turns = state.turnNumber.value, healthLeft = state.healthPoints.value)
+    private fun won(state: GameState): BotRunOutcome.Won = BotRunOutcome.Won(turns = state.turnNumber.value, healthLeft = state.healthPoints.value)
 
     private fun withScaledResources(
         level: Level,
