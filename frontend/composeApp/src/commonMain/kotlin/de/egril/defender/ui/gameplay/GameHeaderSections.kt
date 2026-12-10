@@ -221,7 +221,7 @@ internal fun LevelHeaderIcons(
                     Modifier.clickable {
                         val infoState = gameState.infoState.value
                         // Toggle behavior: if already showing, close it; otherwise show it
-                        if (infoState.currentInfo == InfoType.RIVER_INFO) {
+                        if (infoState.activeInfos.contains(InfoType.RIVER_INFO)) {
                             // Close the dialog
                             gameState.infoState.value = infoState.dismissInfo()
                         } else {
@@ -233,8 +233,8 @@ internal fun LevelHeaderIcons(
         }
     }
 
-    // Story logbook: lists the story messages of this level, newest first. Only offered once a displayable story message has been shown.
-    if (storyLogHasDisplayableEntries(gameState.storyLog)) {
+    // Story logbook: lists the story messages and info popups of this level, newest first. Only offered once one has been shown.
+    if (storyLogHasDisplayableEntries(gameState.storyLog) || gameState.infoLog.isNotEmpty()) {
         TooltipWrapper(text = stringResource(Res.string.story_logbook_title)) {
             de.egril.defender.ui.icon.BookIcon(
                 size = iconSize,

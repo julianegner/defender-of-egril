@@ -16,18 +16,38 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.hyperether.resources.stringResource
 import de.egril.defender.model.GameState
+import de.egril.defender.model.InfoType
 import de.egril.defender.ui.SharedVerticalScrollbar
 import de.egril.defender.ui.rememberScrollbarAdapter
 import defender_of_egril.composeapp.generated.resources.*
 
 /**
- * Lists the story messages shown during the level, newest first, each with the round it appeared in.
+ * One row of the logbook: a story message or an info popup, both tagged with the turn they appeared in.
+ */
+private sealed interface LogbookEntry {
+    val turn: Int
+
+    data class Story(
+        override val turn: Int,
+        val title: String,
+        val text: String,
+    ) : LogbookEntry
+
+    data class Info(
+        override val turn: Int,
+        val type: InfoType,
+    ) : LogbookEntry
+}
+
+/**
+ * Lists the story messages and info popups shown during the level, newest first, each with the round it appeared in.
  */
 @Composable
 fun StoryLogbookDialog(
@@ -48,13 +68,15 @@ fun StoryLogbookDialog(
                     style = MaterialTheme.typography.headlineSmall,
                 )
 
-                // The log is stored oldest first; the logbook shows the newest entry on top.
+                // The logs are stored oldest first; the logbook shows the newest entry on top.
                 val entries =
-                    gameState.storyLog.reversed().mapNotNull { entry ->
-                        storyMessageTitleAndText(entry.message)?.let { (title, text) ->
-                            Triple(entry.turn, title, text)
-                        }
-                    }
+                    (
+                        gameState.storyLog.mapNotNull { entry ->
+                            storyMessageTitleAndText(entry.message)?.let { (title, text) ->
+                                LogbookEntry.Story(entry.turn, title, text)
+                            }
+                        } + gameState.infoLog.map { LogbookEntry.Info(it.turn, it.type) }
+                    ).sortedByDescending { it.turn }
 
                 if (entries.isEmpty()) {
                     Text(
@@ -79,27 +101,41 @@ fun StoryLogbookDialog(
                                         .verticalScroll(scrollState),
                                 verticalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
-                                entries.forEach { (turn, title, text) ->
-                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                        ) {
-                                            Text(
-                                                text = title,
-                                                style = MaterialTheme.typography.titleSmall,
-                                            )
-                                            Text(
-                                                text = stringResource(Res.string.turn_x, turn),
-                                                style = MaterialTheme.typography.labelMedium,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            )
-                                        }
-                                        Text(
-                                            text = text,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                        )
+                                entries.forEach { entry ->
+                                    when (entry) {
+                                        is LogbookEntry.Story ->
+                                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                Row(
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                                ) {
+                                                    Text(
+                                                        text = entry.title,
+                                                        style = MaterialTheme.typography.titleSmall,
+                                                    )
+                                                    Text(
+                                                        text = stringResource(Res.string.turn_x, entry.turn),
+                                                        style = MaterialTheme.typography.labelMedium,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    )
+                                                }
+                                                Text(
+                                                    text = entry.text,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                )
+                                            }
+                                        is LogbookEntry.Info ->
+                                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                Text(
+                                                    text = stringResource(Res.string.turn_x, entry.turn),
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                                CompositionLocalProvider(LocalInfoSectionMode provides true) {
+                                                    InfoContent(infoType = entry.type, onDismiss = {})
+                                                }
+                                            }
                                     }
                                 }
                             }

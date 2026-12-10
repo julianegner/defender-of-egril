@@ -6,6 +6,7 @@ import de.egril.defender.editor.OfficialContent
 import de.egril.defender.editor.getLevel
 import de.egril.defender.editor.getWorldMapData
 import de.egril.defender.editor.isLevelUnlocked
+import de.egril.defender.game.closeInfoPopups
 import de.egril.defender.model.*
 import de.egril.defender.ui.gameplay.GamePlayConstants
 import de.egril.defender.ui.settings.AppSettings
@@ -16,6 +17,8 @@ import kotlinx.coroutines.launch
 fun GameViewModel.endPlayerTurn() {
     val state = _gameState.value ?: return
     val engine = gameEngine ?: return
+    // Info popups are only valid for the turn they appeared in; they stay in the storybook
+    state.closeInfoPopups()
     if (state.scriptedVictory.value) {
         surfaceNextPendingMessageIfIdle()
         return

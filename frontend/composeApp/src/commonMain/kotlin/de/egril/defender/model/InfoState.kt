@@ -28,19 +28,45 @@ enum class InfoType {
 }
 
 /**
- * State for managing single tutorial info popups
- * These are one-time informational dialogs that can appear during gameplay
+ * Info popups that are never combined with other infos. They replace the whole overlay and are
+ * only opened by an explicit player action (tower or special towers icon).
+ */
+val InfoType.isStandalone: Boolean
+    get() = this == InfoType.TOWER_INFO || this == InfoType.SPECIAL_TOWERS_INFO
+
+/**
+ * One info popup as recorded in the storybook.
+ */
+data class InfoLogEntry(
+    val turn: Int,
+    val type: InfoType,
+)
+
+/**
+ * State for managing info popups.
+ * Several infos can be open at once; they are shown together in one combined popup ([activeInfos]).
  */
 data class InfoState(
-    val currentInfo: InfoType = InfoType.NONE,
+    val activeInfos: List<InfoType> = emptyList(), // Infos shown in the overlay, in display order
     val seenInfos: Set<InfoType> = emptySet(),
     val mineWarningId: Int? = null, // For mine warnings, track which mine
     val towerInfoId: Int? = null, // For tower info dialog, track which tower
 ) {
     /**
+     * The first open info, or [InfoType.NONE] when no info is open
+     */
+    val currentInfo: InfoType
+        get() = activeInfos.firstOrNull() ?: InfoType.NONE
+
+    /**
      * Check if we should show the info overlay
      */
-    fun shouldShowOverlay(): Boolean = currentInfo != InfoType.NONE
+    fun shouldShowOverlay(): Boolean = activeInfos.isNotEmpty()
+
+    /**
+     * Check if a standalone info (see [isStandalone]) is currently open
+     */
+    fun isShowingStandalone(): Boolean = activeInfos.any { it.isStandalone }
 
     /**
      * Check if an info has been seen
@@ -48,7 +74,7 @@ data class InfoState(
     fun hasSeen(type: InfoType): Boolean = type in seenInfos
 
     /**
-     * Show a specific info type
+     * Show a specific info type, replacing all infos that are currently open
      */
     fun showInfo(
         type: InfoType,
@@ -56,28 +82,36 @@ data class InfoState(
         towerId: Int? = null,
     ): InfoState =
         copy(
-            currentInfo = type,
+            activeInfos = listOf(type),
             mineWarningId = if (type == InfoType.MINE_WARNING) mineId else null,
             towerInfoId = if (type == InfoType.TOWER_INFO) towerId else null,
         )
 
     /**
-     * Dismiss the current info and mark it as seen
+     * Add an info to the combined popup. It is marked as seen so it is not triggered again.
      */
-    fun dismissInfo(): InfoState {
-        val updatedSeen =
-            if (currentInfo != InfoType.NONE) {
-                seenInfos + currentInfo
-            } else {
-                seenInfos
-            }
+    fun addInfo(
+        type: InfoType,
+        mineId: Int? = null,
+    ): InfoState {
+        if (type in activeInfos) return this
         return copy(
-            currentInfo = InfoType.NONE,
-            seenInfos = updatedSeen,
+            activeInfos = activeInfos + type,
+            seenInfos = seenInfos + type,
+            mineWarningId = if (type == InfoType.MINE_WARNING) mineId else mineWarningId,
+        )
+    }
+
+    /**
+     * Close all open infos and mark them as seen
+     */
+    fun dismissInfo(): InfoState =
+        copy(
+            activeInfos = emptyList(),
+            seenInfos = seenInfos + activeInfos,
             mineWarningId = null,
             towerInfoId = null,
         )
-    }
 
     /**
      * Clear all seen infos (useful for testing or reset)
