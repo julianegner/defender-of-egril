@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.hyperether.resources.stringResource
 import de.egril.defender.game.canManuallyTargetAttacker
+import de.egril.defender.game.closeInfoPopups
 import de.egril.defender.model.*
 import de.egril.defender.ui.MapPanController
 import de.egril.defender.ui.icon.SpeakerHighIcon
@@ -577,17 +578,8 @@ internal fun ColumnScope.GamePlayMapArea(
                             onSkip = {
                                 gameState.tutorialState.value = gameState.tutorialState.value.skip()
                             },
-                            currentInfo = gameState.infoState.value.currentInfo,
-                            onDismissInfo = {
-                                val currentInfoState = gameState.infoState.value
-                                val dismissedInfo = currentInfoState.dismissInfo()
-                                gameState.infoState.value = dismissedInfo
-
-                                // Remove mine warning from the list if it was a mine warning
-                                if (currentInfoState.currentInfo == InfoType.MINE_WARNING) {
-                                    currentInfoState.mineWarningId?.let { gameState.mineWarnings.remove(it) }
-                                }
-                            },
+                            activeInfos = gameState.infoState.value.activeInfos,
+                            onDismissInfo = { gameState.closeInfoPopups() },
                             layout = tutorialLayout,
                         )
                     }

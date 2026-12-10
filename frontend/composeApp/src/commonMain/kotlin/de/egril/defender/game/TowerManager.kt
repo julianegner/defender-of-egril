@@ -180,7 +180,7 @@ class TowerManager(
             !defender.hasShownSpikeBarbsTutorial.value
         ) {
             // Show spike barbs tutorial
-            state.infoState.value = state.infoState.value.showInfo(InfoType.SPIKE_BARBS_INFO)
+            state.presentInfo(InfoType.SPIKE_BARBS_INFO)
             defender.hasShownSpikeBarbsTutorial.value = true
         }
 
@@ -194,7 +194,7 @@ class TowerManager(
 
         if (showBarricadeTutorial && !defender.hasShownBarricadeTutorial.value) {
             // Show barricade tutorial
-            state.infoState.value = state.infoState.value.showInfo(InfoType.BARRICADE_INFO)
+            state.presentInfo(InfoType.BARRICADE_INFO)
             defender.hasShownBarricadeTutorial.value = true
         }
 
@@ -205,7 +205,7 @@ class TowerManager(
             !defender.hasShownMagicalTrapTutorial.value
         ) {
             // Show magical trap tutorial
-            state.infoState.value = state.infoState.value.showInfo(InfoType.MAGICAL_TRAP_INFO)
+            state.presentInfo(InfoType.MAGICAL_TRAP_INFO)
             defender.hasShownMagicalTrapTutorial.value = true
         }
 
@@ -216,7 +216,7 @@ class TowerManager(
             !defender.hasShownExtendedAreaTutorial.value
         ) {
             // Show extended area attack tutorial
-            state.infoState.value = state.infoState.value.showInfo(InfoType.EXTENDED_AREA_INFO)
+            state.presentInfo(InfoType.EXTENDED_AREA_INFO)
             defender.hasShownExtendedAreaTutorial.value = true
         }
 

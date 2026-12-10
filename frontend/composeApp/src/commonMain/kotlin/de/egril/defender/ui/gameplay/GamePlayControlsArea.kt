@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
+import de.egril.defender.game.presentInfo
 import de.egril.defender.model.*
 import defender_of_egril.composeapp.generated.resources.*
 
@@ -312,10 +313,8 @@ internal fun ColumnScope.GamePlayControlsArea(
                                     onStartFirstPlayerTurn()
 
                                     // Show first-time auto-attack info at the start of the level if allowed and not seen
-                                    if (gameState.level.allowAutoAttack &&
-                                        !gameState.infoState.value.hasSeen(InfoType.AUTO_ATTACK_INFO)
-                                    ) {
-                                        gameState.infoState.value = gameState.infoState.value.showInfo(InfoType.AUTO_ATTACK_INFO)
+                                    if (gameState.level.allowAutoAttack) {
+                                        gameState.presentInfo(InfoType.AUTO_ATTACK_INFO)
                                     }
 
                                     // Track tutorial progress and auto-advance START_COMBAT step

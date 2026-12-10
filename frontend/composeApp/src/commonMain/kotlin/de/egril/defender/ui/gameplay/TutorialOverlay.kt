@@ -89,7 +89,7 @@ internal fun TutorialOverlay(
     isNextEnabled: Boolean,
     onNext: () -> Unit,
     onSkip: () -> Unit,
-    currentInfo: InfoType = InfoType.NONE,
+    activeInfos: List<InfoType> = emptyList(),
     onDismissInfo: (() -> Unit)? = null,
     layout: TutorialOverlayLayout =
         calculateTutorialOverlayLayout(
@@ -99,10 +99,9 @@ internal fun TutorialOverlay(
             isSideOverlayVisible = false,
         ),
 ) {
-    // Priority: Single info > Tutorial
-    // Handle info system
-    if (currentInfo != InfoType.NONE) {
-        InfoContent(infoType = currentInfo, onDismiss = onDismissInfo ?: {})
+    // Priority: info popups > Tutorial
+    if (activeInfos.isNotEmpty()) {
+        InfoPopup(infos = activeInfos, onDismiss = onDismissInfo ?: {})
         return
     }
 
@@ -288,10 +287,37 @@ private fun shouldShowSkipButton(step: TutorialStep): Boolean =
         )
 
 /**
+ * Shows all open infos in one popup. A single info keeps its own card; several infos are stacked as sections
+ * separated by dividers and are dismissed together.
+ */
+@Composable
+private fun InfoPopup(
+    infos: List<InfoType>,
+    onDismiss: () -> Unit,
+) {
+    val single = infos.singleOrNull()
+    if (single != null) {
+        InfoContent(infoType = single, onDismiss = onDismiss)
+        return
+    }
+
+    ScrollableInfoCard(width = 400.dp, onDismiss = onDismiss) {
+        CompositionLocalProvider(LocalInfoSectionMode provides true) {
+            infos.forEachIndexed { index, type ->
+                if (index > 0) {
+                    HorizontalDivider()
+                }
+                InfoContent(infoType = type, onDismiss = {})
+            }
+        }
+    }
+}
+
+/**
  * Unified info content shown for single tutorial infos
  */
 @Composable
-private fun InfoContent(
+internal fun InfoContent(
     infoType: InfoType,
     onDismiss: () -> Unit,
 ) {
@@ -317,94 +343,6 @@ private fun InfoContent(
         InfoType.SPECIAL_TOWERS_INFO -> { /* Handled specially in GamePlayScreen */ }
         InfoType.TOWER_INFO -> { /* Handled specially in GamePlayScreen */ }
         InfoType.NONE -> { /* No content to show */ }
-    }
-}
-
-/**
- * Reusable scrollable info card for tutorial/info dialogs.
- * Makes content scrollable to ensure buttons are visible on small screens.
- *
- * @param title Optional title composable (displayed above the scrollable content)
- * @param containerColor Background color for the card
- * @param onDismiss Callback when the dismiss button is clicked
- * @param buttonText Text for the dismiss button
- * @param buttonColor Color for the dismiss button (defaults to primary)
- * @param width Card width (default 300.dp)
- * @param maxHeight Maximum height for the card (default 400.dp for scrollability)
- * @param content Scrollable content composable
- */
-@Composable
-fun ScrollableInfoCard(
-    title: @Composable (() -> Unit)? = null,
-    containerColor: Color = MaterialTheme.colorScheme.surface,
-    onDismiss: () -> Unit,
-    buttonText: String = stringResource(Res.string.got_it),
-    buttonColor: Color = MaterialTheme.colorScheme.primary,
-    width: Dp = 300.dp,
-    maxHeight: Dp = 400.dp,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Card(
-        modifier =
-            Modifier
-                .width(width)
-                .heightIn(max = maxHeight)
-                .padding(8.dp),
-        shape = RoundedCornerShape(12.dp),
-        colors =
-            CardDefaults.cardColors(
-                containerColor = containerColor,
-            ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .padding(16.dp)
-                    .fillMaxWidth(),
-            horizontalAlignment = Alignment.Start,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            // Title (if provided)
-            if (title != null) {
-                title()
-            }
-
-            // Scrollable content area
-            Box(
-                modifier =
-                    Modifier
-                        .weight(1f, fill = false)
-                        .fillMaxWidth(),
-            ) {
-                val scrollState = rememberScrollState()
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(end = 12.dp)
-                            .verticalScroll(scrollState),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    content = content,
-                )
-                SharedVerticalScrollbar(rememberScrollbarAdapter(scrollState))
-            }
-
-            // Dismiss button (always visible at the bottom)
-            Button(
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth(),
-                colors =
-                    ButtonDefaults.buttonColors(
-                        containerColor = buttonColor,
-                    ),
-            ) {
-                Text(
-                    text = buttonText,
-                    style = MaterialTheme.typography.labelSmall,
-                )
-            }
-        }
     }
 }
 

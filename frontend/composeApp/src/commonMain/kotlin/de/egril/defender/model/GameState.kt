@@ -115,6 +115,7 @@ data class GameState(
     val takenTargets: SnapshotStateList<Position> = mutableStateListOf(), // Positions of taken SINGLE_HIT targets
     val pendingMessages: SnapshotStateList<GameMessage> = mutableStateListOf(), // Messages queued for display
     val storyLog: SnapshotStateList<StoryLogEntry> = mutableStateListOf(), // Messages already shown, oldest first
+    val infoLog: SnapshotStateList<InfoLogEntry> = mutableStateListOf(), // Auto-triggered info popups shown this level, oldest first
     val waaghPoints: MutableState<Int> = mutableStateOf(0), // Current Waaagh! meter (0-100)
     val waaghFrenzyActive: MutableState<Boolean> = mutableStateOf(false), // True while Waaagh! frenzy is active
     val waaghFrenzyRoundsLeft: MutableState<Int> = mutableStateOf(0), // Enemy turns remaining in the current frenzy

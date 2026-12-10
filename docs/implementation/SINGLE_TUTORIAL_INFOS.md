@@ -26,7 +26,7 @@ Manages the state of single tutorial infos:
 
 ```kotlin
 data class InfoState(
-    val currentInfo: InfoType = InfoType.NONE,
+    val activeInfos: List<InfoType> = emptyList(),  // Infos shown in the combined popup, in display order
     val seenInfos: Set<InfoType> = emptySet(),
     val mineWarningId: Int? = null  // For mine warnings, track which mine
 )
@@ -34,27 +34,36 @@ data class InfoState(
 
 **Key Features:**
 
-- Tracks currently displayed info
+- Several infos can be open at once and share one combined popup
 - Maintains set of seen infos to prevent re-showing
 - Stores mine ID for mine warnings
 - Immutable state with helper methods
+- `currentInfo` is the first open info (or `NONE`), kept for callers that check a single info
 
 **Methods:**
 
 - `shouldShowOverlay()`: Check if overlay should be displayed
 - `hasSeen(type)`: Check if a specific info has been seen
-- `showInfo(type, mineId?)`: Display a specific info
-- `dismissInfo()`: Dismiss current info and mark as seen
+- `isShowingStandalone()`: Check if a standalone info (`TOWER_INFO`, `SPECIAL_TOWERS_INFO`) is open
+- `showInfo(type, mineId?, towerId?)`: Replace all open infos with one (explicit player actions)
+- `addInfo(type, mineId?)`: Add an info to the combined popup and mark it as seen
+- `dismissInfo()`: Close all open infos and mark them as seen
 - `clearSeenInfos()`: Reset seen infos (for testing)
+
+**Game-triggered infos** use the `GameState` extensions in `game/InfoPopups.kt`:
+
+- `presentInfo(type, mineId?)`: Shows an info once, combined with other open infos, and records it in `GameState.infoLog` (the storybook). Standalone infos wait until no other info is open and are not recorded.
+- `closeInfoPopups()`: Closes all open infos and releases the mine warning they report. Called when the player ends the turn.
 
 ## Integration Points
 
 ### GameState
 
-Added `infoState: MutableState<InfoState>` to manage single tutorial infos:
+Added `infoState: MutableState<InfoState>` to manage single tutorial infos, and `infoLog` (auto-triggered infos shown this level, oldest first) which feeds the storybook:
 
 ```kotlin
 val infoState: MutableState<InfoState> = mutableStateOf(InfoState())
+val infoLog: SnapshotStateList<InfoLogEntry> = mutableStateListOf()
 ```
 
 **Note:** The `mineWarnings` SnapshotStateList is maintained in GameState as it's used by the GameEngine to track which mines are under threat. The InfoState system reads from this list to display warnings.
@@ -65,40 +74,31 @@ Updated to support both sequential tutorials and single infos:
 
 **Parameters:**
 
-- `currentInfo: InfoType = InfoType.NONE`
+- `activeInfos: List<InfoType> = emptyList()`
 - `onDismissInfo: (() -> Unit)? = null`
 
 **Priority System:**
 
-1. Single info (if currentInfo != NONE)
+1. Info popups (if activeInfos is not empty); several infos are stacked as sections of one card
 2. Sequential tutorial (if currentStep != NONE)
+
+**Section rendering:** `LocalInfoSectionMode` (in `ScrollableInfoCard.kt`) makes `ScrollableInfoCard` render only its title and content. The combined popup and the storybook use it to show each info without its own card.
+
+### Storybook
+
+`StoryLogbookDialog` lists story messages and `infoLog` entries together, newest first. Info entries are rendered with `InfoContent` in section mode, so they show the same text as the popup.
 
 ### GamePlayScreen
 
-**Unified LaunchedEffect for Dragon Infos:**
+**Dragon infos** (`GamePlayScreenEffects.kt`): every applicable info is presented; `presentInfo` skips infos already seen.
 
 ```kotlin
 LaunchedEffect(gameState.attackers.size, gameState.infoState.value) {
-    val infoState = gameState.infoState.value
-    
-    // Skip if already showing an info
-    if (infoState.currentInfo != InfoType.NONE) return@LaunchedEffect
-    
     val dragons = gameState.attackers.filter { it.type.isDragon && !it.isDefeated.value }
-    
     if (dragons.isNotEmpty()) {
-        // Priority: Very greedy > Greed > Dragon info
-        when {
-            dragons.any { it.greed > 5 } && !infoState.hasSeen(InfoType.VERY_GREEDY_INFO) -> {
-                gameState.infoState.value = infoState.showInfo(InfoType.VERY_GREEDY_INFO)
-            }
-            dragons.any { it.greed > 0 } && !infoState.hasSeen(InfoType.GREED_INFO) -> {
-                gameState.infoState.value = infoState.showInfo(InfoType.GREED_INFO)
-            }
-            !infoState.hasSeen(InfoType.DRAGON_INFO) -> {
-                gameState.infoState.value = infoState.showInfo(InfoType.DRAGON_INFO)
-            }
-        }
+        if (dragons.any { it.greed > 5 }) gameState.presentInfo(InfoType.VERY_GREEDY_INFO)
+        if (dragons.any { it.greed > 0 }) gameState.presentInfo(InfoType.GREED_INFO)
+        gameState.presentInfo(InfoType.DRAGON_INFO)
     }
 }
 ```
@@ -107,14 +107,8 @@ LaunchedEffect(gameState.attackers.size, gameState.infoState.value) {
 
 ```kotlin
 LaunchedEffect(gameState.mineWarnings.size, gameState.infoState.value) {
-    val infoState = gameState.infoState.value
-    
-    // Skip if already showing an info
-    if (infoState.currentInfo != InfoType.NONE) return@LaunchedEffect
-    
-    if (gameState.mineWarnings.isNotEmpty()) {
-        val mineId = gameState.mineWarnings.first()
-        gameState.infoState.value = infoState.showInfo(InfoType.MINE_WARNING, mineId)
+    gameState.mineWarnings.firstOrNull()?.let { mineId ->
+        gameState.presentInfo(InfoType.MINE_WARNING, mineId)
     }
 }
 ```
@@ -127,19 +121,12 @@ TutorialOverlay(
     isNextEnabled = gameState.tutorialState.value.isNextEnabled(),
     onNext = { /* tutorial next logic */ },
     onSkip = { /* tutorial skip logic */ },
-    currentInfo = gameState.infoState.value.currentInfo,
-    onDismissInfo = {
-        val currentInfoState = gameState.infoState.value
-        val dismissedInfo = currentInfoState.dismissInfo()
-        gameState.infoState.value = dismissedInfo
-        
-        // Remove mine warning from the list if it was a mine warning
-        if (currentInfoState.currentInfo == InfoType.MINE_WARNING) {
-            currentInfoState.mineWarningId?.let { gameState.mineWarnings.remove(it) }
-        }
-    }
+    activeInfos = gameState.infoState.value.activeInfos,
+    onDismissInfo = { gameState.closeInfoPopups() }
 )
 ```
+
+**Turn end:** `endPlayerTurn()` (`ui/GameViewModelTurns.kt`) calls `closeInfoPopups()` first, so info popups do not carry into the next turn. Their entries stay in the storybook for the rest of the level.
 
 ## Info Types
 
