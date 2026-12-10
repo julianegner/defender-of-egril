@@ -217,6 +217,7 @@
   ],
   "prerequisites": ["the_fortress_5_mighty_forces"],
   "connectedToPreviousLevel": true,
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "e243f0e24a11bd3b", "botVersion": 1, "won": false, "loadoutIndex": -1, "preference": "", "turns": 0, "score": 0}
 }
 }

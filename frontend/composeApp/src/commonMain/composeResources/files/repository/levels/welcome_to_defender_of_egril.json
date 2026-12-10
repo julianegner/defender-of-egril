@@ -26,6 +26,7 @@
     
   ],
   "prerequisites": [],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "9a2c3d957c90b420", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 10, "score": 100}
 }
 }

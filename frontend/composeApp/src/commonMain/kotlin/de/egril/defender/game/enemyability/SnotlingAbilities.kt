@@ -4,6 +4,9 @@ import androidx.compose.runtime.mutableStateOf
 import de.egril.defender.model.*
 import kotlin.math.min
 
+/** Hard cap for a single snotling stack, including stacks that cannot spread any further. */
+private const val MAX_SNOTLING_STACK = 999
+
 /**
  * Snotling swarm mechanics: growth, overflow spreading, horde eating and Gribnak's rally.
  * Extracted from [EnemyAbilitySystem].
@@ -26,12 +29,15 @@ internal class SnotlingAbilities(
         val growthDenominator = if (state.waaghFrenzyActive.value) 2 else 4
 
         snotlings.forEach { snotling ->
-            val grownCount = (snotling.currentHealth.value * growthNumerator) / growthDenominator
-            if (grownCount > maxSnotlingsPerTile) {
-                val overflow = grownCount - maxSnotlingsPerTile
-                distributeSnotlingOverflow(snotling.position.value, overflow)
-            }
-            snotling.currentHealth.value = minOf(grownCount, maxSnotlingsPerTile)
+            val position = snotling.position.value
+            val health = snotling.currentHealth.value
+            val free = freeNeighborCapacity(position)
+            // A full tile with nowhere to spread grows only slowly, so saturated blobs stay manageable.
+            val stuck = health >= maxSnotlingsPerTile && free.isEmpty()
+            val grownCount = if (stuck) health * 11 / 10 else (health * growthNumerator) / growthDenominator
+            val spread = if (grownCount > maxSnotlingsPerTile) distributeSnotlingOverflow(position, grownCount - maxSnotlingsPerTile, free) else 0
+            // Whatever could not be spread stays on the origin tile, even above the per-tile maximum, up to the hard cap.
+            snotling.currentHealth.value = minOf(grownCount - spread, MAX_SNOTLING_STACK)
         }
     }
 
@@ -114,46 +120,56 @@ internal class SnotlingAbilities(
         attacker.currentHealth.value = minOf(attacker.maxHealth, attacker.currentHealth.value + amount)
     }
 
+    /** Free capacity (up to [maxSnotlingsPerTile]) of each adjacent tile that snotlings may spread onto. */
+    private fun freeNeighborCapacity(origin: Position): LinkedHashMap<Position, Int> {
+        val freeCapacity = LinkedHashMap<Position, Int>()
+        origin.getHexNeighbors().forEach { neighbor ->
+            val blocked =
+                !isWithinBounds(neighbor) ||
+                    !state.level.isEnemyTraversable(neighbor) ||
+                    hasStandingBarricade(neighbor) ||
+                    state.attackers.any {
+                        !it.isDefeated.value && it.position.value == neighbor && it.type != AttackerType.SNOTLING
+                    }
+            if (!blocked) {
+                val current = state.attackers.find { !it.isDefeated.value && it.type == AttackerType.SNOTLING && it.position.value == neighbor }
+                val free = maxSnotlingsPerTile - (current?.currentHealth?.value ?: 0)
+                if (free > 0) freeCapacity[neighbor] = free
+            }
+        }
+        return freeCapacity
+    }
+
+    /**
+     * Spreads [overflowAmount] snotlings from [origin] onto the adjacent tiles in [freeCapacity]. This is a single
+     * round, so spread snotlings never spread again in the same step. Returns how many were placed.
+     * The rest stays on [origin] and is not discarded.
+     */
     private fun distributeSnotlingOverflow(
         origin: Position,
         overflowAmount: Int,
-    ) {
-        val pending = ArrayDeque<Pair<Position, Int>>()
-        pending.add(origin to overflowAmount)
-
-        while (pending.isNotEmpty()) {
-            val (source, amount) = pending.removeFirst()
-            if (amount <= 0) continue
-
-            val validNeighbors =
-                source.getHexNeighbors().filter { neighbor ->
-                    isWithinBounds(neighbor) &&
-                        state.level.isEnemyTraversable(neighbor) &&
-                        !hasStandingBarricade(neighbor) &&
-                        state.attackers.none {
-                            !it.isDefeated.value &&
-                                it.position.value == neighbor &&
-                                it.type != AttackerType.SNOTLING
-                        }
-                }
-            if (validNeighbors.isEmpty()) continue
-
-            val distributed = mutableMapOf<Position, Int>()
-            repeat(amount) { index ->
-                val neighbor = validNeighbors[index % validNeighbors.size]
-                distributed[neighbor] = (distributed[neighbor] ?: 0) + 1
-            }
-
-            distributed.forEach { (targetPosition, extraCount) ->
-                val stack = getOrCreateSnotlingStack(targetPosition)
-                stack.currentHealth.value += extraCount
-                if (stack.currentHealth.value > maxSnotlingsPerTile) {
-                    val overflow = stack.currentHealth.value - maxSnotlingsPerTile
-                    stack.currentHealth.value = maxSnotlingsPerTile
-                    pending.add(targetPosition to overflow)
-                }
+        freeCapacity: LinkedHashMap<Position, Int>,
+    ): Int {
+        val capacity = LinkedHashMap(freeCapacity)
+        val placed = LinkedHashMap<Position, Int>()
+        var remaining = overflowAmount
+        val neighbors = capacity.keys.toList()
+        var index = 0
+        // Round-robin over the free neighbors; each step places one snotling, so the loop always ends.
+        while (remaining > 0 && capacity.values.any { it > 0 }) {
+            val neighbor = neighbors[index % neighbors.size]
+            index++
+            if (capacity.getValue(neighbor) > 0) {
+                capacity[neighbor] = capacity.getValue(neighbor) - 1
+                placed[neighbor] = (placed[neighbor] ?: 0) + 1
+                remaining--
             }
         }
+
+        placed.forEach { (position, count) ->
+            getOrCreateSnotlingStack(position).currentHealth.value += count
+        }
+        return overflowAmount - remaining
     }
 
     fun getOrCreateSnotlingStack(position: Position): Attacker {

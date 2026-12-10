@@ -59,6 +59,7 @@
     
   ],
   "prerequisites": ["the_creek"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "b30ef19450c1bea3", "botVersion": 1, "won": true, "loadoutIndex": 6, "preference": "BEST_COVERAGE", "turns": 37, "score": 54}
 }
 }

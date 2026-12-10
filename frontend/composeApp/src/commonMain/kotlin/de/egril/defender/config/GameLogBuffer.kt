@@ -22,6 +22,9 @@ import de.egril.defender.utils.currentTimeMillis
 object GameLogBuffer {
     private const val MAX_ENTRIES = 200
 
+    /** Set to false in headless batch runs, where echoing every game event to stdout is the main cost. */
+    var echoToConsole: Boolean = true
+
     private val entries = ArrayDeque<LogEntry>(MAX_ENTRIES)
 
     data class LogEntry(
@@ -48,7 +51,7 @@ object GameLogBuffer {
             entries.removeFirst()
         }
         entries.addLast(entry)
-        println("[$category] $message")
+        if (echoToConsole) println("[$category] $message")
     }
 
     /**

@@ -25,6 +25,7 @@
   "spawnGroups": [
     {"turnOffset": 1, "spawns": [{"attackerType": "ZYTHAR_THE_RIFTCALLER", "count": 1, "level": 1, "spawnPoint": {"x": 3, "y": 4}, "unitId": "Zythar the Riftcaller", "firstIterationOnly": true}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}]},
     {"groupId": "loop_1", "repeatMode": "COUNT", "repeatCount": 5, "entries": [{"turnOffset": 1, "spawns": [{"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}, {"attackerType": "DEMONLING", "count": 1, "level": 10, "spawnPoint": {"x": 3, "y": 4}}]}, {"turnOffset": 4, "spawns": []}]}
-  ]
+  ],
+  "winnabilityCheck": {"contentHash": "7c59b7f4f733426d", "botVersion": 1, "won": true, "loadoutIndex": 4, "preference": "BEST_COVERAGE", "turns": 169, "score": 78}
 }
 }

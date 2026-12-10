@@ -85,6 +85,7 @@
     
   ],
   "prerequisites": ["the_first_wave"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "d5f768cd989b25d7", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 22, "score": 98}
 }
 }

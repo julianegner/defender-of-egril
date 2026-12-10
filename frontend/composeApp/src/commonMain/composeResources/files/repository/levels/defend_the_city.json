@@ -165,6 +165,7 @@
       {"position": {"x": 14, "y": 5}, "healthPoints": 50, "name": "North Gate", "isGate": true},
       {"position": {"x": 14, "y": 25}, "healthPoints": 50, "name": "South Gate", "isGate": true}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "8632bac17fcfbab8", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 50, "score": 100}
 }
 }

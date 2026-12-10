@@ -160,6 +160,7 @@
       {"position": {"x": 14, "y": 4}, "healthPoints": 120, "supportsTower": true},
       {"position": {"x": 15, "y": 5}, "healthPoints": 120, "supportsTower": true}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "56161e408c7ba43b", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 14, "score": 100}
 }
 }

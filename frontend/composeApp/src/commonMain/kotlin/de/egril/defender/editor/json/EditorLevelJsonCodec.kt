@@ -405,6 +405,7 @@ internal object EditorLevelJsonCodec {
             }
 
         // Serialize spawn groups (issue #694), one group per line with compact spawn entries.
+        val winnabilityJson = level.winnabilityCheck?.toJsonField().orEmpty()
         val spawnGroupsJson =
             if (level.spawnGroups != null) {
                 val groupsData =
@@ -430,7 +431,7 @@ internal object EditorLevelJsonCodec {
   "waypoints": [
     $waypointsJson
   ],
-  "prerequisites": [$prerequisitesJson]$singleHitTargetOrderJson$requiredCountJson$testingOnlyJson$allowAutoAttackJson$connectedToPreviousLevelJson$autoTowerBaseJson$isSandboxJson$waaghEnabledJson$isOfficialJson$authorJson$communityDescriptionJson$supportsJson$eventsJson$initialDataJson$spawnGroupsJson
+  "prerequisites": [$prerequisitesJson]$singleHitTargetOrderJson$requiredCountJson$testingOnlyJson$allowAutoAttackJson$connectedToPreviousLevelJson$autoTowerBaseJson$isSandboxJson$waaghEnabledJson$isOfficialJson$authorJson$communityDescriptionJson$supportsJson$eventsJson$initialDataJson$spawnGroupsJson$winnabilityJson
 }"""
         return """{
   "metadata": {

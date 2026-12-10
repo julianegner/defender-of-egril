@@ -123,6 +123,7 @@
       {"position": {"x": 49, "y": 24}, "type": "QUARRY"},
       {"position": {"x": 49, "y": 25}, "type": "QUARRY"}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "79d262aa671c69f9", "botVersion": 1, "won": true, "loadoutIndex": 11, "preference": "BEST_COVERAGE", "turns": 157, "score": 41}
 }
 }

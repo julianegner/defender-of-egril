@@ -57,6 +57,7 @@
   ],
   "prerequisites": ["the_fortress_3_necromancer"],
   "connectedToPreviousLevel": true,
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "1bdcb912a4328107", "botVersion": 1, "won": true, "loadoutIndex": 4, "preference": "BEST_COVERAGE", "turns": 93, "score": 78}
 }
 }

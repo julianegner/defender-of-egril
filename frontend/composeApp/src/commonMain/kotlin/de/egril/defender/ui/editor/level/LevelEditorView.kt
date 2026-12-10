@@ -23,6 +23,9 @@ import de.egril.defender.ui.editor.level.tower.TowersTab
 import de.egril.defender.ui.editor.level.waypoint.WaypointsTab
 import de.egril.defender.ui.icon.*
 import defender_of_egril.composeapp.generated.resources.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * View for editing a level
@@ -147,10 +150,14 @@ internal fun LevelEditorView(
         val showNoTowersWarning = availableTowersState.isEmpty() && hasInitialSetupTowerSupport
         // Waypoints are optional, but if present they should be valid
         val isWaypointsValid = areWaypointsValid(waypointsState, currentMap, level)
+        var winnabilityRecord by remember(level.id) { mutableStateOf(level.winnabilityCheck) }
+        var freshWinnability by remember { mutableStateOf<Pair<String, LevelWinnabilityResult>?>(null) }
+        var winnabilityRunning by remember { mutableStateOf(false) }
         val draftLevel =
             remember(
                 title,
                 subtitle,
+                winnabilityRecord,
                 author,
                 communityDescription,
                 selectedMapId,
@@ -197,9 +204,13 @@ internal fun LevelEditorView(
                         supports = supportsState,
                         events = eventsState,
                         initialData = initialDataState,
+                        winnabilityCheck = winnabilityRecord,
                     ).let { if (isSandbox) it else it.withSpawnTimeline(spawnTimeline) }
             }
         val levelDesignSummary = remember(draftLevel, currentMap) { analyzeLevelDesign(draftLevel, currentMap) }
+        val winnabilityHash = remember(draftLevel, currentMap) { draftLevel.winnabilityContentHash(currentMap) }
+        val cachedWinnability = remember(draftLevel, currentMap) { EditorStorage.cachedLevelWinnability(draftLevel) }
+        val winnabilityResult = freshWinnability?.takeIf { it.first == winnabilityHash }?.second ?: cachedWinnability
         val waveArrivals = remember(draftLevel, currentMap) { buildWaveArrivalBuckets(draftLevel, currentMap) }
         val levelConsistencySummary = remember(draftLevel, currentMap) { analyzeLevelMapConsistency(draftLevel, currentMap) }
         val initialSetupIssueCount = levelConsistencySummary.invalidInitialPlacementCount
@@ -484,6 +495,22 @@ internal fun LevelEditorView(
                                     requestedEnemySpawnTurn = turn
                                     enemySpawnTurnRequestNonce++
                                     tabIndices.enemySpawns?.let { selectedTabIndex = it }
+                                },
+                                winnabilityResult = winnabilityResult,
+                                winnabilityRunning = winnabilityRunning,
+                                onCheckWinnability = {
+                                    winnabilityRunning = true
+                                    coroutineScope.launch {
+                                        val result =
+                                            withContext(Dispatchers.Default) {
+                                                EditorStorage.checkLevelWinnability(draftLevel, force = true)
+                                            }
+                                        val withRecord = EditorStorage.withWinnabilityRecord(draftLevel, result)
+                                        freshWinnability = winnabilityHash to result
+                                        winnabilityRecord = withRecord.winnabilityCheck
+                                        if (withRecord.winnabilityCheck != null) onSave(withRecord)
+                                        winnabilityRunning = false
+                                    }
                                 },
                             )
                         }

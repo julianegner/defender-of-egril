@@ -131,6 +131,7 @@
   ],
   "prerequisites": ["the_woods_first_incursion"],
   "connectedToPreviousLevel": true,
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "b0d20ad31a0db497", "botVersion": 1, "won": true, "loadoutIndex": 2, "preference": "COVERAGE_PER_COST", "turns": 96, "score": 87}
 }
 }

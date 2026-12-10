@@ -586,6 +586,7 @@ data class EditorLevel(
     val testingOnly: Boolean = false, // If true, level is only shown when "show testing levels" setting is enabled
     val allowAutoAttack: Boolean = true, // If true, shows auto-attack button in end turn confirmation dialog
     val connectedToPreviousLevel: Boolean = false, // If true, player can carry over towers/coins from the previous level (must be on the same map)
+    val winnabilityCheck: LevelWinnabilityRecord? = null, // Stored bot winnability result; recomputed when the level or its map changes
     val autoTowerBase: Boolean = false, // If true, towers can be built on PATH tiles; a 150 HP tower base barricade is placed underneath
     val autoTowerBaseExtraCost: Int = DEFAULT_AUTO_TOWER_BASE_EXTRA_COST, // Extra coins charged for a tower built on a PATH tile
     val isSandbox: Boolean = false, // If true, level is a Sandbox: free building/spawning, no scripted events, cannot be won, no XP

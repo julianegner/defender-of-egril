@@ -85,6 +85,26 @@ finite loops up to 10,000 turns and 100,000 enemies, otherwise one cycle per loo
 is shown when possible. Dynamic loop duration is not predictable, and loop
 playtests always run the complete plan.
 
+The design preview tab also has a **Check winnability** card (German UI:
+"Schaffbarkeit prüfen"). It first runs the readiness checks, then checks that some attack tower is
+affordable. The headless bot (default difficulty) then tries 15 resource setups in order: start coins
+1.5x to 10x, health 2x to 10x, Dwarven Mines, and finally spells with 100, 200, 300 or 500 mana. Each
+setup runs with three tower preferences. The bot upgrades towers with spare coins (up to level 3),
+builds up to two mines from turn 2 and digs with them, and casts heal, area and aimed damage, instant
+towers (spending mana per placement) and one-turn double level or reach buffs. The result is a score
+from 0 to 100: the easiest setup that wins scores 80 down to about 5, plus up to 20 points for health
+left at the win. "Not proven" (score 0) is inconclusive, because the bot uses no manual tactics, bombs,
+freeze or fear spells, or full ability trees. The logic lives in `editor/LevelWinnability.kt`,
+`game/LevelWinnabilityBot.kt` and `game/BotSpells.kt`.
+
+Simulation results are stored in the level JSON as a `winnabilityCheck` object. Structural results
+are not stored. Each stored result has a fingerprint of the level and its map, plus the bot version,
+and is reused until either changes. Bump `WINNABILITY_BOT_VERSION` (in `editor/LevelWinnabilityRecord.kt`)
+when the bot, loadouts or scoring change, so all stored results are recomputed. The **Precompute all
+levels** button computes every missing result in the background and saves it. Do not edit levels while
+it runs. Official levels are saved to the gamedata folder, so copy the updated JSON files into the
+repository resources to commit them.
+
 ### Map Editor Tab
 
 - View existing maps

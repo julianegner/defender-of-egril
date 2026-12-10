@@ -92,6 +92,7 @@
     
   ],
   "prerequisites": ["the_cross", "the_mountain_rift"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "3301805308eda90f", "botVersion": 1, "won": true, "loadoutIndex": 3, "preference": "COVERAGE_PER_COST", "turns": 57, "score": 82}
 }
 }

@@ -106,6 +106,7 @@
     
   ],
   "prerequisites": ["gribnaks_ambush"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "48021ec0dee142e2", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 59, "score": 90}
 }
 }

@@ -45,6 +45,7 @@
   ],
   "prerequisites": ["the_woods_full_assault"],
   "isOfficial": true,
-  "author": "Julian Egner"
+  "author": "Julian Egner",
+  "winnabilityCheck": {"contentHash": "caddd79c0f46bf7a", "botVersion": 1, "won": true, "loadoutIndex": 1, "preference": "COVERAGE_PER_COST", "turns": 47, "score": 75}
 }
 }

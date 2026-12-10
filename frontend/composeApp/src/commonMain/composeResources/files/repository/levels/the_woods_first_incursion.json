@@ -115,6 +115,7 @@
     {"position": {"x": 36, "y": 10}, "nextTargetPosition": {"x": 39, "y": 10}}
   ],
   "prerequisites": ["the_rush"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "db53c141934d5659", "botVersion": 1, "won": true, "loadoutIndex": 4, "preference": "CHEAPEST", "turns": 30, "score": 78}
 }
 }

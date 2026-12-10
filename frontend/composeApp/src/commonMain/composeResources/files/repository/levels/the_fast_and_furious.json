@@ -25,6 +25,7 @@
     
   ],
   "prerequisites": ["the_hedges"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "7796b4b8c61f7c19", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 3, "score": 80}
 }
 }

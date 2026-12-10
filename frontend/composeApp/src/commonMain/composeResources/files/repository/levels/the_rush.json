@@ -60,6 +60,7 @@
     
   ],
   "prerequisites": ["the_dance"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "b4a491532687490", "botVersion": 1, "won": true, "loadoutIndex": 2, "preference": "BEST_COVERAGE", "turns": 27, "score": 89}
 }
 }

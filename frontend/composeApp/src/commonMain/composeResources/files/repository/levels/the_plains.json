@@ -60,6 +60,7 @@
     
   ],
   "prerequisites": ["defend_the_city"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "cfbbbd5a3696df9a", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 36, "score": 90}
 }
 }

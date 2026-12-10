@@ -62,6 +62,7 @@
     "barricades": [
       {"position": {"x": 14, "y": 3}, "healthPoints": 99}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "21253404034a2ca", "botVersion": 1, "won": true, "loadoutIndex": 6, "preference": "COVERAGE_PER_COST", "turns": 103, "score": 54}
 }
 }

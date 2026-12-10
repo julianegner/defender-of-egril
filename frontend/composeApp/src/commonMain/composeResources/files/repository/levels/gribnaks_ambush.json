@@ -69,6 +69,7 @@
   },
   "events": [
     {"id": "gorge_last_stand", "condition": {"type": "HEALTH_AT_OR_BELOW", "fromTurn": 0, "threshold": 4}, "actions": [{"type": "GIVE_SUPPORT_OBJECT", "amount": 2, "supportObjectType": "BARRICADE"}], "messageKey": "event_msg_low_health_warning", "repeatable": false}
-  ]
+  ],
+  "winnabilityCheck": {"contentHash": "182bdceac661f4ad", "botVersion": 1, "won": true, "loadoutIndex": 3, "preference": "BEST_COVERAGE", "turns": 14, "score": 84}
 }
 }

@@ -265,6 +265,7 @@
       {"position": {"x": 20, "y": 43}, "healthPoints": 20},
       {"position": {"x": 19, "y": 43}, "healthPoints": 20}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "d146d02c0c7a80f7", "botVersion": 1, "won": true, "loadoutIndex": 3, "preference": "COVERAGE_PER_COST", "turns": 41, "score": 74}
 }
 }
