@@ -124,6 +124,7 @@
     
   ],
   "prerequisites": ["the_ork_invasion"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "50d327ae0523a884", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 40, "score": 88}
 }
 }

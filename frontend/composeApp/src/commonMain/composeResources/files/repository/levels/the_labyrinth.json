@@ -45,6 +45,7 @@
     "traps": [
       {"position": {"x": 9, "y": 7}, "damage": 10, "type": "MAGICAL"}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "4cddea349d9efc7c", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 25, "score": 100}
 }
 }

@@ -7,9 +7,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.*
+import de.egril.defender.ui.TooltipWrapper
 import de.egril.defender.ui.editor.localizedText
 import de.egril.defender.ui.icon.*
 import de.egril.defender.ui.loadgame.SavefileLocationChip
@@ -190,6 +192,19 @@ internal fun LevelCard(
                                 isMobile = false,
                             )
                         }
+                    }
+                }
+                level.winnabilityCheck?.let { record ->
+                    val difficulty = 100 - record.score
+                    TooltipWrapper(
+                        text = stringResource(Res.string.winnability_difficulty_tooltip, difficulty),
+                        modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp),
+                    ) {
+                        Text(
+                            text = difficulty.toString(),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
                     }
                 }
             }

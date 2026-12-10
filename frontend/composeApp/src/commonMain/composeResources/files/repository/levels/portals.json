@@ -140,6 +140,7 @@
       {"entryPosition": {"x": 22, "y": 22}, "exitPosition": {"x": 42, "y": 34}},
       {"entryPosition": {"x": 22, "y": 34}, "exitPosition": {"x": 2, "y": 10}}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "b0c9c56f16a095dd", "botVersion": 1, "won": false, "loadoutIndex": -1, "preference": "", "turns": 0, "score": 0}
 }
 }

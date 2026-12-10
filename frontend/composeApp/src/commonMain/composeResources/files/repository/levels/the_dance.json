@@ -126,6 +126,7 @@
     {"position": {"x": 22, "y": 15}, "nextTargetPosition": {"x": 18, "y": 15}}
   ],
   "prerequisites": ["the_spiral_challenge"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "44014737aae41a6e", "botVersion": 1, "won": true, "loadoutIndex": 13, "preference": "COVERAGE_PER_COST", "turns": 54, "score": 30}
 }
 }

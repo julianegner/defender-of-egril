@@ -79,6 +79,7 @@
       {"position": {"x": 18, "y": 8}, "healthPoints": 60, "name": "The Watch Gate", "isGate": true},
       {"position": {"x": 18, "y": 9}, "healthPoints": 60, "name": "The Watch Gate", "isGate": true}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "795e7e3295ac7c70", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 21, "score": 100}
 }
 }

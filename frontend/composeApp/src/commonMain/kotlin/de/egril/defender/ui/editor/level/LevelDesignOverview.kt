@@ -27,8 +27,10 @@ import androidx.compose.ui.unit.dp
 import com.hyperether.resources.AppLocale
 import com.hyperether.resources.currentLanguage
 import com.hyperether.resources.stringResource
+import de.egril.defender.editor.LevelWinnabilityResult
 import de.egril.defender.model.AttackerType
 import de.egril.defender.ui.EditorHorizontalScrollbar
+import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import de.egril.defender.ui.getLocalizedName
 import defender_of_egril.composeapp.generated.resources.Res
 import defender_of_egril.composeapp.generated.resources.apply_level_template
@@ -84,11 +86,16 @@ internal fun LevelDesignOverview(
     onStartPlaytest: (FocusedPlaytestType) -> Unit,
     playtestEnabled: Boolean,
     onOpenEnemySpawnTurn: (Int) -> Unit,
+    winnabilityResult: LevelWinnabilityResult?,
+    winnabilityRunning: Boolean,
+    onCheckWinnability: () -> Unit,
 ) {
     val locale = currentLanguage.value
     val pacingPreviews = remember(summary.turnPreviews) { summary.turnPreviews.filter { it.enemyCount > 0 } }
     val pacingScrollState = rememberScrollState()
-    Column(
+    val designScrollState = rememberScrollState()
+    ScrollableColumnWithScrollbar(
+        scrollState = designScrollState,
         modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -330,6 +337,12 @@ internal fun LevelDesignOverview(
                 }
             }
         }
+
+        LevelWinnabilityCard(
+            result = winnabilityResult,
+            running = winnabilityRunning,
+            onCheck = onCheckWinnability,
+        )
     }
 }
 

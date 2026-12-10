@@ -70,6 +70,7 @@
     
   ],
   "prerequisites": ["the_plains"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "a52495ffe603afd0", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 38, "score": 100}
 }
 }

@@ -111,6 +111,7 @@
     
   ],
   "prerequisites": ["the_town_at_the_river"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "be32c5684173cc5d", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 36, "score": 100}
 }
 }

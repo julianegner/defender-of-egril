@@ -151,6 +151,7 @@
       {"position": {"x": 34, "y": 53}, "type": "WOODEN", "healthPoints": 50},
       {"position": {"x": 35, "y": 52}, "type": "WOODEN", "healthPoints": 50}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "1872c0c24a9481ad", "botVersion": 1, "won": false, "loadoutIndex": -1, "preference": "", "turns": 0, "score": 0}
 }
 }

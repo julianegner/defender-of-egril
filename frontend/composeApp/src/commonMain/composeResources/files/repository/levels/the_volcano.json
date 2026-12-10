@@ -118,6 +118,7 @@
   },
   "events": [
     {"id": "event_1", "condition": {"type": "TURN_START", "fromTurn": 5, "threshold": 0}, "actions": [{"type": "TOGGLE_TILE_ZONE", "amount": 50, "zoneId": "zone_1"}, {"type": "SHOW_MAP_IMAGE", "amount": 50, "mapImage": {"id": "volcano", "fileName": "volcano.png", "x": 10.0, "y": 7.0, "width": 20.0, "height": 20.0}}], "messageKey": "event_msg_volcano_erupted", "messageFrame": "volcano", "repeatable": false}
-  ]
+  ],
+  "winnabilityCheck": {"contentHash": "9bb676dcade267ac", "botVersion": 1, "won": true, "loadoutIndex": 7, "preference": "BEST_COVERAGE", "turns": 47, "score": 58}
 }
 }

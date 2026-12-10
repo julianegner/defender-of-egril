@@ -134,6 +134,7 @@
     
   ],
   "prerequisites": ["mixed_forces"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "b7b9749378376641", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 54, "score": 100}
 }
 }

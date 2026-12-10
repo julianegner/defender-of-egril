@@ -111,6 +111,7 @@
     
   ],
   "prerequisites": ["creek_valley"],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "cf56004e2c55031c", "botVersion": 1, "won": true, "loadoutIndex": 2, "preference": "BEST_COVERAGE", "turns": 83, "score": 89}
 }
 }

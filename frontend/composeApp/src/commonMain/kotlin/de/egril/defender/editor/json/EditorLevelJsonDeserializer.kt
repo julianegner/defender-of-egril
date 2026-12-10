@@ -368,6 +368,7 @@ internal object EditorLevelJsonDeserializer {
                 events = events,
                 initialData = initialData,
                 spawnGroups = spawnGroups,
+                winnabilityCheck = parseLevelWinnabilityRecord(dataJson),
             )
         } catch (e: Exception) {
             if (LogConfig.ENABLE_LEVEL_LOADING_LOGGING) {

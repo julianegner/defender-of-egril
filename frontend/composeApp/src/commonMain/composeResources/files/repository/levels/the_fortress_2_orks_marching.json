@@ -86,6 +86,7 @@
   ],
   "prerequisites": ["the_fortress_1_first_attacks"],
   "connectedToPreviousLevel": true,
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "ada0bb6046d56db9", "botVersion": 1, "won": true, "loadoutIndex": 3, "preference": "BEST_COVERAGE", "turns": 33, "score": 82}
 }
 }

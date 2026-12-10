@@ -772,6 +772,31 @@ tasks.register<JavaExec>("generateMapImages") {
     finalizedBy("generateHexGridDebugImages")
 }
 
+// Developer task: computes missing winnability results for the repository level files and writes them into
+// those JSON files. Not exposed in the app. Already-valid stored results are kept, so it is cheap to re-run.
+val repositoryLevelsDir = layout.projectDirectory.dir("src/commonMain/composeResources/files/repository/levels").asFile.absolutePath
+tasks.register<JavaExec>("precomputeLevelWinnability") {
+    group = "verification"
+    description = "Computes missing level winnability results and stores them in the repository level JSON files"
+    dependsOn("compileKotlinDesktop")
+    classpath = files(
+        kotlin.targets.named("desktop").map { target ->
+            (target as org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget)
+                .compilations["main"].output.classesDirs
+        },
+        configurations.named("desktopRuntimeClasspath")
+    )
+    mainClass.set("de.egril.defender.winnability.PrecomputeLevelWinnabilityKt")
+    workingDir = rootDir
+    args = listOfNotNull(
+        repositoryLevelsDir,
+        "--log-dir=" + layout.buildDirectory.dir("winnability-logs").get().asFile.absolutePath,
+        project.findProperty("workers")?.let { "--workers=$it" },
+        if (project.hasProperty("syncGamedata")) "--sync-gamedata" else null,
+    )
+    jvmArgs = listOf("-Xmx2g")
+}
+
 // Task to generate hex-grid debug overlay images on top of map background PNGs.
 // Outputs go to map-debug-images/ (committed to git, outside composeResources so not compiled into the app).
 // Runs automatically after generateMapImages and can also be invoked standalone.

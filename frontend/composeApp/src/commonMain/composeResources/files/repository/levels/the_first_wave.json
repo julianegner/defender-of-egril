@@ -49,6 +49,7 @@
     
   ],
   "prerequisites": [],
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "cedb12370ce701af", "botVersion": 1, "won": true, "loadoutIndex": 1, "preference": "BEST_COVERAGE", "turns": 16, "score": 80}
 }
 }

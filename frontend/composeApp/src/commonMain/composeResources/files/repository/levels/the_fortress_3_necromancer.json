@@ -81,6 +81,7 @@
   ],
   "prerequisites": ["the_fortress_2_orks_marching"],
   "connectedToPreviousLevel": true,
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "63626bf50b0f2966", "botVersion": 1, "won": true, "loadoutIndex": 4, "preference": "BEST_COVERAGE", "turns": 30, "score": 60}
 }
 }

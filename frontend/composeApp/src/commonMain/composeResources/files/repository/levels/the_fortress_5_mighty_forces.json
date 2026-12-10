@@ -169,6 +169,7 @@
   ],
   "prerequisites": ["the_fortress_4_magic_assault"],
   "connectedToPreviousLevel": true,
-  "isOfficial": true
+  "isOfficial": true,
+  "winnabilityCheck": {"contentHash": "1b7b933f0f27577", "botVersion": 1, "won": true, "loadoutIndex": 0, "preference": "BEST_COVERAGE", "turns": 147, "score": 100}
 }
 }

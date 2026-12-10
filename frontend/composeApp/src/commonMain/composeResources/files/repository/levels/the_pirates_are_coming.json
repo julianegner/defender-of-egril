@@ -94,6 +94,7 @@
       {"position": {"x": 17, "y": 26}, "type": "FISHER"},
       {"position": {"x": 18, "y": 28}, "type": "FISHER"}
     ]
-  }
+  },
+  "winnabilityCheck": {"contentHash": "f1156c240a634017", "botVersion": 1, "won": true, "loadoutIndex": 14, "preference": "CHEAPEST", "turns": 29, "score": 25}
 }
 }
