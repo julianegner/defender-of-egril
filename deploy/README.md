@@ -217,6 +217,9 @@ The pre-provisioned **Defender of Egril – Overview** dashboard shows:
 | Backend Errors (Last 7 Days) | Count of HTTP 5xx errors over the past 7 days (green = 0, yellow ≥ 1, red ≥ 10) |
 | Backend Errors over Time | Time series of daily error counts for the past 30 days |
 | Recent Backend Errors | Table of the 50 most recent errors with status code, method, endpoint, message, and timestamp |
+| Community Maps (Total) / Community Levels (Total) | Current number of community maps (`file_type = 'MAP'`) and levels (`file_type = 'LEVEL'`) in `community_files`; deleted entries are not counted |
+| Community Maps & Levels (Total) | Combined current number of community maps and levels |
+| Community Maps & Levels Count over Time | Time series of community files created per day, split by `file_type`, for the selected timeframe |
 
 Event types recorded by the frontend: `APP_STARTED`, `APP_CLOSED`, `LEVEL_STARTED`,
 `LEVEL_LOADED`, `LEVEL_WON`, `LEVEL_LOST`, `LEVEL_LEFT`.
