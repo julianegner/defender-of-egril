@@ -9,6 +9,7 @@ COPY gradle/ gradle/
 COPY build.gradle.kts settings.gradle.kts gradle.properties ./
 COPY servers/backend/build.gradle.kts servers/backend/build.gradle.kts
 COPY shared/png-encoder/ shared/png-encoder/
+COPY shared/mapgen/ shared/mapgen/
 
 RUN chmod +x gradlew
 
