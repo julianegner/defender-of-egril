@@ -1,15 +1,15 @@
 Package: defender-of-egril
-Version: 1.1.1
+Version: 1.1.2
 Architecture: amd64
 Maintainer: Unknown <Unknown>
-Installed-Size: 427889
+Installed-Size: 428025
 Depends: libasound2t64, libbrotli1, libbz2-1.0, libc6, libexpat1, libfontconfig1, libfreetype6, libgcc-s1, libgl1, libglvnd0, libglx0, libpng16-16t64, libstdc++6, libx11-6, libxau6, libxcb1, libxdmcp6, libxext6, libxi6, libxrender1, libxtst6, xdg-utils, zlib1g
 Provides: defender-of-egril
-Filename: pool/main/d/defender-of-egril/defender-of-egril_1.1.1_amd64.deb
-Size: 345208398
-MD5sum: ac69cd561ce58dd1edb2da40c4a4913f
-SHA1: f22fab3b4f368551b4f60fc7d3b463cab948b529
-SHA256: 9ffad42b62d1dce862c5c00f691afc66a61acd0840ee667eb686b598b8e76fab
+Filename: pool/main/d/defender-of-egril/defender-of-egril_1.1.2_amd64.deb
+Size: 345340600
+MD5sum: a619040e8e3c0d642f1c10a2499c2b13
+SHA1: 3b8e86f5d9db47bd80a6b9d4f5269cc45ef4c2e0
+SHA256: b07fd0a7d2c6025be9b547cacc3f7f971c087b735f6d27a6cb3a8b87c09feca5
 Section: misc
 Priority: optional
 Description: DefenderOfEgril

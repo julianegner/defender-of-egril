@@ -8,26 +8,26 @@ Codename: stable
 Architectures: amd64
 Components: main
 Description: Official APT repository for Defender of Egril
-Date: Wed, 09 Dec 2026 09:08:49 +0000
+Date: Mon, 14 Dec 2026 16:17:10 +0000
 MD5Sum:
- 1044dd04e3b9502d58247cfd2a9955a9  718 main/binary-amd64/Packages
- 20d1d7a35f2e6f59dd594ee5f04618ed  460 main/binary-amd64/Packages.gz
+ dc6957260942df5260e9bb9989cf9dc2  718 main/binary-amd64/Packages
+ 6f04ccdd498ff0fb639fb3663111dc71  462 main/binary-amd64/Packages.gz
 SHA256:
- 89fc0e2e03b89dd22cc19c6a1db72538a3a04a22d15a3be89d239e9d126c8954  718 main/binary-amd64/Packages
- bf8b667ca531c0e8f5ca421587d172402dc9475ee3c5cc416710766f5b4f433f  460 main/binary-amd64/Packages.gz
+ bb0ee8c8cdb6416cb99117578a561661896d152473524c5b49f642b47187b8ad  718 main/binary-amd64/Packages
+ be0a2fb79e85ed3ece4011a88209457fa6310af76ab0f84e1c004c19880bc059  462 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEI0gMxwxWsGmkDs266ko6pgnrnpcFAmsZGqMACgkQ6ko6pgnr
-npf0ARAAtKoIdAHjXRITGpLXYQK++3fHq/NDc7/lEbyOVVdjdKy5kDIcRmTFhaeh
-2FblpZ/FXjcBOZMH8aaQ81YL3Qn7oGySt9QeeCZ1459zCSmfnQBNfHEIY5oimU8n
-S8efKEhp6jpDEnMrbXQ48Qe70FfTwgYdsLJMS0+Jg+2Z/ni/j00+k/fGwVLIQR7g
-yc8k/6LWAh69IEJ9X6LBU1VIxOg/0mSgoVhKenO6hTsTg+SBviTyQIkqilkOUq7b
-QB0iMnKMhYIQQHrI2eMvTwr1GiVCYW/NTwA4kcM0fec7RybwiUXOFqcnujheUM7s
-UJiVqCz79JBV8VlMIRJUx6iEOX9w7yjjkCsHjGEqTZogmOTkXCBdGwHfh/QdGDeW
-EkOu/s//IEHo/LmGLM1b4qToTGhO8pzNWAel+tc5+K8w6LEIqN7nVarfIwRcO8+M
-2Rr6KpBZtNSTc6lc4o7AcIL2W2gAyD+QRDKCHGz5XecE8UmU0IV8U1Rx7YFgj73c
-Ntf9aTgx8DCRma4clEAidKw1usjE2fR7EdaTAXKcJUgHgKtlJJfbqnjivE0N7z20
-uPm3YHyVW9xmyhZHsGYex0WYU4b48NirA/urLMPVXLot1ZJHIT1LSkinsNA16MYr
-RbtuLz0XGOOzjAusEXnexqPWPtITR6XNuzI2SYel6tCMENSlzvQ=
-=dBu1
+iQIzBAEBCgAdFiEEI0gMxwxWsGmkDs266ko6pgnrnpcFAmsgFocACgkQ6ko6pgnr
+npc7IQ//dOYX+zF+g87MipkbC5VqFZ5nx/RxxfKfBMXmIfTTAICfaZlByFxpN6s0
+7XBISj5EsWg5vEqTs3687VCIH78UeI9vXzsXbGUVZx9OJ++22lwwZ5fQ6LgCnGw0
+JvixX9URqBS9jaI3ucaPGXL3wyhs7N+Vn1be9hNXrkKsO9l1XoKD8B4I8SKUnvbZ
+xhFT8jjvbpKZHcogZbU3smrtecyNSQJwCUEsS+DM2cSHf2dxMHGLo0aHyfrkvhWL
+ilac0lQeDx+S0/EVBhqJKrt1iqr+ctxdUbmZ9nTkKeH5eeulEwRrsipVVbQnIN7O
+Rb5ahAUzmsIysyUrJ0adCyqYPBaCOfN78m4OplJ8Q2zr5QmhCBpDltgqcnP9kfnG
+MsCy8E4Ufq5auce3O9UzqnpfN9OGUTtc4gkoekVqusKFe5CvLsfH9xcyAiGM5Vz/
+SPVzbHR4xi0RtKA3gQDEgTmQRZmIJB8qo9TP/0c4uH4yj0oN/YzDU98rx8oGAn56
+G+6nkrxvbN1npAcUGJEKCIfxbsVT2XnZ7qboxHZgDwvM5FYfERLjXOp+zE53rh0g
+1fdOyvWcSUU0KK+opHBM9VX7lPV9ivKfvGpEKGuqouLfC05rp2FegBAPz4f1o+57
+qDi1NC/l5Io/f+djvGlLFxyr/6rMFtMyqhrvq93owJCLOvoRVQM=
+=lWEc
 -----END PGP SIGNATURE-----
