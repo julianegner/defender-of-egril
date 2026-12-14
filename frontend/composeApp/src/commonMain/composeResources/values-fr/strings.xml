@@ -1374,6 +1374,7 @@
     <!-- Installation Information Screen -->
     <string name="installation_info">Info d\'Installation</string>
     <string name="installation_info_title">Comment installer Defender of Egril</string>
+    <string name="installation_toc_title">Sommaire</string>
     <string name="installation_windows_title">Windows</string>
     <string name="installation_windows_step1">1. Téléchargez l\'installateur (.exe ou .msi) depuis GitHub Releases</string>
     <string name="installation_windows_step2">2. Exécutez l\'installateur</string>

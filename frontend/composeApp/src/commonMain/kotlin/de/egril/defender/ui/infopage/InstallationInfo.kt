@@ -2,13 +2,18 @@
 
 package de.egril.defender.ui.infopage
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -19,12 +24,23 @@ import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
+import kotlinx.coroutines.launch
 
 /**
  * Composable displaying installation instructions for all platforms
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
+    val scope = rememberCoroutineScope()
+    val windowsRequester = remember { BringIntoViewRequester() }
+    val androidRequester = remember { BringIntoViewRequester() }
+    val iosRequester = remember { BringIntoViewRequester() }
+    val linuxRequester = remember { BringIntoViewRequester() }
+    val macosRequester = remember { BringIntoViewRequester() }
+    val webRequester = remember { BringIntoViewRequester() }
+    val steamDeckRequester = remember { BringIntoViewRequester() }
+
     SelectionContainer {
         ScrollableColumnWithScrollbar(
             scrollState = scrollState,
@@ -39,6 +55,21 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 color = MaterialTheme.colorScheme.onBackground,
             )
 
+            // Table of contents with links to each platform section
+            InstallationTableOfContents(
+                entries =
+                    listOf(
+                        stringResource(Res.string.installation_windows_title) to windowsRequester,
+                        stringResource(Res.string.installation_android_title) to androidRequester,
+                        stringResource(Res.string.installation_ios_title) to iosRequester,
+                        stringResource(Res.string.installation_linux_title) to linuxRequester,
+                        stringResource(Res.string.installation_macos_title) to macosRequester,
+                        stringResource(Res.string.installation_web_title) to webRequester,
+                        stringResource(Res.string.installation_steam_deck_title) to steamDeckRequester,
+                    ),
+                onEntryClick = { requester -> scope.launch { requester.bringIntoView() } },
+            )
+
             // Scrollable content
             Column(
                 modifier =
@@ -48,6 +79,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Windows Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_windows_title),
+                    requester = windowsRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_windows_step1))
                         InstallationStep(stringResource(Res.string.installation_windows_step2))
@@ -63,6 +95,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Android Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_android_title),
+                    requester = androidRequester,
                     content = {
                         PlayStoreInfo()
                         Spacer(modifier = Modifier.height(12.dp))
@@ -88,6 +121,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // iOS Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_ios_title),
+                    requester = iosRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_ios_step1))
                         InstallationStep(stringResource(Res.string.installation_ios_step2))
@@ -99,6 +133,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Linux Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_linux_title),
+                    requester = linuxRequester,
                     content = {
                         LinuxPackageManagerInstallInfo()
                         Spacer(modifier = Modifier.height(12.dp))
@@ -117,6 +152,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // macOS Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_macos_title),
+                    requester = macosRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_macos_step1))
                         InstallationStep(stringResource(Res.string.installation_macos_step2))
@@ -130,6 +166,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Web/Browser Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_web_title),
+                    requester = webRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_web_step1))
                         InstallationStep(stringResource(Res.string.installation_web_step2))
@@ -141,6 +178,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Steam Deck Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_steam_deck_title),
+                    requester = steamDeckRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_steam_deck_step1))
                         InstallationStep(stringResource(Res.string.installation_steam_deck_step2))
@@ -190,12 +228,44 @@ fun LinuxPackageManagerInstallInfo() {
 }
 
 @Composable
+private fun InstallationTableOfContents(
+    entries: List<Pair<String, BringIntoViewRequester>>,
+    onEntryClick: (BringIntoViewRequester) -> Unit,
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+    ) {
+        Text(
+            text = stringResource(Res.string.installation_toc_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.padding(bottom = 4.dp),
+        )
+        entries.forEach { (title, requester) ->
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                textDecoration = TextDecoration.Underline,
+                modifier =
+                    Modifier
+                        .padding(start = 16.dp, bottom = 2.dp)
+                        .clickable { onEntryClick(requester) },
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
 private fun PlatformSection(
     title: String,
+    requester: BringIntoViewRequester,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(requester),
     ) {
         Text(
             text = title,
