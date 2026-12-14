@@ -1550,6 +1550,9 @@
     <string name="official">Official</string>
     <string name="user_levels">User Levels</string>
     <string name="community_levels">Community</string>
+    <string name="community_editor_link">editor</string>
+    <string name="community_editor_info_desktop">You can create your own maps and levels with the %1$s.</string>
+    <string name="community_editor_info_mobile">You can create your own maps and levels with the editor, which is only available on desktop.</string>
     <string name="user_map">User Map</string>
     <string name="official_level">Official Level</string>
     <string name="user_level">User Level</string>
@@ -2358,6 +2361,8 @@ Bring him down fast before his host overwhelms your defenses!</string>
     <string name="daily_hint_aoe_message">Wizard towers deal area-of-effect damage. Place them where enemies bunch up — near spawn points or behind barricades — to hit multiple targets at once.</string>
     <string name="daily_hint_min_range_message">The Ballista has a minimum range of 3 — it cannot hit enemies right next to it. Pair it with melee towers (Spike, Spear) to cover the close-range gap.</string>
     <string name="daily_hint_immunities_message">Some enemies are immune to certain attacks: Red Demons resist fireballs, Blue Demons resist acid. Watch the upcoming wave and bring a varied set of towers.</string>
+    <string name="daily_hint_editor_message">Have you already tried the map and level editor? On desktop you can design your own maps and levels and play them right here.</string>
+    <string name="daily_hint_community_message">Do you know the Community tab? There are more levels to play, created by the community.</string>
 
     <string name="villains_announcement_content_description">Announcement for upcoming villains feature</string>
     <string name="villains_announcement_coming_soon">NEW: Version 1.1 Villains</string>

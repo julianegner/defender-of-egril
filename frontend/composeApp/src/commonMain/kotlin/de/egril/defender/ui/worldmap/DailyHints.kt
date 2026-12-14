@@ -3,6 +3,7 @@
 package de.egril.defender.ui.worldmap
 
 import de.egril.defender.iam.IamState
+import de.egril.defender.ui.isEditorAvailable
 import de.egril.defender.utils.currentTimeMillis
 import de.egril.defender.utils.formatTimestampISO
 import defender_of_egril.composeapp.generated.resources.Res
@@ -12,6 +13,8 @@ import defender_of_egril.composeapp.generated.resources.daily_hint_barge_message
 import defender_of_egril.composeapp.generated.resources.daily_hint_barricade_details_message
 import defender_of_egril.composeapp.generated.resources.daily_hint_barricade_message
 import defender_of_egril.composeapp.generated.resources.daily_hint_combine_towers_message
+import defender_of_egril.composeapp.generated.resources.daily_hint_community_message
+import defender_of_egril.composeapp.generated.resources.daily_hint_editor_message
 import defender_of_egril.composeapp.generated.resources.daily_hint_immunities_message
 import defender_of_egril.composeapp.generated.resources.daily_hint_magical_trap_message
 import defender_of_egril.composeapp.generated.resources.daily_hint_min_range_message
@@ -88,6 +91,13 @@ val DAILY_HINTS: List<DailyHint> =
         DailyHint(id = "aoe", messageRes = Res.string.daily_hint_aoe_message),
         DailyHint(id = "min_range", messageRes = Res.string.daily_hint_min_range_message),
         DailyHint(id = "immunities", messageRes = Res.string.daily_hint_immunities_message),
+        // Level editor and community levels. The editor is desktop-only.
+        DailyHint(
+            id = "editor",
+            messageRes = Res.string.daily_hint_editor_message,
+            shouldShow = { isEditorAvailable() },
+        ),
+        DailyHint(id = "community", messageRes = Res.string.daily_hint_community_message),
     )
 
 /**
