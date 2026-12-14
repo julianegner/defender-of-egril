@@ -1546,6 +1546,9 @@
     <string name="official">Officiel</string>
     <string name="user_levels">Niveaux Utilisateur</string>
     <string name="community_levels">Communauté</string>
+    <string name="community_editor_link">éditeur</string>
+    <string name="community_editor_info_desktop">Tu peux créer tes propres cartes et niveaux avec l\'%1$s.</string>
+    <string name="community_editor_info_mobile">Tu peux créer tes propres cartes et niveaux avec l\'éditeur, qui n\'est disponible que sur ordinateur.</string>
     <string name="user_map">Carte Utilisateur</string>
     <string name="official_level">Niveau Officiel</string>
     <string name="user_level">Niveau Utilisateur</string>
@@ -2350,6 +2353,8 @@ Abattez-le vite avant que sa horde ne submerge vos défenses !</string>
     <string name="daily_hint_aoe_message">Les tours de Mage infligent des dégâts de zone. Place-les là où les ennemis se regroupent — près des points d\'apparition ou derrière des barricades — pour toucher plusieurs cibles.</string>
     <string name="daily_hint_min_range_message">La Baliste a une portée minimale de 3 — elle ne peut pas frapper les ennemis juste à côté. Associe-la à des tours de mêlée (Pieu, Lance) pour couvrir le corps-à-corps.</string>
     <string name="daily_hint_immunities_message">Certains ennemis sont immunisés à certaines attaques : les Démons rouges résistent aux boules de feu, les Démons bleus résistent à l\'acide. Surveille la prochaine vague et varie tes tours.</string>
+    <string name="daily_hint_editor_message">As-tu déjà essayé l\'éditeur de cartes et de niveaux ? Sur ordinateur, tu peux créer tes propres cartes et niveaux et y jouer directement ici.</string>
+    <string name="daily_hint_community_message">Connais-tu l\'onglet Communauté ? Il y a encore plus de niveaux à jouer, créés par la communauté.</string>
 
     <string name="villains_announcement_content_description">Annonce de la prochaine fonctionnalité des méchants</string>
     <string name="villains_announcement_coming_soon">NOUVEAU : Version 1.1 Méchants</string>

@@ -492,6 +492,7 @@ fun WorldMapScreen(
                         remoteCommunityLevels = remoteCommunityLevels,
                         downloadingLevelId = downloadingLevelId,
                         onDownloadRemoteLevel = handleDownloadRemoteLevel,
+                        onOpenEditor = onOpenEditor,
                         modifier =
                             Modifier
                                 .fillMaxSize()
@@ -538,6 +539,7 @@ fun WorldMapScreen(
                                         remoteCommunityLevels = remoteCommunityLevels,
                                         downloadingLevelId = downloadingLevelId,
                                         onDownloadRemoteLevel = handleDownloadRemoteLevel,
+                                        onOpenEditor = onOpenEditor,
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                 2 ->

@@ -1543,6 +1543,9 @@
     <string name="official">Offiziell</string>
     <string name="user_levels">Benutzer-Level</string>
     <string name="community_levels">Community</string>
+    <string name="community_editor_link">Editor</string>
+    <string name="community_editor_info_desktop">Du kannst mit dem %1$s eigene Karten und Level erstellen.</string>
+    <string name="community_editor_info_mobile">Du kannst mit dem Editor eigene Karten und Level erstellen. Der Editor ist nur auf dem Desktop verfügbar.</string>
     <string name="user_map">Benutzerkarte</string>
     <string name="official_level">Offizielles Level</string>
     <string name="user_level">Benutzer-Level</string>
@@ -2348,6 +2351,8 @@ Streckt ihn schnell nieder, bevor seine Horde eure Verteidigung überrollt!</str
     <string name="daily_hint_aoe_message">Magiertürme verursachen Flächenschaden. Platziere sie dort, wo sich Gegner ballen — nahe Spawnpunkten oder hinter Barrikaden — um mehrere Ziele gleichzeitig zu treffen.</string>
     <string name="daily_hint_min_range_message">Die Ballista hat eine Mindestreichweite von 3 — sie kann Gegner direkt neben sich nicht treffen. Kombiniere sie mit Nahkampftürmen (Pike, Speer), um die Lücke zu schließen.</string>
     <string name="daily_hint_immunities_message">Manche Gegner sind gegen bestimmte Angriffe immun: Rote Dämonen widerstehen Feuerbällen, Blaue Dämonen sind säureresistent. Beobachte die nächste Welle und baue verschiedene Turmtypen.</string>
+    <string name="daily_hint_editor_message">Hast du schon den Karten- und Leveleditor ausprobiert? Auf dem Desktop kannst du eigene Karten und Level erstellen und sie direkt hier spielen.</string>
+    <string name="daily_hint_community_message">Kennst du schon den Community-Tab? Dort gibt es weitere Level zum Spielen, von der Community erstellt.</string>
 
     <string name="villains_announcement_content_description">Ankündigung für kommendes Schurken-Feature</string>
     <string name="villains_announcement_coming_soon">NEU: Version 1.1 Villains</string>
