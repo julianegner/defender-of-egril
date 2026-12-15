@@ -96,21 +96,9 @@ class WasmBackgroundMusicManager : BackgroundMusicManager {
                                     BackgroundMusic.FINAL_CREDITS -> "background/Happy_Music-2018-09-18_-_Beautiful_Memories_-_David_Fesliyan.mp3"
                                 }
 
-                            // Load bytes from compose resources using Res.readBytes
-                            val resourcePath = "files/sounds/$fileName"
-                            val bytes = Res.readBytes(resourcePath)
-
-                            // Create Uint8Array and copy bytes
-                            val uint8Array = createUint8Array(bytes.size)
-                            bytes.forEachIndexed { index, byte ->
-                                setUint8ArrayValue(uint8Array, index, byte)
-                            }
-
-                            // Create blob from Uint8Array with audio/mpeg MIME type for MP3
-                            val blob = createBlob(uint8Array, "audio/mpeg")
-
-                            // Create object URL
-                            createObjectURL(blob)
+                            // Use the resource URL directly instead of copying the bytes through JS
+                            // interop, which blocked the main thread while the music was loading.
+                            Res.getUri("files/sounds/$fileName")
                         }
 
                     if (blobUrl.isEmpty()) {
