@@ -3,13 +3,15 @@
 package de.egril.defender.ui.infopage
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -84,6 +86,7 @@ private const val GITHUB_RELEASES_PAGE =
  *
  * Only shown on WASM platform when the withImpressum build flag is enabled.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun DownloadInfo(
     onNavigateToInstallation: () -> Unit = {},
@@ -92,6 +95,10 @@ fun DownloadInfo(
 ) {
     var release by remember { mutableStateOf<GithubRelease?>(null) }
     var loadError by remember { mutableStateOf(false) }
+    val downloadsRequester = remember { BringIntoViewRequester() }
+    val androidRequester = remember { BringIntoViewRequester() }
+    val snapRequester = remember { BringIntoViewRequester() }
+    val aptRequester = remember { BringIntoViewRequester() }
 
     LaunchedEffect(Unit) {
         val result = fetchLatestRelease()
@@ -105,7 +112,16 @@ fun DownloadInfo(
     // Reset link registration on each recomposition
     linkFocusManager?.resetRegistration()
 
-    SelectionContainer {
+    FloatingTableOfContentsLayout(
+        scrollState = scrollState,
+        entries =
+            listOf(
+                stringResource(Res.string.download_info_toc_downloads) to downloadsRequester,
+                stringResource(Res.string.installation_android_title) to androidRequester,
+                stringResource(Res.string.download_info_snap_title) to snapRequester,
+                stringResource(Res.string.download_info_apt_title) to aptRequester,
+            ),
+    ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             // Header
             Text(
@@ -190,7 +206,7 @@ fun DownloadInfo(
                     text = stringResource(Res.string.download_info_intro),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.padding(bottom = 16.dp),
+                    modifier = Modifier.padding(bottom = 16.dp).bringIntoViewRequester(downloadsRequester),
                 )
 
                 // Link to all releases
@@ -210,9 +226,6 @@ fun DownloadInfo(
                         linkFocusManager = linkFocusManager,
                     )
                 }
-
-                LinuxPackageManagerInstallInfo()
-                Spacer(modifier = Modifier.height(16.dp))
 
                 when {
                     // Still loading
@@ -275,7 +288,7 @@ fun DownloadInfo(
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(bottom = 8.dp),
+                    modifier = Modifier.padding(bottom = 8.dp).bringIntoViewRequester(androidRequester),
                 )
                 Text(
                     text = stringResource(Res.string.installation_android_step1),
@@ -329,6 +342,27 @@ fun DownloadInfo(
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(12.dp),
                     )
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+                PlatformSection(
+                    title = stringResource(Res.string.download_info_snap_title),
+                    requester = snapRequester,
+                ) {
+                    InstallationStep(stringResource(Res.string.installation_linux_snapstore_step))
+                    CommandText(stringResource(Res.string.installation_linux_snapstore_command))
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+                PlatformSection(
+                    title = stringResource(Res.string.download_info_apt_title),
+                    requester = aptRequester,
+                ) {
+                    InstallationStep(stringResource(Res.string.installation_linux_apt_step))
+                    InstallationSubStep(stringResource(Res.string.installation_linux_apt_setup_label))
+                    CommandText(stringResource(Res.string.installation_linux_apt_setup_command))
+                    InstallationSubStep(stringResource(Res.string.installation_linux_apt_install_label))
+                    CommandText(stringResource(Res.string.installation_linux_apt_install_command))
                 }
 
                 // Link to installation instructions

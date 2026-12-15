@@ -311,7 +311,7 @@ fun InfoPageScreen(
                 ) {
                     when (selectedTab) {
                         InfoTab.INSTALLATION -> InstallationInfo(scrollState = contentScrollState)
-                        InfoTab.HOW_TO_PLAY -> HowToPlayContent(scrollState = contentScrollState)
+                        InfoTab.HOW_TO_PLAY -> HowToPlayContent(scrollState = contentScrollState, showTableOfContents = true)
                         InfoTab.AUDIO_LICENSES -> AudioLicensesInfo(scrollState = contentScrollState)
                         InfoTab.LICENSE -> LicenseInfo(scrollState = contentScrollState)
                         InfoTab.KEYBOARD_SHORTCUTS -> KeyboardShortcutsInfo(scrollState = contentScrollState)

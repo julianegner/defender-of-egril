@@ -17,7 +17,10 @@ class LinuxInstallInfoContentTest {
             ).readText()
 
         assertTrue(installationInfo.contains("LinuxPackageManagerInstallInfo()"))
-        assertTrue(downloadInfo.contains("LinuxPackageManagerInstallInfo()"))
+        assertTrue(downloadInfo.contains("download_info_snap_title"))
+        assertTrue(downloadInfo.contains("installation_linux_snapstore_command"))
+        assertTrue(downloadInfo.contains("download_info_apt_title"))
+        assertTrue(downloadInfo.contains("installation_linux_apt_install_command"))
     }
 
     @Test

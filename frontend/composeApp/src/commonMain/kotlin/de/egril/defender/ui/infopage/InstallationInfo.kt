@@ -2,13 +2,16 @@
 
 package de.egril.defender.ui.infopage
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -23,9 +26,30 @@ import defender_of_egril.composeapp.generated.resources.*
 /**
  * Composable displaying installation instructions for all platforms
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
-    SelectionContainer {
+    val windowsRequester = remember { BringIntoViewRequester() }
+    val androidRequester = remember { BringIntoViewRequester() }
+    val iosRequester = remember { BringIntoViewRequester() }
+    val linuxRequester = remember { BringIntoViewRequester() }
+    val macosRequester = remember { BringIntoViewRequester() }
+    val webRequester = remember { BringIntoViewRequester() }
+    val steamDeckRequester = remember { BringIntoViewRequester() }
+
+    FloatingTableOfContentsLayout(
+        scrollState = scrollState,
+        entries =
+            listOf(
+                stringResource(Res.string.installation_windows_title) to windowsRequester,
+                stringResource(Res.string.installation_android_title) to androidRequester,
+                stringResource(Res.string.installation_ios_title) to iosRequester,
+                stringResource(Res.string.installation_linux_title) to linuxRequester,
+                stringResource(Res.string.installation_macos_title) to macosRequester,
+                stringResource(Res.string.installation_web_title) to webRequester,
+                stringResource(Res.string.installation_steam_deck_title) to steamDeckRequester,
+            ),
+    ) {
         ScrollableColumnWithScrollbar(
             scrollState = scrollState,
             modifier = Modifier.fillMaxWidth(),
@@ -48,6 +72,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Windows Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_windows_title),
+                    requester = windowsRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_windows_step1))
                         InstallationStep(stringResource(Res.string.installation_windows_step2))
@@ -63,6 +88,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Android Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_android_title),
+                    requester = androidRequester,
                     content = {
                         PlayStoreInfo()
                         Spacer(modifier = Modifier.height(12.dp))
@@ -88,6 +114,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // iOS Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_ios_title),
+                    requester = iosRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_ios_step1))
                         InstallationStep(stringResource(Res.string.installation_ios_step2))
@@ -99,6 +126,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Linux Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_linux_title),
+                    requester = linuxRequester,
                     content = {
                         LinuxPackageManagerInstallInfo()
                         Spacer(modifier = Modifier.height(12.dp))
@@ -117,6 +145,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // macOS Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_macos_title),
+                    requester = macosRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_macos_step1))
                         InstallationStep(stringResource(Res.string.installation_macos_step2))
@@ -130,6 +159,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Web/Browser Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_web_title),
+                    requester = webRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_web_step1))
                         InstallationStep(stringResource(Res.string.installation_web_step2))
@@ -141,6 +171,7 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 // Steam Deck Section
                 PlatformSection(
                     title = stringResource(Res.string.installation_steam_deck_title),
+                    requester = steamDeckRequester,
                     content = {
                         InstallationStep(stringResource(Res.string.installation_steam_deck_step1))
                         InstallationStep(stringResource(Res.string.installation_steam_deck_step2))
@@ -189,13 +220,15 @@ fun LinuxPackageManagerInstallInfo() {
     CommandText(stringResource(Res.string.installation_linux_apt_install_command))
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun PlatformSection(
+internal fun PlatformSection(
     title: String,
+    requester: BringIntoViewRequester,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(requester),
     ) {
         Text(
             text = title,
@@ -210,7 +243,7 @@ private fun PlatformSection(
 }
 
 @Composable
-private fun InstallationStep(text: String) {
+internal fun InstallationStep(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
@@ -220,7 +253,7 @@ private fun InstallationStep(text: String) {
 }
 
 @Composable
-private fun InstallationSubStep(text: String) {
+internal fun InstallationSubStep(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
@@ -251,7 +284,7 @@ private fun InstallationNote(text: String) {
 }
 
 @Composable
-private fun CommandText(text: String) {
+internal fun CommandText(text: String) {
     Card(
         modifier =
             Modifier

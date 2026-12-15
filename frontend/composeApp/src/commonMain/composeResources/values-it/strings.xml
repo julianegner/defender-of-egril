@@ -1374,6 +1374,7 @@
     <!-- Installation Information Screen -->
     <string name="installation_info">Info di Installazione</string>
     <string name="installation_info_title">Come installare Defender of Egril</string>
+    <string name="installation_toc_title">Indice</string>
     <string name="installation_windows_title">Windows</string>
     <string name="installation_windows_step1">1. Scarica il programma di installazione (.exe o .msi) da GitHub Releases</string>
     <string name="installation_windows_step2">2. Esegui il programma di installazione</string>
@@ -1390,7 +1391,7 @@
     <string name="installation_android_step4">4. Tocca "Installa" quando richiesto</string>
     <string name="installation_android_note">Per sicurezza, disabilita "Installa app sconosciute" dopo l\'installazione.</string>
     <string name="installation_ios_title">iOS</string>
-    <string name="installation_ios_step1">1. Installa dall\'App Store (quando disponibile)</string>
+    <string name="installation_ios_step1">1. Non disponibile sull\'App Store perché il costo per farlo è troppo alto</string>
     <string name="installation_ios_step2">2. Oppure compila dal codice sorgente usando Xcode</string>
     <string name="installation_linux_title">Linux</string>
     <string name="installation_linux_package_managers_title">Installa con Snap Store o APT</string>
@@ -2174,6 +2175,9 @@ Abbattilo in fretta prima che la sua orda travolga le vostre difese!</string>
     <string name="download_info_view_releases">Vedi tutte le versioni su GitHub</string>
     <string name="download_info_direct_download">Download diretto</string>
     <string name="download_info_sideload_title">Come installare l\'APK Android (Sideloading)</string>
+    <string name="download_info_toc_downloads">Download</string>
+    <string name="download_info_snap_title">Installazione tramite Snap Store</string>
+    <string name="download_info_apt_title">Installazione tramite APT (Debian/Ubuntu)</string>
     <string name="download_info_platform_note">L\'APK Android può essere scaricata direttamente. Per Windows, Linux e macOS, visita la pagina delle versioni su GitHub per trovare l\'ultimo programma di installazione.</string>
     <string name="download_info_loading">Caricamento dei link di download…</string>
     <string name="download_info_error">Impossibile caricare i link di download da GitHub. Visita la pagina delle versioni per trovare tutti i download.</string>

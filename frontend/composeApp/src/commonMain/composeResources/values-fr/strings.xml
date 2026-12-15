@@ -1374,6 +1374,7 @@
     <!-- Installation Information Screen -->
     <string name="installation_info">Info d\'Installation</string>
     <string name="installation_info_title">Comment installer Defender of Egril</string>
+    <string name="installation_toc_title">Sommaire</string>
     <string name="installation_windows_title">Windows</string>
     <string name="installation_windows_step1">1. Téléchargez l\'installateur (.exe ou .msi) depuis GitHub Releases</string>
     <string name="installation_windows_step2">2. Exécutez l\'installateur</string>
@@ -1390,7 +1391,7 @@
     <string name="installation_android_step4">4. Appuyez sur "Installer" lorsque demandé</string>
     <string name="installation_android_note">Pour la sécurité, désactivez "Installer des applications inconnues" après l\'installation.</string>
     <string name="installation_ios_title">iOS</string>
-    <string name="installation_ios_step1">1. Installez depuis l\'App Store (quand disponible)</string>
+    <string name="installation_ios_step1">1. Non disponible sur l\'App Store, car le coût pour cela est bien trop élevé</string>
     <string name="installation_ios_step2">2. Ou compilez depuis le code source en utilisant Xcode</string>
     <string name="installation_linux_title">Linux</string>
     <string name="installation_linux_package_managers_title">Installer avec Snap Store ou APT</string>
@@ -2173,6 +2174,9 @@ Abattez-le vite avant que sa horde ne submerge vos défenses !</string>
     <string name="download_info_view_releases">Voir toutes les versions sur GitHub</string>
     <string name="download_info_direct_download">Téléchargement direct</string>
     <string name="download_info_sideload_title">Comment installer l\'APK Android (Sideloading)</string>
+    <string name="download_info_toc_downloads">Téléchargements</string>
+    <string name="download_info_snap_title">Installation via le Snap Store</string>
+    <string name="download_info_apt_title">Installation via APT (Debian/Ubuntu)</string>
     <string name="download_info_platform_note">L\'APK Android peut être téléchargée directement. Pour Windows, Linux et macOS, visitez la page des versions GitHub pour trouver le dernier installateur.</string>
     <string name="download_info_loading">Chargement des liens de téléchargement…</string>
     <string name="download_info_error">Impossible de charger les liens de téléchargement depuis GitHub. Visitez la page des versions pour trouver tous les téléchargements.</string>
