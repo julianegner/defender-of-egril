@@ -13,91 +13,62 @@ import defender_of_egril.composeapp.generated.resources.Res
 @JsFun(
     """
     (source, direction, scale, brightness, imageUrl, textImageUrl, attackImageUrl, attackWidth) => {
-        // A native CSS cursor (cursor: url(...)) is not reliable for this app:
-        // - Compose for wasmJs renders dialogs/popups (e.g. achievement notifications, the
-        //   villains preview) on separate DOM subtrees/canvases, which don't reliably inherit a
-        //   cursor style set on document.body/documentElement.
-        // - Browsers silently fall back to the system arrow when a custom cursor bitmap would
-        //   be clipped by the viewport edge (e.g. near the right/bottom of the window).
-        // To sidestep both issues, an absolutely positioned <img> overlay is used instead: it is
-        // moved to the mouse position on every mousemove, sits above everything via a very high
-        // z-index, and the real system cursor is hidden everywhere via a forced stylesheet rule.
+        // The pointer is a native CSS cursor (cursor: url(...)), drawn by the browser, so it keeps
+        // moving while the main thread is busy (e.g. while resources load). Compose's canvas lives
+        // in a shadow root, so the cursor is set both on the canvas and on the document stylesheet.
         if (!window.__defenderPointerInit) {
             window.__defenderPointerInit = true;
             const style = document.createElement("style");
             style.id = "__defenderPointerStyle";
             document.head.appendChild(style);
-            const img = document.createElement("img");
-            img.id = "__defenderPointerImg";
-            img.alt = "";
-            img.draggable = false;
-            img.style.position = "fixed";
-            img.style.left = "0px";
-            img.style.top = "0px";
-            img.style.zIndex = "2147483647";
-            img.style.pointerEvents = "none";
-            img.style.display = "none";
-            img.style.willChange = "transform";
-            document.body.appendChild(img);
-            window.__defenderPointerHotspot = { x: 0, y: 0 };
             window.__defenderPointerActive = false;
             window.__defenderPointerVariants = null;
             window.__defenderRequestedCursor = "default";
+            window.__defenderAppliedCursor = null;
             window.__defenderPointerLastClient = null;
+            window.__defenderCursorFits = true;
             window.__defenderPointerObservedCanvases = [];
 
-            // Applies whichever variant (normal hand/gauntlet pointer, or the text I-beam
-            // pointer) matches the cursor style Compose most recently requested on the
-            // underlying canvas, updating the overlay image immediately (not waiting for the
-            // next mousemove) so size/color/variant changes are reflected right away.
-            const updatePointerVariant = () => {
+            // Picks the variant (normal hand/gauntlet, text I-beam, or attack crosshair) matching the
+            // cursor Compose most recently requested on the canvas.
+            const selectVariant = () => {
                 const variants = window.__defenderPointerVariants;
-                if (!variants) return;
-                const wantText = window.__defenderRequestedCursor === "text";
-                const wantAttack = window.__defenderRequestedCursor === "crosshair";
-                const variant =
-                    (wantAttack && variants.attack) ? variants.attack :
-                    (wantText && variants.text) ? variants.text : variants.normal;
-                if (!variant) return;
-                if (img.src !== variant.src) {
-                    img.src = variant.src;
-                }
-                img.style.width = variant.width + "px";
-                img.style.height = variant.height + "px";
-                window.__defenderPointerHotspot = variant.hotspot;
+                const requested = window.__defenderRequestedCursor;
+                return (requested === "crosshair" && variants.attack) ? variants.attack :
+                    (requested === "text" && variants.text) ? variants.text : variants.normal;
+            };
+            // Browsers silently fall back to the system arrow when the cursor image would be clipped
+            // by the viewport edge, so near the edges the requested system cursor is used instead.
+            const cursorFitsAt = (variant, x, y) =>
+                x - variant.hotspot.x >= 0 && y - variant.hotspot.y >= 0 &&
+                x - variant.hotspot.x + variant.width <= window.innerWidth &&
+                y - variant.hotspot.y + variant.height <= window.innerHeight;
+
+            const applyCursor = () => {
+                if (!window.__defenderPointerActive) return;
+                const requested = window.__defenderRequestedCursor;
+                const variant = selectVariant();
                 const last = window.__defenderPointerLastClient;
-                if (last) {
-                    img.style.transform =
-                        "translate(" + (last.x - variant.hotspot.x) + "px, " + (last.y - variant.hotspot.y) + "px)";
+                const fits = !last || cursorFitsAt(variant, last.x, last.y);
+                window.__defenderCursorFits = fits;
+                const value = fits
+                    ? "url(\"" + variant.src + "\") " + variant.hotspot.x + " " + variant.hotspot.y + ", " + requested
+                    : requested;
+                window.__defenderAppliedCursor = value;
+                style.textContent = "*, *:hover { cursor: " + value + " !important; }";
+                for (const canvas of window.__defenderPointerObservedCanvases) {
+                    canvas.style.setProperty("cursor", value, "important");
                 }
             };
-            window.__defenderUpdatePointerVariant = updatePointerVariant;
+            window.__defenderApplyCursor = applyCursor;
 
             document.addEventListener("mousemove", (event) => {
                 window.__defenderPointerLastClient = { x: event.clientX, y: event.clientY };
-                const hotspot = window.__defenderPointerHotspot;
-                img.style.transform =
-                    "translate(" + (event.clientX - hotspot.x) + "px, " + (event.clientY - hotspot.y) + "px)";
-                if (window.__defenderPointerActive) {
-                    img.style.display = "block";
+                if (!window.__defenderPointerActive) return;
+                if (cursorFitsAt(selectVariant(), event.clientX, event.clientY) !== window.__defenderCursorFits) {
+                    applyCursor();
                 }
             }, true);
-            // Hide the overlay once the mouse leaves the browser viewport entirely (relatedTarget
-            // becomes null/undefined when moving out to the OS desktop or another window), and
-            // show it again once the mouse re-enters, so it doesn't stay hanging outside the app.
-            document.addEventListener("mouseout", (event) => {
-                if (!event.relatedTarget && window.__defenderPointerActive) {
-                    img.style.display = "none";
-                }
-            }, true);
-            document.addEventListener("mouseover", (event) => {
-                if (window.__defenderPointerActive) {
-                    img.style.display = "block";
-                }
-            }, true);
-            window.addEventListener("blur", () => {
-                img.style.display = "none";
-            });
 
             // Compose maps PointerIcon.Text (used for markable/selectable text, just like on
             // desktop) to a "text" CSS cursor set directly on the underlying canvas. Compose for
@@ -107,15 +78,10 @@ import defender_of_egril.composeapp.generated.resources.Res
             // to individually via a MutationObserver on its "style" attribute.
             const captureAndHide = (canvas) => {
                 const value = canvas.style.cursor;
-                if (value && value !== "none") {
-                    if (window.__defenderRequestedCursor !== value) {
-                        window.__defenderRequestedCursor = value;
-                        updatePointerVariant();
-                    }
-                    if (window.__defenderPointerActive) {
-                        canvas.style.setProperty("cursor", "none", "important");
-                    }
-                }
+                // Ignore our own writes (url(...) cursor or the applied fallback keyword).
+                if (!value || value.startsWith("url(") || value === window.__defenderAppliedCursor) return;
+                window.__defenderRequestedCursor = value;
+                applyCursor();
             };
             const observeCanvas = (canvas) => {
                 if (window.__defenderPointerObservedCanvases.indexOf(canvas) !== -1) return;
@@ -125,11 +91,6 @@ import defender_of_egril.composeapp.generated.resources.Res
                     attributeFilter: ["style"],
                 });
                 captureAndHide(canvas);
-            };
-            window.__defenderSyncCanvasCursors = () => {
-                for (const canvas of window.__defenderPointerObservedCanvases) {
-                    captureAndHide(canvas);
-                }
             };
             // querySelectorAll does not pierce shadow DOM, and Compose's canvas lives in an open
             // shadow root, so roots are walked explicitly and watched for new canvases/roots.
@@ -162,14 +123,19 @@ import defender_of_egril.composeapp.generated.resources.Res
         }
 
         const style = document.getElementById("__defenderPointerStyle");
-        const img = document.getElementById("__defenderPointerImg");
 
         const resetCursor = () => {
+            if (window.__defenderPointerActive) {
+                // Restore the cursor Compose last requested, which our writes replaced.
+                const requested = window.__defenderRequestedCursor;
+                for (const canvas of window.__defenderPointerObservedCanvases) {
+                    canvas.style.cursor = requested;
+                }
+            }
             window.__defenderPointerActive = false;
             window.__defenderPointerVariants = null;
-            window.__defenderRequestedCursor = "default";
+            window.__defenderAppliedCursor = null;
             style.textContent = "";
-            img.style.display = "none";
         };
         if (source === "SYSTEM" || !imageUrl) {
             resetCursor();
@@ -224,9 +190,10 @@ import defender_of_egril.composeapp.generated.resources.Res
 
         const buildVariant = (image, baseWidth, hotspotSourceX, hotspotSourceY, attack = false) =>
             new Promise((resolve) => {
-                const cursorWidth = attack
+                // Browsers ignore CSS cursor images wider than 128px.
+                const cursorWidth = Math.min(128, attack
                     ? baseWidth
-                    : Math.min(baseWidth, Math.max(16, Math.round(baseWidth * scale)));
+                    : Math.min(baseWidth, Math.max(16, Math.round(baseWidth * scale))));
                 const cursorHeight = Math.max(16, Math.round(image.height * cursorWidth / image.width));
                 const cursorCanvas = document.createElement("canvas");
                 cursorCanvas.width = cursorWidth;
@@ -279,12 +246,7 @@ import defender_of_egril.composeapp.generated.resources.Res
                 if (window.__defenderPointerRevision !== revision) return;
                 window.__defenderPointerVariants = { normal: normalVariant, text: textVariant, attack: attackVariant };
                 window.__defenderPointerActive = true;
-                window.__defenderSyncCanvasCursors();
-                img.style.display = "block";
-                window.__defenderUpdatePointerVariant();
-                // Hide the real system cursor everywhere (including inside dialogs/popups) so
-                // only the overlay image is visible.
-                style.textContent = "*, *:hover { cursor: none !important; }";
+                window.__defenderApplyCursor();
             });
         });
     }
