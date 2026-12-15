@@ -13,7 +13,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -24,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import com.hyperether.resources.stringResource
 import de.egril.defender.ui.ScrollableColumnWithScrollbar
 import defender_of_egril.composeapp.generated.resources.*
-import kotlinx.coroutines.launch
 
 /**
  * Composable displaying installation instructions for all platforms
@@ -32,7 +30,6 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
-    val scope = rememberCoroutineScope()
     val windowsRequester = remember { BringIntoViewRequester() }
     val androidRequester = remember { BringIntoViewRequester() }
     val iosRequester = remember { BringIntoViewRequester() }
@@ -41,7 +38,19 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
     val webRequester = remember { BringIntoViewRequester() }
     val steamDeckRequester = remember { BringIntoViewRequester() }
 
-    SelectionContainer {
+    FloatingTableOfContentsLayout(
+        scrollState = scrollState,
+        entries =
+            listOf(
+                stringResource(Res.string.installation_windows_title) to windowsRequester,
+                stringResource(Res.string.installation_android_title) to androidRequester,
+                stringResource(Res.string.installation_ios_title) to iosRequester,
+                stringResource(Res.string.installation_linux_title) to linuxRequester,
+                stringResource(Res.string.installation_macos_title) to macosRequester,
+                stringResource(Res.string.installation_web_title) to webRequester,
+                stringResource(Res.string.installation_steam_deck_title) to steamDeckRequester,
+            ),
+    ) {
         ScrollableColumnWithScrollbar(
             scrollState = scrollState,
             modifier = Modifier.fillMaxWidth(),
@@ -53,21 +62,6 @@ fun InstallationInfo(scrollState: ScrollState = rememberScrollState()) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                 color = MaterialTheme.colorScheme.onBackground,
-            )
-
-            // Table of contents with links to each platform section
-            InstallationTableOfContents(
-                entries =
-                    listOf(
-                        stringResource(Res.string.installation_windows_title) to windowsRequester,
-                        stringResource(Res.string.installation_android_title) to androidRequester,
-                        stringResource(Res.string.installation_ios_title) to iosRequester,
-                        stringResource(Res.string.installation_linux_title) to linuxRequester,
-                        stringResource(Res.string.installation_macos_title) to macosRequester,
-                        stringResource(Res.string.installation_web_title) to webRequester,
-                        stringResource(Res.string.installation_steam_deck_title) to steamDeckRequester,
-                    ),
-                onEntryClick = { requester -> scope.launch { requester.bringIntoView() } },
             )
 
             // Scrollable content
@@ -227,39 +221,9 @@ fun LinuxPackageManagerInstallInfo() {
     CommandText(stringResource(Res.string.installation_linux_apt_install_command))
 }
 
-@Composable
-private fun InstallationTableOfContents(
-    entries: List<Pair<String, BringIntoViewRequester>>,
-    onEntryClick: (BringIntoViewRequester) -> Unit,
-) {
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-    ) {
-        Text(
-            text = stringResource(Res.string.installation_toc_title),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.padding(bottom = 4.dp),
-        )
-        entries.forEach { (title, requester) ->
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-                textDecoration = TextDecoration.Underline,
-                modifier =
-                    Modifier
-                        .padding(start = 16.dp, bottom = 2.dp)
-                        .clickable { onEntryClick(requester) },
-            )
-        }
-    }
-}
-
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun PlatformSection(
+internal fun PlatformSection(
     title: String,
     requester: BringIntoViewRequester,
     content: @Composable ColumnScope.() -> Unit,
@@ -280,7 +244,7 @@ private fun PlatformSection(
 }
 
 @Composable
-private fun InstallationStep(text: String) {
+internal fun InstallationStep(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
@@ -290,7 +254,7 @@ private fun InstallationStep(text: String) {
 }
 
 @Composable
-private fun InstallationSubStep(text: String) {
+internal fun InstallationSubStep(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
@@ -321,7 +285,7 @@ private fun InstallationNote(text: String) {
 }
 
 @Composable
-private fun CommandText(text: String) {
+internal fun CommandText(text: String) {
     Card(
         modifier =
             Modifier

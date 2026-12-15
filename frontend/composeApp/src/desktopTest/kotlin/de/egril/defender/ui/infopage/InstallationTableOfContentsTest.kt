@@ -15,16 +15,19 @@ class InstallationTableOfContentsTest {
         )
 
     @Test
-    fun installationInfoRendersTableOfContentsLinkedToSections() {
+    fun installationInfoUsesFloatingTableOfContents() {
         val installationInfo =
             File(
                 "src/commonMain/kotlin/de/egril/defender/ui/infopage/InstallationInfo.kt",
             ).readText()
+        val floatingToc =
+            File(
+                "src/commonMain/kotlin/de/egril/defender/ui/infopage/FloatingTableOfContents.kt",
+            ).readText()
 
-        assertTrue(installationInfo.contains("InstallationTableOfContents("))
-        assertTrue(installationInfo.contains("Res.string.installation_toc_title"))
-        assertTrue(installationInfo.contains("bringIntoViewRequester(requester)"))
-        assertTrue(installationInfo.contains("requester.bringIntoView()"))
+        assertTrue(installationInfo.contains("FloatingTableOfContentsLayout("))
+        assertTrue(floatingToc.contains("Res.string.installation_toc_title"))
+        assertTrue(floatingToc.contains("requester.bringIntoView()"))
     }
 
     @Test

@@ -1394,7 +1394,7 @@
     <string name="installation_android_step4">4. Tap "Install" when prompted</string>
     <string name="installation_android_note">For security, disable "Install unknown apps" after installation.</string>
     <string name="installation_ios_title">iOS</string>
-    <string name="installation_ios_step1">1. Install from App Store (when available)</string>
+    <string name="installation_ios_step1">1. Not available in the App Store because the cost for it is far too high</string>
     <string name="installation_ios_step2">2. Or build from source using Xcode</string>
     <string name="installation_linux_title">Linux</string>
     <string name="installation_linux_package_managers_title">Install with Snap Store or APT</string>
@@ -2180,6 +2180,9 @@ Bring him down fast before his host overwhelms your defenses!</string>
     <string name="download_info_view_releases">View all releases on GitHub</string>
     <string name="download_info_direct_download">Direct download</string>
     <string name="download_info_sideload_title">How to Install the Android APK (Sideloading)</string>
+    <string name="download_info_toc_downloads">Downloads</string>
+    <string name="download_info_snap_title">Install via Snap Store</string>
+    <string name="download_info_apt_title">Install via APT (Debian/Ubuntu)</string>
     <string name="download_info_platform_note">The Android APK can be downloaded directly. For Windows, Linux, and macOS, visit the GitHub releases page to find the latest installer.</string>
     <string name="download_info_loading">Loading download links…</string>
     <string name="download_info_error">Could not load download links from GitHub. Visit the releases page to find all downloads.</string>
