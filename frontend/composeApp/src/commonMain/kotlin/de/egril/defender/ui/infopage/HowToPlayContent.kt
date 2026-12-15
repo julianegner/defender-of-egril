@@ -180,7 +180,10 @@ fun HowToPlayContent(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun HowToPlaySectionTitle(text: String, requester: BringIntoViewRequester) {
+private fun HowToPlaySectionTitle(
+    text: String,
+    requester: BringIntoViewRequester,
+) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleLarge,
