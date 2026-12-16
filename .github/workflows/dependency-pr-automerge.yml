@@ -66,8 +66,8 @@ jobs:
           fi
 
           if [[ "$draft" == "true" ]]; then
-            echo "PR #$PR_NUMBER is still a draft. It will be merged when it is marked ready for review."
-            exit 0
+            echo "PR #$PR_NUMBER is a draft. Marking it ready for review."
+            gh pr ready "$PR_NUMBER" --repo "$REPO"
           fi
 
           # Wait until the other checks on the head commit have finished (up to 2 hours), so a
