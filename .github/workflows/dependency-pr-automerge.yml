@@ -1,13 +1,13 @@
 name: Auto-merge dependency update PRs
 
-# Copilot leaves Monthly Dependency Check PRs as drafts, so there is no reliable "agent finished"
-# event. This workflow polls: a PR counts as finished once its head commit has been unchanged for
-# QUIET_MINUTES. It runs the regular tests on that commit (they skip these PRs on push), then
-# squash-merges if everything passed. A commit status marks each head SHA as handled, so it runs once.
+# Copilot leaves Monthly Dependency Check PRs as drafts, so there is no "agent finished" event.
+# Each push to such a PR starts a run that waits until the head commit has been unchanged for
+# QUIET_MINUTES. A newer push cancels the waiting run, so only the run for the latest commit
+# continues. It then runs the regular tests on that commit (they skip these PRs on push) and
+# squash-merges if everything passed. A commit status marks each head SHA as handled.
 on:
-  schedule:
-    - cron: "*/10 * * * *"
-  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: write
@@ -17,8 +17,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: dependency-automerge
-  cancel-in-progress: false
+  group: dependency-automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 env:
   QUIET_MINUTES: "15"
@@ -27,6 +27,7 @@ env:
 jobs:
   prepare:
     name: Find finished dependency PR
+    if: startsWith(github.event.pull_request.head.ref, 'copilot/')
     runs-on: ubuntu-latest
     outputs:
       eligible: ${{ steps.check.outputs.eligible }}
@@ -35,16 +36,17 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
     steps:
       - id: check
-        name: Select the first finished Monthly Dependency Check PR
+        name: Wait for the quiet period and check the dependency PR
         run: |
           set -euo pipefail
 
           eligible=false
-          for pr_number in $(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" \
-              --jq '.[] | select(.head.ref | startswith("copilot/")) | .number'); do
+          for pr_number in "$PR_NUMBER"; do
             pr_json=$(gh api "repos/$REPO/pulls/$pr_number")
+            [[ "$(jq -r '.head.ref' <<<"$pr_json")" == copilot/* ]] || continue
             head_sha=$(jq -r '.head.sha' <<<"$pr_json")
             body=$(jq -r '.body // ""' <<<"$pr_json")
 
@@ -73,10 +75,19 @@ jobs:
               continue
             fi
 
-            # Agent still pushing?
-            age_minutes=$(( ( $(date +%s) - $(date -d "$pushed_at" +%s) ) / 60 ))
-            if (( age_minutes < QUIET_MINUTES )); then
-              echo "PR #$pr_number: last commit ${age_minutes} min ago, waiting."
+            # Wait until the last real commit has been quiet for QUIET_MINUTES. A newer push cancels
+            # this run (concurrency), so the wait only has to cover the latest commit.
+            quiet_until=$(( $(date -d "$pushed_at" +%s) + QUIET_MINUTES * 60 ))
+            now=$(date +%s)
+            if (( quiet_until > now )); then
+              echo "PR #$pr_number: waiting $(( (quiet_until - now) / 60 )) min for quiet period."
+              sleep $(( quiet_until - now ))
+            fi
+
+            # Recheck: if the head moved during the wait, a newer run takes over
+            current_sha=$(gh api "repos/$REPO/pulls/$pr_number" --jq '.head.sha')
+            if [[ "$current_sha" != "$head_sha" ]]; then
+              echo "PR #$pr_number changed during the wait, leaving it to the newer run."
               continue
             fi
 
