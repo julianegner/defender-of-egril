@@ -13,6 +13,10 @@ on:
         description: "Set by the dependency auto-merge workflow"
         type: boolean
         default: false
+      head_sha:
+        description: "Commit to test when called by the dependency auto-merge workflow (empty = event commit)"
+        type: string
+        default: ""
   workflow_dispatch:  # Allow manual triggering
 
 permissions:
@@ -25,6 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.head_sha }}
           persist-credentials: false
       - name: Set up JDK 24
         uses: actions/setup-java@v6
@@ -42,6 +47,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.head_sha }}
           persist-credentials: false
       - name: Set up JDK 24
         uses: actions/setup-java@v6
@@ -59,6 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.head_sha }}
           persist-credentials: false
       - name: Set up JDK 24
         uses: actions/setup-java@v6
@@ -76,6 +83,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.head_sha }}
           persist-credentials: false
       - name: Set up JDK 24
         uses: actions/setup-java@v6
