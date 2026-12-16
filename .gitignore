@@ -82,3 +82,5 @@ megalinter-reports/
 mega-linter.log
 
 ktlint
+
+.github/github_access_token.txt
