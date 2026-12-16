@@ -38,7 +38,13 @@ jobs:
           author=$(jq -r '.user.login' <<<"$pr_json")
           head_ref=$(jq -r '.head.ref' <<<"$pr_json")
           draft=$(jq -r '.draft' <<<"$pr_json")
+          state=$(jq -r '.state' <<<"$pr_json")
           body=$(jq -r '.body // ""' <<<"$pr_json")
+
+          if [[ "$state" != "open" ]]; then
+            echo "PR #$PR_NUMBER is $state. Nothing to merge."
+            exit 0
+          fi
 
           if [[ "$author" != "Copilot" && "$author" != copilot-swe-agent* ]] || [[ "$head_ref" != copilot/* ]]; then
             echo "PR #$PR_NUMBER is not a Copilot agent PR (author=$author, head=$head_ref). Skipping."
@@ -63,6 +69,18 @@ jobs:
             echo "PR #$PR_NUMBER is still a draft. It will be merged when it is marked ready for review."
             exit 0
           fi
+
+          # Wait until the other checks on the head commit have finished (up to 2 hours), so a
+          # run triggered by an early workflow_run event does not give up on still-running jobs
+          for _ in $(seq 1 120); do
+            pending=$(gh api --paginate "repos/$REPO/commits/$HEAD_SHA/check-runs?per_page=100" \
+              --jq '.check_runs[] | select(.name != "auto-merge" and .status != "completed") | .name')
+            if [[ -z "$pending" ]]; then
+              break
+            fi
+            echo "Waiting for checks: $(echo "$pending" | tr '\n' ' ')"
+            sleep 60
+          done
 
           # Every check on the head commit (except this job) must be completed and passing
           checks=$(gh api --paginate "repos/$REPO/commits/$HEAD_SHA/check-runs?per_page=100" \
