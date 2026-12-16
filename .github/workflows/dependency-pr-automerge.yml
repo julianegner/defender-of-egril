@@ -53,13 +53,13 @@ jobs:
 
           # Only merge PRs that resolve a "Monthly Dependency Check" issue
           is_dependency_pr=false
-          for issue_number in $(grep -oE '(#|/issues/)[0-9]+' <<<"$body" | grep -oE '[0-9]+' | sort -u); do
+          while read -r issue_number; do
             title=$(gh api "repos/$REPO/issues/$issue_number" --jq '.title' 2>/dev/null || true)
             if [[ "$title" == "Monthly Dependency Check"* ]]; then
               is_dependency_pr=true
               break
             fi
-          done
+          done < <(grep -oE '(#|/issues/)[0-9]+' <<<"$body" | grep -oE '[0-9]+' | sort -u)
           if [[ "$is_dependency_pr" != true ]]; then
             echo "PR #$PR_NUMBER does not reference a Monthly Dependency Check issue. Skipping."
             exit 0
