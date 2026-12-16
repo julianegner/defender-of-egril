@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  issues: read
+  issues: write
   statuses: write
   actions: read
 
