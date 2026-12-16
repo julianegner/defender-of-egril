@@ -43,7 +43,7 @@ jobs:
 
           eligible=false
           for pr_number in $(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" \
-              --jq '.[] | select((.user.login == "Copilot" or (.user.login | startswith("copilot-swe-agent"))) and (.head.ref | startswith("copilot/"))) | .number'); do
+              --jq '.[] | select(.head.ref | startswith("copilot/")) | .number'); do
             pr_json=$(gh api "repos/$REPO/pulls/$pr_number")
             head_sha=$(jq -r '.head.sha' <<<"$pr_json")
             body=$(jq -r '.body // ""' <<<"$pr_json")
