@@ -144,6 +144,7 @@ jobs:
           PYEOF
 
       - name: Create monthly dependency check issue
+        id: create
         uses: actions/github-script@v9
         with:
           script: |
@@ -165,15 +166,14 @@ jobs:
               '- [ ] Review and upgrade GitHub Actions versions used in workflows (e.g. `actions/checkout`, `actions/setup-java`, `gradle/actions/setup-gradle`, etc.)',
               '- [ ] Check for any security advisories on current dependencies',
               '',
-              '### After upgrading',
+              '### Automation',
               '',
-              'Run the **"run basic tests"** GitHub Actions workflow to verify that all tests still pass:',
-              '1. Go to [Actions → run basic tests](../../actions/workflows/basic_tests.yml)',
-              '2. Click **Run workflow** to trigger it manually',
+              '- GitHub Copilot coding agent is assigned to this issue automatically and opens a pull request with the upgrades.',
+              '- When the **run basic tests** workflow passes on that pull request, it is merged automatically (see `dependency-pr-automerge.yml`).',
               '',
               '### If tests fail',
               '',
-              '- Investigate the failing test(s) and fix any compatibility issues introduced by the upgraded dependency.',
+              '- The pull request is not merged. Investigate the failing test(s) and fix any compatibility issues introduced by the upgraded dependency.',
               '- If a fix is not feasible, revert the problematic dependency to the latest known-good version and document the reason in a comment on this issue.',
             ].join('\n');
 
@@ -183,15 +183,40 @@ jobs:
               title: title,
               body: body
             });
+            core.setOutput('number', String(issue.data.number));
+            console.log(`Created ${issue.data.html_url}`);
 
-            // Try to assign to Copilot; log a warning if not possible
-            try {
-              await github.rest.issues.addAssignees({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: issue.data.number,
-                assignees: ['copilot']
-              });
-            } catch (e) {
-              console.log(`Note: could not assign to copilot (${e.message}). Issue was still created: ${issue.data.html_url}`);
-            }
+      - name: Assign issue to GitHub Copilot coding agent
+        env:
+          # The assignment API does not accept GITHUB_TOKEN; a user token is required
+          GH_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
+          ISSUE_NUMBER: ${{ steps.create.outputs.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::Repository secret COPILOT_ASSIGN_TOKEN is not set. Create a fine-grained token with metadata (read) and actions, contents, issues and pull requests (read and write) permissions."
+            exit 1
+          fi
+
+          owner="${REPO%%/*}"
+          name="${REPO##*/}"
+          issue_id=$(gh api "repos/$REPO/issues/$ISSUE_NUMBER" --jq '.node_id')
+          repo_json=$(gh api graphql \
+            -H 'GraphQL-Features: coding_agent_model_selection' \
+            -f query="query(\$owner: String!, \$name: String!) { repository(owner: \$owner, name: \$name) { id suggestedActors(capabilities: [CAN_BE_ASSIGNED], first: 100) { nodes { login __typename ... on Bot { id } } } } }" \
+            -f owner="$owner" -f name="$name")
+          repo_id=$(jq -r '.data.repository.id' <<<"$repo_json")
+          bot_id=$(jq -r '.data.repository.suggestedActors.nodes[] | select(.login == "copilot-swe-agent") | .id' <<<"$repo_json")
+          if [ -z "$bot_id" ]; then
+            echo "::error::GitHub Copilot coding agent is not enabled for $REPO."
+            exit 1
+          fi
+
+          gh api graphql \
+            -H 'GraphQL-Features: coding_agent_model_selection' \
+            -f query="mutation(\$assignableId: ID!, \$repoId: ID!) { replaceActorsForAssignable(input: { assignableId: \$assignableId, actorIds: [\"$bot_id\"], agentAssignment: { targetRepositoryId: \$repoId, baseRef: \"main\" } }) { assignable { ... on Issue { number } } } }" \
+            -f assignableId="$issue_id" \
+            -f repoId="$repo_id" \
+            --jq '.data.replaceActorsForAssignable.assignable.number'
+          echo "Assigned issue #$ISSUE_NUMBER to GitHub Copilot."

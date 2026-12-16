@@ -8,8 +8,19 @@ on:
     branches:
       - main
   pull_request:
+    types: [opened, synchronize, reopened]
     branches:
       - main
+  workflow_call:
+    inputs:
+      dependency_pr:
+        description: "Set by the dependency auto-merge workflow"
+        type: boolean
+        default: false
+      head_sha:
+        description: "Commit to lint when called by the dependency auto-merge workflow (empty = event commit)"
+        type: string
+        default: ""
   workflow_dispatch:
 
 permissions:
@@ -26,6 +37,7 @@ concurrency:
 jobs:
   megalinter:
     name: MegaLinter
+    if: inputs.dependency_pr || github.event_name != 'pull_request' || !startsWith(github.head_ref, 'copilot/monthly-dependency-check')
     runs-on: ubuntu-latest
 
     permissions:
@@ -38,6 +50,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.head_sha }}
           # Full history so MegaLinter can compare against the target branch
           fetch-depth: 0
 
