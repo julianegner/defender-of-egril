@@ -11,6 +11,12 @@ on:
     types: [opened, synchronize, reopened]
     branches:
       - main
+  workflow_call:
+    inputs:
+      dependency_pr:
+        description: "Set by the dependency auto-merge workflow"
+        type: boolean
+        default: false
   workflow_dispatch:
 
 permissions:
@@ -27,6 +33,7 @@ concurrency:
 jobs:
   megalinter:
     name: MegaLinter
+    if: inputs.dependency_pr || github.event_name != 'pull_request' || !startsWith(github.head_ref, 'copilot/monthly-dependency-check')
     runs-on: ubuntu-latest
 
     permissions:

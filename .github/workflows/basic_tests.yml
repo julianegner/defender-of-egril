@@ -7,6 +7,12 @@ on:
     types: [opened, synchronize, reopened]
     branches:
       - main
+  workflow_call:
+    inputs:
+      dependency_pr:
+        description: "Set by the dependency auto-merge workflow"
+        type: boolean
+        default: false
   workflow_dispatch:  # Allow manual triggering
 
 permissions:
@@ -14,6 +20,7 @@ permissions:
 
 jobs:
   run_tests_jvm_linux:
+    if: inputs.dependency_pr || github.event_name != 'pull_request' || !startsWith(github.head_ref, 'copilot/monthly-dependency-check')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -30,6 +37,7 @@ jobs:
         run: ./gradlew :composeApp:desktopTest
 
   run_tests_android:
+    if: inputs.dependency_pr || github.event_name != 'pull_request' || !startsWith(github.head_ref, 'copilot/monthly-dependency-check')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -46,6 +54,7 @@ jobs:
         run: ./gradlew :composeApp:testProductionDebugUnitTest
 
   run_tests_wasmjs:
+    if: inputs.dependency_pr || github.event_name != 'pull_request' || !startsWith(github.head_ref, 'copilot/monthly-dependency-check')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -62,6 +71,7 @@ jobs:
         run: ./gradlew :composeApp:wasmJsBrowserTest
 
   run_tests_backend:
+    if: inputs.dependency_pr || github.event_name != 'pull_request' || !startsWith(github.head_ref, 'copilot/monthly-dependency-check')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

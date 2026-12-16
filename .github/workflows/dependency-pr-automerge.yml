@@ -1,9 +1,8 @@
 name: Auto-merge dependency update PRs
 
+# Runs once, when a Monthly Dependency Check PR is marked ready for review. It reuses the
+# regular test workflows (which skip these PRs on push), and squash-merges only if all passed.
 on:
-  workflow_run:
-    workflows: ["run basic tests", "File Length Check", "MegaLinter"]
-    types: [completed]
   pull_request:
     types: [ready_for_review]
 
@@ -11,26 +10,27 @@ permissions:
   contents: write
   pull-requests: write
   issues: read
+  statuses: write
   actions: read
 
 concurrency:
-  group: dependency-automerge-${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  group: dependency-automerge-${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
-  automerge:
-    name: auto-merge
-    if: >-
-      github.event_name == 'pull_request' ||
-      github.event.workflow_run.pull_requests[0].number != null
+  prepare:
+    name: Check dependency PR
     runs-on: ubuntu-latest
+    outputs:
+      eligible: ${{ steps.check.outputs.eligible }}
+      head_sha: ${{ steps.check.outputs.head_sha }}
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       REPO: ${{ github.repository }}
-      PR_NUMBER: ${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number }}
-      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
     steps:
-      - name: Merge Copilot dependency PR when basic tests pass
+      - id: check
+        name: Decide whether this PR is a Monthly Dependency Check PR
         run: |
           set -euo pipefail
 
@@ -41,60 +41,65 @@ jobs:
           state=$(jq -r '.state' <<<"$pr_json")
           body=$(jq -r '.body // ""' <<<"$pr_json")
 
+          eligible=false
           if [[ "$state" != "open" ]]; then
             echo "PR #$PR_NUMBER is $state. Nothing to merge."
-            exit 0
+          elif [[ "$draft" == "true" ]]; then
+            echo "PR #$PR_NUMBER is still a draft."
+          elif [[ "$author" != "Copilot" && "$author" != copilot-swe-agent* ]] || [[ "$head_ref" != copilot/* ]]; then
+            echo "PR #$PR_NUMBER is not a Copilot agent PR (author=$author, head=$head_ref)."
+          else
+            # Only merge PRs that resolve a "Monthly Dependency Check" issue
+            while read -r issue_number; do
+              title=$(gh api "repos/$REPO/issues/$issue_number" --jq '.title' 2>/dev/null || true)
+              if [[ "$title" == "Monthly Dependency Check"* ]]; then
+                eligible=true
+                break
+              fi
+            done < <(grep -oE '(#|/issues/)[0-9]+' <<<"$body" | grep -oE '[0-9]+' | sort -u)
           fi
 
-          if [[ "$author" != "Copilot" && "$author" != copilot-swe-agent* ]] || [[ "$head_ref" != copilot/* ]]; then
-            echo "PR #$PR_NUMBER is not a Copilot agent PR (author=$author, head=$head_ref). Skipping."
-            exit 0
-          fi
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$(jq -r '.head.sha' <<<"$pr_json")" >> "$GITHUB_OUTPUT"
+          echo "PR #$PR_NUMBER eligible for auto-merge: $eligible"
 
-          # Only merge PRs that resolve a "Monthly Dependency Check" issue
-          is_dependency_pr=false
-          while read -r issue_number; do
-            title=$(gh api "repos/$REPO/issues/$issue_number" --jq '.title' 2>/dev/null || true)
-            if [[ "$title" == "Monthly Dependency Check"* ]]; then
-              is_dependency_pr=true
-              break
-            fi
-          done < <(grep -oE '(#|/issues/)[0-9]+' <<<"$body" | grep -oE '[0-9]+' | sort -u)
-          if [[ "$is_dependency_pr" != true ]]; then
-            echo "PR #$PR_NUMBER does not reference a Monthly Dependency Check issue. Skipping."
-            exit 0
-          fi
+  basic-tests:
+    name: Basic tests
+    needs: prepare
+    if: needs.prepare.outputs.eligible == 'true'
+    uses: ./.github/workflows/basic_tests.yml
+    with:
+      dependency_pr: true
 
-          if [[ "$draft" == "true" ]]; then
-            echo "PR #$PR_NUMBER is a draft. Marking it ready for review."
-            gh pr ready "$PR_NUMBER" --repo "$REPO"
-          fi
+  file-length:
+    name: File length
+    needs: prepare
+    if: needs.prepare.outputs.eligible == 'true'
+    uses: ./.github/workflows/file-length-check.yml
+    with:
+      dependency_pr: true
 
-          # Wait until the other checks on the head commit have finished (up to 2 hours), so a
-          # run triggered by an early workflow_run event does not give up on still-running jobs
-          for _ in $(seq 1 120); do
-            pending=$(gh api --paginate "repos/$REPO/commits/$HEAD_SHA/check-runs?per_page=100" \
-              --jq '.check_runs[] | select(.name != "auto-merge" and .status != "completed") | .name')
-            if [[ -z "$pending" ]]; then
-              break
-            fi
-            echo "Waiting for checks: $(echo "$pending" | tr '\n' ' ')"
-            sleep 60
-          done
+  megalinter:
+    name: MegaLinter
+    needs: prepare
+    if: needs.prepare.outputs.eligible == 'true'
+    uses: ./.github/workflows/mega-linter.yml
+    with:
+      dependency_pr: true
 
-          # Every check on the head commit (except this job) must be completed and passing
-          checks=$(gh api --paginate "repos/$REPO/commits/$HEAD_SHA/check-runs?per_page=100" \
-            --jq '.check_runs[] | select(.name != "auto-merge") | "\(.status)\t\(.conclusion // "none")\t\(.name)"')
-          if [[ -z "$checks" ]]; then
-            echo "No checks found for $HEAD_SHA. Not merging PR #$PR_NUMBER."
-            exit 0
-          fi
-          not_passed=$(awk -F'\t' '!($1 == "completed" && ($2 == "success" || $2 == "skipped" || $2 == "neutral"))' <<<"$checks")
-          if [[ -n "$not_passed" ]]; then
-            echo "Not all checks have passed for $HEAD_SHA. Not merging PR #$PR_NUMBER:"
-            echo "$not_passed"
-            exit 0
-          fi
-
-          gh pr merge "$PR_NUMBER" --repo "$REPO" --squash --delete-branch
+  merge:
+    name: auto-merge
+    needs: [prepare, basic-tests, file-length, megalinter]
+    if: needs.prepare.outputs.eligible == 'true'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
+    steps:
+      - name: Squash-merge the dependency PR
+        run: |
+          set -euo pipefail
+          gh pr merge "$PR_NUMBER" --repo "$REPO" --squash --delete-branch --match-head-commit "$HEAD_SHA"
           echo "Merged PR #$PR_NUMBER."
