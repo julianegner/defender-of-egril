@@ -1,12 +1,7 @@
 package de.egril.defender.ui
 
-import androidx.compose.runtime.mutableStateOf
-import de.egril.defender.audio.GlobalSoundManager
-import de.egril.defender.audio.SoundEvent
 import de.egril.defender.config.LogConfig
 import de.egril.defender.editor.EditorJsonSerializer
-import de.egril.defender.editor.EditorLevel
-import de.egril.defender.editor.InitialDefender
 import de.egril.defender.editor.clearCommunityCache
 import de.egril.defender.editor.getCommunityLevel
 import de.egril.defender.editor.getCommunityMap
@@ -14,29 +9,8 @@ import de.egril.defender.editor.getLevel
 import de.egril.defender.editor.getMap
 import de.egril.defender.editor.saveCommunityLevel
 import de.egril.defender.editor.saveCommunityMap
-import de.egril.defender.game.GameEngine
-import de.egril.defender.game.LevelData
-import de.egril.defender.game.isProtectedByObsidianProtector
-import de.egril.defender.game.isProtectedByRuneGlyphWard
-import de.egril.defender.game.runeGlyphWardArmor
 import de.egril.defender.model.*
-import de.egril.defender.ui.animations.SKY_IS_FALLING_DURATION_MS
-import de.egril.defender.ui.infopage.NewVersionInfo
-import de.egril.defender.ui.infopage.checkForNewerVersions
-import de.egril.defender.ui.settings.AppSettings
-import de.egril.defender.utils.DeepLink
-import de.egril.defender.utils.checkCurrentDeepLink
-import de.egril.defender.utils.isPlatformWasm
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import kotlin.math.absoluteValue
 
 fun GameViewModel.downloadCommunityContent() {
     viewModelScope.launch {

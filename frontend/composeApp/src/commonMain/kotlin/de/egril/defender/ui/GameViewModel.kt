@@ -1,10 +1,7 @@
 package de.egril.defender.ui
 
 import androidx.compose.runtime.mutableStateOf
-import de.egril.defender.audio.GlobalSoundManager
-import de.egril.defender.audio.SoundEvent
 import de.egril.defender.config.LogConfig
-import de.egril.defender.editor.EditorJsonSerializer
 import de.egril.defender.editor.EditorLevel
 import de.egril.defender.editor.InitialDefender
 import de.egril.defender.editor.convertToGameLevel
@@ -19,13 +16,8 @@ import de.egril.defender.editor.isLevelUnlocked
 import de.egril.defender.editor.reloadLevel
 import de.egril.defender.game.GameEngine
 import de.egril.defender.game.LevelData
-import de.egril.defender.game.isProtectedByObsidianProtector
-import de.egril.defender.game.isProtectedByRuneGlyphWard
-import de.egril.defender.game.runeGlyphWardArmor
 import de.egril.defender.model.*
-import de.egril.defender.ui.animations.SKY_IS_FALLING_DURATION_MS
 import de.egril.defender.ui.infopage.NewVersionInfo
-import de.egril.defender.ui.infopage.checkForNewerVersions
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.utils.DeepLink
 import de.egril.defender.utils.checkCurrentDeepLink
