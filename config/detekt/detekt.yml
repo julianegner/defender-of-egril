@@ -1,0 +1,21 @@
+# Detekt configuration limited to rules that find unused code.
+# Style and complexity rules are intentionally disabled; they are not part of this check.
+build:
+  maxIssues: 0
+
+config:
+  validation: true
+  warningsAsErrors: false
+
+style:
+  active: true
+  UnusedImports:
+    active: true
+  UnusedPrivateClass:
+    active: true
+  UnusedPrivateMember:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  UnusedParameter:
+    active: true
