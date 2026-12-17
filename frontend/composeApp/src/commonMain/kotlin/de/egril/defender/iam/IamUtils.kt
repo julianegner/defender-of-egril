@@ -47,6 +47,7 @@ internal fun parseJwtClaims(token: String): JwtUserClaims {
         JwtUserClaims.empty
     }
 }
+
 /**
  * Builds an authenticated [IamState] from a JWT [accessToken], parsing all available user
  * claims (username, email, first/last name).

@@ -44,7 +44,7 @@ jobs:
           set -euo pipefail
 
           eligible=false
-          for pr_number in "$PR_NUMBER"; do
+          for pr_number in $PR_NUMBER; do
             pr_json=$(gh api "repos/$REPO/pulls/$pr_number")
             [[ "$(jq -r '.head.ref' <<<"$pr_json")" == copilot/* ]] || continue
             head_sha=$(jq -r '.head.sha' <<<"$pr_json")

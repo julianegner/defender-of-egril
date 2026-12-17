@@ -109,7 +109,7 @@ fun MapSelectionCard(
                         .height(100.dp)
                         .padding(4.dp),
             ) {
-            // Use HexagonMinimap with a direct map reference
+                // Use HexagonMinimap with a direct map reference
                 HexagonMinimapFromEditorMap(
                     map = map,
                     modifier = Modifier.fillMaxSize(),

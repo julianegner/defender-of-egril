@@ -305,4 +305,3 @@ fun EditorStorage.isLevelUnlocked(
 
     return fulfilledCount >= requiredCount
 }
-
