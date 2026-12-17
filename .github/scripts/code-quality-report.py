@@ -20,6 +20,7 @@ QODANA_UNUSED_RULES = {
 }
 QODANA_IMPORT_RULE = "KotlinUnusedImport"
 DETEKT_RULE_PREFIX = "detekt.style.Unused"
+MAX_BODY_CHARS = 60000
 SOURCE_PREFIXES = ("frontend/composeApp/src/commonMain/kotlin/", "commonMain/kotlin/")
 
 
@@ -123,8 +124,17 @@ def main():
             lines.append(f"- [ ] `{short_path(uri)}:{line}` ({r['ruleId'].replace(DETEKT_RULE_PREFIX, 'Unused')}): {r.get('message', {}).get('text', '')}")
         lines.append("")
 
+    # GitHub limits issue bodies to 65536 characters; keep well below that.
+    body = "\n".join(lines) + "\n"
+    if len(body) > MAX_BODY_CHARS:
+        cut = body.rfind("\n", 0, MAX_BODY_CHARS)
+        body = body[:cut] + (
+            "\n\n> The list was truncated to fit the GitHub issue size limit. "
+            "All findings are listed under Security → Code scanning (categories `detekt` and `qodana`)."
+            "\n"
+        )
     with open(args.out, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write(body)
 
     print(f"Total unused-code findings: {total}")
     output_file = os.environ.get("GITHUB_OUTPUT")

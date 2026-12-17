@@ -78,18 +78,27 @@ jobs:
       - name: Run Qodana
         uses: JetBrains/qodana-action@v2026.3
 
+      # Keep only unused-code rules so code scanning and the issue show the same, actionable list
+      - name: Filter Qodana results to unused-code rules
+        if: always()
+        run: |
+          results="$RUNNER_TEMP/qodana/results"
+          [ -f "$results/qodana.sarif.json" ] || { echo "::warning::No Qodana SARIF produced"; exit 0; }
+          jq '.runs[].results |= map(select(.ruleId as $r | ["UnusedSymbol", "UnusedVariable", "UnusedReceiverParameter", "VariableNeverRead", "AssignedValueIsNeverRead", "KotlinUnusedImport"] | index($r) != null))' \
+            "$results/qodana.sarif.json" > "$results/unused.sarif.json"
+
       - name: Upload Qodana SARIF to code scanning
         if: always()
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: ${{ runner.temp }}/qodana/results/qodana.sarif.json
+          sarif_file: ${{ runner.temp }}/qodana/results/unused.sarif.json
           category: qodana
         continue-on-error: true
 
       - name: Summarize Qodana findings
         if: always()
         run: |
-          count=$(jq '[.runs[].results[]] | length' "$RUNNER_TEMP/qodana/results/qodana.sarif.json" 2>/dev/null || echo "n/a")
+          count=$(jq '[.runs[].results[]] | length' "$RUNNER_TEMP/qodana/results/unused.sarif.json" 2>/dev/null || echo "n/a")
           {
             echo "### Qodana (unused declarations)"
             echo "Findings: $count"
@@ -139,7 +148,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           detekt_sarif=$(find reports/detekt -name detekt.sarif -print -quit || true)
-          qodana_sarif=reports/qodana/qodana.sarif.json
+          qodana_sarif=reports/qodana/unused.sarif.json
           python3 .github/scripts/code-quality-report.py \
             --qodana "$qodana_sarif" \
             --detekt "$detekt_sarif" \
