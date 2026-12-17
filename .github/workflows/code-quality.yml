@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  security-events: write
 
 concurrency:
   group: code-quality-${{ github.ref }}
@@ -37,6 +38,24 @@ jobs:
       - name: Run Detekt
         run: ./gradlew detekt --no-daemon
 
+      - name: Upload Detekt SARIF to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: build/reports/detekt/detekt.sarif
+          category: detekt
+        continue-on-error: true
+
+      - name: Summarize Detekt findings
+        if: always()
+        run: |
+          count=$(jq '[.runs[].results[]] | length' build/reports/detekt/detekt.sarif 2>/dev/null || echo "n/a")
+          {
+            echo "### Detekt (unused code)"
+            echo "Findings: $count"
+            echo "Details: Security tab -> Code scanning (category: detekt)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload Detekt reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -59,6 +78,24 @@ jobs:
       - name: Run Qodana
         uses: JetBrains/qodana-action@v2026.3
 
+      - name: Upload Qodana SARIF to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: ${{ runner.temp }}/qodana/results/qodana.sarif.json
+          category: qodana
+        continue-on-error: true
+
+      - name: Summarize Qodana findings
+        if: always()
+        run: |
+          count=$(jq '[.runs[].results[]] | length' "$RUNNER_TEMP/qodana/results/qodana.sarif.json" 2>/dev/null || echo "n/a")
+          {
+            echo "### Qodana (unused declarations)"
+            echo "Findings: $count"
+            echo "Details: Security tab -> Code scanning (category: qodana)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload Qodana results
         if: always()
         uses: actions/upload-artifact@v7
@@ -66,3 +103,93 @@ jobs:
           name: qodana-results
           path: ${{ runner.temp }}/qodana/results
           if-no-files-found: warn
+
+  report:
+    name: Create unused-code issue
+    needs: [detekt, qodana]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download Detekt reports
+        uses: actions/download-artifact@v8
+        with:
+          name: detekt-reports
+          path: reports/detekt
+        continue-on-error: true
+
+      - name: Download Qodana results
+        uses: actions/download-artifact@v8
+        with:
+          name: qodana-results
+          path: reports/qodana
+        continue-on-error: true
+
+      - name: Build issue body
+        id: build
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          detekt_sarif=$(find reports/detekt -name detekt.sarif -print -quit || true)
+          qodana_sarif=reports/qodana/qodana.sarif.json
+          python3 .github/scripts/code-quality-report.py \
+            --qodana "$qodana_sarif" \
+            --detekt "$detekt_sarif" \
+            --run-url "$RUN_URL" \
+            --out "$RUNNER_TEMP/issue-body.md"
+
+      - name: Create unused-code issue
+        if: steps.build.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          title="Unused code scan – $(date -u +%Y-%m-%d)"
+          url=$(gh issue create --repo "$REPO" --title "$title" --body-file "$RUNNER_TEMP/issue-body.md")
+          echo "Created $url"
+          echo "ISSUE_URL=$url" >> "$GITHUB_ENV"
+
+      - name: Assign issue to GitHub Copilot coding agent
+        if: steps.build.outputs.count != '0'
+        env:
+          # The assignment API does not accept GITHUB_TOKEN; a user token is required (same as monthly-dependency-check.yml)
+          GH_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::Repository secret COPILOT_ASSIGN_TOKEN is not set. Create a fine-grained token with metadata (read) and actions, contents, issues and pull requests (read and write) permissions."
+            exit 1
+          fi
+
+          number="${ISSUE_URL##*/}"
+          owner="${REPO%%/*}"
+          name="${REPO##*/}"
+          issue_id=$(gh api "repos/$REPO/issues/$number" --jq '.node_id')
+          repo_json=$(gh api graphql \
+            -H 'GraphQL-Features: coding_agent_model_selection' \
+            -f query="query(\$owner: String!, \$name: String!) { repository(owner: \$owner, name: \$name) { id suggestedActors(capabilities: [CAN_BE_ASSIGNED], first: 100) { nodes { login __typename ... on Bot { id } } } } }" \
+            -f owner="$owner" -f name="$name")
+          repo_id=$(jq -r '.data.repository.id' <<<"$repo_json")
+          bot_id=$(jq -r '.data.repository.suggestedActors.nodes[] | select(.login == "copilot-swe-agent") | .id' <<<"$repo_json")
+          if [ -z "$bot_id" ]; then
+            echo "::error::GitHub Copilot coding agent is not enabled for $REPO."
+            exit 1
+          fi
+
+          gh api graphql \
+            -H 'GraphQL-Features: coding_agent_model_selection' \
+            -f query="mutation(\$assignableId: ID!, \$repoId: ID!) { replaceActorsForAssignable(input: { assignableId: \$assignableId, actorIds: [\"$bot_id\"], agentAssignment: { targetRepositoryId: \$repoId, baseRef: \"main\" } }) { assignable { ... on Issue { number } } } }" \
+            -f assignableId="$issue_id" \
+            -f repoId="$repo_id" \
+            --jq '.data.replaceActorsForAssignable.assignable.number'
+          echo "Assigned $ISSUE_URL to GitHub Copilot."
