@@ -1,7 +1,5 @@
 package de.egril.defender.editor
 
-import de.egril.defender.model.Position
-
 /**
  * A point on the world map used for curved paths.
  * Coordinates are in permille (0-1000) of the world map dimensions.
@@ -14,30 +12,6 @@ data class WorldMapPoint(
      * Convert to normalized coordinates (0.0-1.0)
      */
     fun toNormalized(): Pair<Float, Float> = (x / 1000f) to (y / 1000f)
-
-    companion object {
-        /**
-         * Create from normalized coordinates (0.0-1.0)
-         */
-        fun fromNormalized(
-            x: Float,
-            y: Float,
-        ): WorldMapPoint =
-            WorldMapPoint(
-                (x * 1000).toInt().coerceIn(0, 1000),
-                (y * 1000).toInt().coerceIn(0, 1000),
-            )
-
-        /**
-         * Create from Position
-         */
-        fun fromPosition(position: Position): WorldMapPoint = WorldMapPoint(position.x, position.y)
-    }
-
-    /**
-     * Convert to Position
-     */
-    fun toPosition(): Position = Position(x, y)
 }
 
 /**
@@ -120,29 +94,6 @@ data class WorldMapData(
     val paths: List<WorldMapPathData> = emptyList(),
 ) {
     /**
-     * Get all locations that have at least one playable level.
-     */
-    fun getVisibleLocations(
-        levels: List<EditorLevel>,
-        maps: List<EditorMap>,
-        storage: EditorStorage,
-    ): List<WorldMapLocationData> =
-        locations.filter { location ->
-            location.levelIds.any { levelId ->
-                storage.isLevelReadyToPlay(levelId)
-            }
-        }
-
-    /**
-     * Get all paths that connect locations based on level prerequisites.
-     * Paths are visible even if source/destination locations are hidden.
-     */
-    fun getValidPaths(levels: List<EditorLevel>): List<WorldMapPathData> =
-        paths.filter { path ->
-            path.isValidConnection(locations, levels)
-        }
-
-    /**
      * Find a location by its ID.
      */
     fun findLocation(id: String): WorldMapLocationData? = locations.find { it.id == id }
@@ -151,11 +102,6 @@ data class WorldMapData(
      * Find the location containing a specific level.
      */
     fun findLocationByLevelId(levelId: String): WorldMapLocationData? = locations.find { levelId in it.levelIds }
-
-    /**
-     * Get all paths connected to a location (either as source or destination).
-     */
-    fun getPathsForLocation(locationId: String): List<WorldMapPathData> = paths.filter { it.fromLocationId == locationId || it.toLocationId == locationId }
 
     /**
      * Check if a location has any level whose prerequisites are not fulfilled by other levels at that location.

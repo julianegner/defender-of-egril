@@ -1,19 +1,6 @@
 package de.egril.defender.save
 
-import de.egril.defender.model.*
-
 internal object SaveMetadataJsonCodec {
-    internal fun serializeSaveGameMetadata(metadata: SaveGameMetadata): String =
-        """{
-  "id": "${metadata.id}",
-  "timestamp": ${metadata.timestamp},
-  "levelId": ${metadata.levelId},
-  "levelName": "${metadata.levelName}",
-  "turnNumber": ${metadata.turnNumber},
-  "towerCount": ${metadata.towerCount},
-  "enemyCount": ${metadata.enemyCount}
-}"""
-
     /**
      * Extract comment value from JSON, handling escaped characters properly
      */

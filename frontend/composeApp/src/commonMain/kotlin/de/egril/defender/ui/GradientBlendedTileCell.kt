@@ -137,10 +137,6 @@ private fun GradientBlendedTileBackground(
     getNeighborTilePainter: (Position, TileType) -> Painter?,
 ) {
     Canvas(modifier = Modifier.fillMaxSize()) {
-        val hexSizePx = hexSize.toPx()
-        val centerX = size.width / 2f
-        val centerY = size.height / 2f
-
         // Step 1: Draw the main tile first (full opacity)
         drawIntoCanvas { canvas ->
             with(painter) {
@@ -178,34 +174,6 @@ private fun GradientBlendedTileBackground(
         }
     }
 }
-
-/**
- * Calculate the angle (in radians) from the current hex to the neighbor hex.
- */
-private fun getEdgeAngle(
-    dx: Int,
-    dy: Int,
-    isOddRow: Boolean,
-): Float =
-    when {
-        // East
-        dx == 1 && dy == 0 -> 0f
-        // North-East
-        (dx == 0 && dy == -1 && !isOddRow) || (dx == 1 && dy == -1 && isOddRow) ->
-            -kotlin.math.PI.toFloat() / 3f
-        // North-West
-        (dx == -1 && dy == -1 && !isOddRow) || (dx == 0 && dy == -1 && isOddRow) ->
-            -2f * kotlin.math.PI.toFloat() / 3f
-        // West
-        dx == -1 && dy == 0 -> kotlin.math.PI.toFloat()
-        // South-West
-        (dx == -1 && dy == 1 && !isOddRow) || (dx == 0 && dy == 1 && isOddRow) ->
-            2f * kotlin.math.PI.toFloat() / 3f
-        // South-East
-        (dx == 0 && dy == 1 && !isOddRow) || (dx == 1 && dy == 1 && isOddRow) ->
-            kotlin.math.PI.toFloat() / 3f
-        else -> 0f
-    }
 
 /**
  * Determines if a tile type should have smooth transitions with neighbors.

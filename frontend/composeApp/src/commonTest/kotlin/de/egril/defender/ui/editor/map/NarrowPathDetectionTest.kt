@@ -88,9 +88,4 @@ class NarrowPathDetectionTest {
     fun emptyMapHasNoNarrowPaths() {
         assertFalse(mapOf(5, 5, emptyMap()).findNarrowPathPositions().any())
     }
-
-    private fun parse(key: String): Position {
-        val (x, y) = key.split(",").map { it.toInt() }
-        return Position(x, y)
-    }
 }

@@ -5,7 +5,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -15,8 +14,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hyperether.resources.stringResource
 import de.egril.defender.editor.EditorMap
-import de.egril.defender.model.Level
-import de.egril.defender.model.Position
 import de.egril.defender.ui.hexagon.HexagonMinimapFromEditorMap
 import de.egril.defender.ui.icon.CheckmarkIcon
 import de.egril.defender.ui.icon.CrossIcon
@@ -112,22 +109,7 @@ fun MapSelectionCard(
                         .height(100.dp)
                         .padding(4.dp),
             ) {
-                // Create a dummy level for the minimap (we only need it for the grid dimensions)
-                val dummyLevel =
-                    remember(map.id) {
-                        Level(
-                            id = 0,
-                            name = map.name,
-                            gridWidth = map.width,
-                            gridHeight = map.height,
-                            startPositions = emptyList(),
-                            targetPositions = listOf(Position(0, 0)),
-                            pathCells = emptySet(),
-                            attackerWaves = emptyList(),
-                        )
-                    }
-
-                // Use HexagonMinimap with a direct map reference
+            // Use HexagonMinimap with a direct map reference
                 HexagonMinimapFromEditorMap(
                     map = map,
                     modifier = Modifier.fillMaxSize(),

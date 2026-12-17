@@ -1,7 +1,6 @@
 package de.egril.defender.ui.editor.map
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,7 +28,7 @@ import defender_of_egril.composeapp.generated.resources.*
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ColumnScope.RiverPropertiesSection(
+fun RiverPropertiesSection(
     selectedRiverFlow: RiverFlow,
     onRiverFlowChange: (RiverFlow) -> Unit,
     selectedRiverSpeed: Int,

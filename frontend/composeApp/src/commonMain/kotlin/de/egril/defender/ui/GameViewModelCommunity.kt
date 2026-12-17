@@ -1,15 +1,11 @@
 package de.egril.defender.ui
 
 import de.egril.defender.config.LogConfig
-import de.egril.defender.editor.EditorJsonSerializer
 import de.egril.defender.editor.clearCommunityCache
 import de.egril.defender.editor.getCommunityLevel
-import de.egril.defender.editor.getCommunityMap
-import de.egril.defender.editor.getLevel
 import de.egril.defender.editor.getMap
 import de.egril.defender.editor.saveCommunityLevel
 import de.egril.defender.editor.saveCommunityMap
-import de.egril.defender.model.*
 import kotlinx.coroutines.launch
 
 fun GameViewModel.downloadCommunityContent() {
@@ -198,91 +194,4 @@ fun GameViewModel.downloadCommunityMapOnDemand(
             onComplete(false)
         }
     }
-}
-
-/**
- * Uploads a user level to the community backend.
- * If the level's map is a user map that has not yet been uploaded to the community,
- * the map is uploaded first so that other players can download it together with the level.
- * @param levelId The ID of the level to upload
- * @param token Bearer token for authentication
- * @return true on success, false on failure
- */
-suspend fun uploadCommunityLevel(
-    levelId: String,
-    token: String,
-): Boolean {
-    val level =
-        de.egril.defender.editor.EditorStorage
-            .getLevel(levelId) ?: return false
-    val username = de.egril.defender.iam.IamService.state.value.username ?: ""
-
-    // Auto-upload the associated map if it is a user map not yet in the community
-    val map =
-        de.egril.defender.editor.EditorStorage
-            .getMap(level.mapId)
-    if (map != null && !map.isOfficial && !map.isCommunity) {
-        val communityMap =
-            de.egril.defender.editor.EditorStorage
-                .getCommunityMap(level.mapId)
-        if (communityMap == null) {
-            // Map not yet uploaded – upload it now
-            val mapJson =
-                de.egril.defender.editor.EditorJsonSerializer
-                    .serializeMap(map)
-            val mapSuccess =
-                de.egril.defender.save.BackendCommunityService
-                    .uploadCommunityFile("MAP", level.mapId, mapJson, token)
-            if (mapSuccess) {
-                de.egril.defender.editor.EditorStorage
-                    .saveCommunityMap(map, username)
-            }
-            // Proceed with the level upload even if the map upload failed; callers
-            // can inspect the level-upload result and show an appropriate message.
-        }
-    }
-
-    val json =
-        de.egril.defender.editor.EditorJsonSerializer
-            .serializeLevel(level)
-    val success =
-        de.egril.defender.save.BackendCommunityService
-            .uploadCommunityFile("LEVEL", levelId, json, token, level.communityDescription)
-    if (success) {
-        // Store the uploaded version locally in the community directory so we can detect changes
-        de.egril.defender.editor.EditorStorage.saveCommunityLevel(
-            level.copy(
-                isCommunity = true,
-                communityAuthorUsername = username,
-            ),
-        )
-    }
-    return success
-}
-
-/**
- * Uploads a user map to the community backend.
- * @param mapId The ID of the map to upload
- * @param token Bearer token for authentication
- * @return true on success, false on failure
- */
-suspend fun uploadCommunityMap(
-    mapId: String,
-    token: String,
-): Boolean {
-    val map =
-        de.egril.defender.editor.EditorStorage
-            .getMap(mapId) ?: return false
-    val json =
-        de.egril.defender.editor.EditorJsonSerializer
-            .serializeMap(map)
-    val success =
-        de.egril.defender.save.BackendCommunityService
-            .uploadCommunityFile("MAP", mapId, json, token)
-    if (success) {
-        val username = de.egril.defender.iam.IamService.state.value.username ?: ""
-        de.egril.defender.editor.EditorStorage
-            .saveCommunityMap(map, username)
-    }
-    return success
 }

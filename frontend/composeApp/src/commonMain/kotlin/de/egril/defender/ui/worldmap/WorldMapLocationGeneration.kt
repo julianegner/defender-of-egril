@@ -34,7 +34,7 @@ internal fun generateWorldMapLocationsAndRoads(worldLevels: List<WorldLevel>): P
             emptyList<WorldMapLocation>() to emptyList()
         } else if (worldMapData.locations.isNotEmpty()) {
             // Use locations from worldmap.json
-            generateFromWorldMapData(worldMapData, regularWorldLevels, editorLevels, allMaps)
+            generateFromWorldMapData(worldMapData, editorLevels)
         } else {
             // Fall back to auto-generation
             generateAutoLocationsAndRoads(regularWorldLevels, editorLevels, allMaps)
@@ -80,9 +80,7 @@ internal fun createSandboxWorldMapLocation(worldLevels: List<WorldLevel>): World
  */
 private fun generateFromWorldMapData(
     worldMapData: WorldMapData,
-    worldLevels: List<WorldLevel>,
     editorLevels: Map<String, de.egril.defender.editor.EditorLevel>,
-    allMaps: List<de.egril.defender.editor.EditorMap>,
 ): Pair<List<WorldMapLocation>, List<WorldMapRoad>> {
     val locations = mutableListOf<WorldMapLocation>()
     val locationById = mutableMapOf<String, WorldMapLocation>()

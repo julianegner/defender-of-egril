@@ -196,9 +196,3 @@ fun rememberMapImageState(mapId: String?): MapImageState {
 
     return if (useLevelMapImage && mapId != null) MapImageState(painter, isLoading) else MapImageState(null, false)
 }
-
-/**
- * Composable that loads a map image painter for the given mapId.
- */
-@Composable
-fun rememberMapImagePainter(mapId: String?): Painter? = rememberMapImageState(mapId).painter

@@ -68,11 +68,6 @@ data class LevelCardPosition(
 private const val KEYBOARD_SCROLL_AMOUNT = 200
 
 /**
- * Padding for scrollbar spacing to prevent overlap
- */
-private const val SCROLLBAR_PADDING = 12
-
-/**
  * Extra padding around tree map content to ensure all items are reachable
  * Increased from 200 to 400 to ensure full scroll range accessibility
  */
@@ -325,8 +320,6 @@ fun LevelSequenceContent() {
             }
 
             // Show scroll hint if content is scrollable
-            val showScrollHint = horizontalScrollState.maxValue > 0 || verticalScrollState.maxValue > 0
-
             Box(
                 modifier =
                     Modifier

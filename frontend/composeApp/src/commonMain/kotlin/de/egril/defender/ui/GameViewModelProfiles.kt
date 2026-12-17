@@ -119,16 +119,6 @@ fun GameViewModel.renameCurrentPlayer(newName: String): Boolean {
 }
 
 /**
- * Refresh the list of all player profiles
- */
-fun GameViewModel.refreshPlayerProfiles() {
-    _allPlayers.value =
-        de.egril.defender.save.PlayerProfileStorage
-            .getAllProfiles()
-            .profiles
-}
-
-/**
  * Refresh the current player profile (e.g., after earning an achievement)
  */
 internal fun GameViewModel.refreshCurrentPlayer() {
@@ -348,6 +338,6 @@ internal fun de.egril.defender.model.GameMessageType.autoDismissesInDemoMode(): 
 /**
  * Get the local hour (0-23) from timestamp
  */
-private fun GameViewModel.getLocalHour(timestamp: Long): Int =
+private fun getLocalHour(timestamp: Long): Int =
     de.egril.defender.utils
         .getLocalHour(timestamp)

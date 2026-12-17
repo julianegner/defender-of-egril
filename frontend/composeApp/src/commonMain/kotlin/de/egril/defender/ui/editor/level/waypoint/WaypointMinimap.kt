@@ -200,7 +200,6 @@ fun WaypointMinimap(
                         val mapScale = minOf(scaleX, scaleY)
 
                         // Calculate actual hex dimensions after scaling
-                        val hexSize = baseHexSize * mapScale
                         val hexWidth = baseHexWidth * mapScale
                         val hexHeight = baseHexHeight * mapScale
                         val verticalSpacing = baseVerticalSpacing * mapScale

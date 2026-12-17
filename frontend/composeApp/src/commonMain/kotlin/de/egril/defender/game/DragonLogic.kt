@@ -3,8 +3,6 @@ package de.egril.defender.game
 import de.egril.defender.config.LogConfig
 import de.egril.defender.model.Attacker
 import de.egril.defender.model.AttackerType
-import de.egril.defender.model.DefenderType
-import de.egril.defender.model.DigOutcome
 import de.egril.defender.model.DragonLevelChangeEffect
 import de.egril.defender.model.GameState
 import de.egril.defender.model.getHexNeighbors
@@ -35,15 +33,6 @@ class DragonLogic(
         state.attackers.filter { it.type.isDragon }.forEach { dragon ->
             dragon.onDragonLevelChanged = wrappedCallback
         }
-    }
-
-    fun spawnDragonCheat(): Boolean {
-        val mine = state.defenders.find { it.type == DefenderType.DWARVEN_MINE }
-        if (mine != null) {
-            mineOperations.performMineDigWithOutcome(DigOutcome.DRAGON)
-            return true
-        }
-        return false
     }
 
     fun processDragonGreed(dragon: Attacker) {

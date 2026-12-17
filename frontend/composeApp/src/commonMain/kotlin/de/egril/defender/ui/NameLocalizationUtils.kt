@@ -65,21 +65,6 @@ fun EditorLevel.getLocalizedTitle(locale: AppLocale = currentLanguage.value): St
     }
 
 /**
- * Get the localized subtitle for a level.
- * Falls back to the direct subtitle if subtitleKey is null or not found in resources.
- */
-fun EditorLevel.getLocalizedSubtitle(locale: AppLocale = currentLanguage.value): String =
-    if (subtitleKey != null) {
-        try {
-            LocalizedStrings.get(subtitleKey, locale)
-        } catch (e: Exception) {
-            subtitle // Fallback to direct subtitle if key not found
-        }
-    } else {
-        subtitle
-    }
-
-/**
  * Get the localized name for a world map location.
  * Falls back to the direct name if nameKey is null or not found in resources.
  */

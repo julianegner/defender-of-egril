@@ -1,7 +1,6 @@
 package de.egril.defender.ui.gameplay
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -54,7 +53,7 @@ private fun turnButtonLabelFontSize(headerTextSize: HeaderTextSize) =
     }
 
 @Composable
-fun ColumnScope.TurnButton(
+fun TurnButton(
     isPlayerTurn: Boolean,
     modifier: Modifier,
     onPrimaryAction: () -> Unit = {},
@@ -187,13 +186,6 @@ fun GameControlsPanel(
                 stringResource(Res.string.your_turn_message)
             } else {
                 stringResource(Res.string.initial_building_phase)
-            }
-        val primaryButtonText =
-            when {
-                !isPlayerTurn -> stringResource(Res.string.start_battle)
-                autoAttackManaOnly -> stringResource(Res.string.generate_mana_and_end_turn)
-                autoAttackAvailable -> stringResource(Res.string.auto_attack_button)
-                else -> stringResource(Res.string.end_turn_button)
             }
         // Larger expanded button (shown when nothing is selected) uses the combined label
         val primaryButtonExpandedText =

@@ -463,7 +463,6 @@ class GameViewModel {
         }
 
         // Load community levels from community directory (skip any already present as user levels)
-        val userLevelIds = userSequence.sequence.toSet()
         // Pre-populate community maps cache from disk before processing community levels.
         // This ensures isLevelReadyToPlay → getMap() finds community maps in the cache rather than
         // relying on a lazy per-map disk read that can be disrupted by a concurrent clearCommunityCache()

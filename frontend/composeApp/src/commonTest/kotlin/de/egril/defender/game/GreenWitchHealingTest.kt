@@ -35,7 +35,6 @@ class GreenWitchHealingTest {
     fun testGreenWitchHealsAdjacentEnemy() {
         val level = createTestLevel()
         val state = GameState(level)
-        val engine = GameEngine(state)
 
         // Create a green witch at position (3, 3)
         val greenWitch =

@@ -3,7 +3,6 @@
 package de.egril.defender.save
 
 import org.khronos.webgl.Uint8Array
-import org.khronos.webgl.get
 import org.khronos.webgl.set
 import org.w3c.files.Blob
 

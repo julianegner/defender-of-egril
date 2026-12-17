@@ -85,12 +85,6 @@ fun PlayStoreInfo(linkFocusManager: LinkFocusManager? = null) {
     }
 }
 
-@Deprecated("Use PlayStoreInfo instead")
-@Composable
-fun PlayStorePrereleaseInfo(linkFocusManager: LinkFocusManager? = null) {
-    PlayStoreInfo(linkFocusManager = linkFocusManager)
-}
-
 /**
  * A link that can be focused with Tab and activated with Enter.
  * Shows an "[Enter] to follow link" shortcut chip when focused.

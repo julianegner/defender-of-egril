@@ -1,7 +1,6 @@
 package de.egril.defender.save
 
 import de.egril.defender.config.LogConfig
-import de.egril.defender.model.*
 import de.egril.defender.save.SaveJsonFormat.PROGRAM_NAME
 import de.egril.defender.save.SavedEntityJsonParser.parseSavedBarricade
 import de.egril.defender.save.SavedEntityJsonParser.parseSavedDefender

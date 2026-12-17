@@ -66,16 +66,6 @@ internal object QueryOps {
             }
         }
 
-    fun getRaftAt(
-        state: GameState,
-        position: Position,
-    ): Raft? =
-        with(state) {
-            rafts.find { raft ->
-                raft.isActive && raft.currentPosition.value == position
-            }
-        }
-
     fun effectiveRange(
         state: GameState,
         defender: Defender,

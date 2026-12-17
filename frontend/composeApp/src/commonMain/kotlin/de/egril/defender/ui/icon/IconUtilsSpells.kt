@@ -27,8 +27,6 @@ import dev.vicart.compose.material.symbols.MaterialSymbol
 import dev.vicart.compose.material.symbols.MaterialSymbols
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
 
 /**
  * Displays an Attack Area spell icon: 3 purple target circles — 1 on top centered, 2 below

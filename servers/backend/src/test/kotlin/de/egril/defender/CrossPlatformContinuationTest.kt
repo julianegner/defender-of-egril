@@ -111,10 +111,6 @@ class CrossPlatformContinuationTest {
         }
 
         private fun jsonString(value: String): String = Json.encodeToString(JsonPrimitive(value))
-
-        private fun assertEmptyJsonArray(body: String) {
-            assertEquals(0, Json.parseToJsonElement(body).jsonArray.size, "Expected an empty JSON array")
-        }
     }
 
     private fun withRealDatabase(block: suspend ApplicationTestBuilder.() -> Unit) =

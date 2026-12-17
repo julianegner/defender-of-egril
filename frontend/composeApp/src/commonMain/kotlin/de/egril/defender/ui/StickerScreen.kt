@@ -22,7 +22,6 @@ import de.egril.defender.model.DefenderType
 import de.egril.defender.model.isRealVillain
 import de.egril.defender.ui.common.ScrollableTabRowWithHints
 import de.egril.defender.ui.feedback.FeedbackButton
-import de.egril.defender.ui.icon.defender.*
 import de.egril.defender.ui.icon.enemy.*
 import de.egril.defender.ui.settings.SettingsButton
 import de.egril.defender.utils.isPlatformMobile

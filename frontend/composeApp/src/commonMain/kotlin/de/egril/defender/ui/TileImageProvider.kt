@@ -50,11 +50,4 @@ object TileImageProvider {
             TileType.TARGET -> null // No tile image yet
         }
     }
-
-    /**
-     * Clears the cache (no longer needed with normal drawables)
-     */
-    fun clearCache() {
-        // No-op: normal drawables are managed by Compose Resources
-    }
 }

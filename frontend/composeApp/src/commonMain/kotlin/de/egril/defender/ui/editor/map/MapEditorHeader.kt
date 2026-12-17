@@ -689,66 +689,6 @@ internal fun MapEditorUndoRedoRow(
 }
 
 @Composable
-private fun CompactToggleChip(
-    label: String,
-    active: Boolean,
-    onClick: () -> Unit,
-) {
-    AssistChip(
-        onClick = onClick,
-        label = { Text(label, fontSize = 11.sp) },
-        colors =
-            AssistChipDefaults.assistChipColors(
-                containerColor =
-                    if (active) {
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
-                    } else {
-                        MaterialTheme.colorScheme.surfaceVariant
-                    },
-                labelColor =
-                    if (active) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-            ),
-    )
-}
-
-@Composable
-internal fun OverlayToggleButton(
-    label: String,
-    isActive: Boolean,
-    onClick: () -> Unit,
-    icon: (@Composable () -> Unit)? = null,
-) {
-    Button(
-        onClick = onClick,
-        colors =
-            ButtonDefaults.buttonColors(
-                containerColor =
-                    if (isActive) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.surfaceVariant
-                    },
-                contentColor =
-                    if (isActive) {
-                        MaterialTheme.colorScheme.onPrimary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-            ),
-    ) {
-        if (icon != null) {
-            icon()
-        } else {
-            Text(label)
-        }
-    }
-}
-
-@Composable
 fun ZoomControls(
     map: EditorMap,
     zoomLevel: Float,

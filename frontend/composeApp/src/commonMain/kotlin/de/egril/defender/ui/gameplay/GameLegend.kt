@@ -244,9 +244,6 @@ fun LegendItemHex(
     }
 }
 
-// Extension function to calculate color luminance
-private fun Color.luminance(): Float = (0.299f * red + 0.587f * green + 0.114f * blue)
-
 private fun Attacker.isSilasOrMirror(): Boolean = type == AttackerType.SILAS_THE_MASKMASTER || type == AttackerType.SILAS_MIRROR_IMAGE
 
 private fun mixedSilasOrderKey(
@@ -591,49 +588,6 @@ fun PlannedEnemyItem(
                     )
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun EnemyItem(attacker: Attacker) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = GamePlayColors.EnemyCardBackground),
-    ) {
-        Column(modifier = Modifier.padding(8.dp)) {
-            val locale = com.hyperether.resources.currentLanguage.value
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    attacker.type.getLocalizedName(locale),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                )
-                Text(
-                    "ID: ${attacker.id}",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-
-            Text(
-                "${stringResource(Res.string.hp_short)}: ${attacker.currentHealth.value}/${attacker.maxHealth}",
-                style = MaterialTheme.typography.bodySmall,
-            )
-
-            Text(
-                "${stringResource(Res.string.reward)}: ${attacker.type.reward} coins",
-                style = MaterialTheme.typography.bodySmall,
-                color = GamePlayColors.Warning,
-            )
-
-            Text(
-                "${stringResource(Res.string.position_label)}: (${attacker.position.value.x}, ${attacker.position.value.y})",
-                style = MaterialTheme.typography.bodySmall,
-                color = Color.Gray,
-            )
         }
     }
 }

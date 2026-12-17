@@ -19,7 +19,7 @@ import de.egril.defender.ui.icon.TrapIcon
 import de.egril.defender.ui.settings.AppSettings
 
 @Composable
-internal fun BoxScope.TileStatusOverlays(
+internal fun TileStatusOverlays(
     gameState: GameState,
     position: Position,
     isInCoolingArea: Boolean,

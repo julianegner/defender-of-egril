@@ -251,7 +251,7 @@ private data class DemoPlacementTargets(
     val towerBases: List<Position>,
 )
 
-private fun GameViewModel.getDemoPlacementTargets(state: GameState): DemoPlacementTargets {
+private fun getDemoPlacementTargets(state: GameState): DemoPlacementTargets {
     val occupiedPositions = state.defenders.map { it.position.value }.toSet()
     val barricadePositions = state.barricades.map { it.position }.toSet()
     val freeBuildAreas = state.level.buildAreas.filter { it !in occupiedPositions && it !in barricadePositions }

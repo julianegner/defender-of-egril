@@ -65,7 +65,6 @@ class KeybindFocusManager {
     private var _registrationIndex = 0
 
     val size: Int get() = _requesters.size
-    val currentIndex: Int get() = _currentIndex
 
     /**
      * Called before composition starts to reset the registration counter.
@@ -568,25 +567,6 @@ private fun ShortcutSection(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         content()
     }
-}
-
-@Composable
-private fun ShortcutRow(
-    key: String,
-    description: String,
-) {
-    ShortcutRow(
-        keyContent = {
-            Text(
-                text = key,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.widthIn(min = 100.dp),
-            )
-        },
-        description = description,
-    )
 }
 
 @Composable

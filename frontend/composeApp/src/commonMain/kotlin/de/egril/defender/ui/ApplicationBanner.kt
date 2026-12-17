@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.egril.defender.model.DefenderType
 import de.egril.defender.ui.a11y.FontSizeUnscaled
-import de.egril.defender.ui.icon.defender.*
 import de.egril.defender.ui.icon.enemy.*
 import de.egril.defender.utils.isPlatformMobile
 import defender_of_egril.composeapp.generated.resources.Res

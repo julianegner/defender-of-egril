@@ -142,10 +142,6 @@ enum class AttackerType(
     // Dive ability: unit can submerge below the water surface for a turn, becoming invisible and
     // unattackable. True = dive is available; false = no dive ability.
     val canDive: Boolean = false,
-    // How many enemy turns the dive lasts before the unit re-surfaces.
-    val diveDurationTurns: Int = 1,
-    // Dive cooldown: minimum number of enemy turns between consecutive dives.
-    val diveCooldown: Int = 5,
     // Spawn point compatibility: determines which type of spawn point this unit may use.
     // canSpawnOnLand = true: unit can enter from a land spawn point (default for most enemies).
     // canSpawnOnWater = true: unit can enter from a water spawn point (river/sea entry).
@@ -647,8 +643,6 @@ enum class AttackerType(
         bargeGripCooldown = 4,
         bargeGripRange = 2,
         canDive = true,
-        diveDurationTurns = 1,
-        diveCooldown = 7,
         canSpawnOnLand = false,
         canSpawnOnWater = true,
     ),

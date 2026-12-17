@@ -29,8 +29,6 @@ internal expect fun platformAssetExtensions(): List<String>?
  * first release that (a) is newer and (b) contains an asset for the current platform, or
  * null when no such release exists or the API is unavailable.
  */
-suspend fun checkForNewerVersion(): NewVersionInfo? = checkForNewerVersions().firstOrNull()
-
 suspend fun checkForNewerVersions(): List<NewVersionInfo> {
     val extensions = platformAssetExtensions() ?: return emptyList()
     val currentVersion = AppBuildInfo.VERSION_NAME

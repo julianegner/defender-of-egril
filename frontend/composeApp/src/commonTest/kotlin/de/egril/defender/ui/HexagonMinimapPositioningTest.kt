@@ -32,7 +32,6 @@ class HexagonMinimapPositioningTest {
         // Calculate hex center position - even row should have no X offset
         val offsetXHex = if (row % 2 == 1) hexWidth / 2 else 0.0f
         val centerX = offsetXCanvas + col * hexWidth + offsetXHex + hexWidth / 2
-        val centerY = offsetYCanvas + row * verticalSpacing + hexHeight / 2
 
         // For even row, offsetXHex should be 0
         assertEquals(0.0f, offsetXHex, "Even rows should have no horizontal offset")
@@ -65,7 +64,6 @@ class HexagonMinimapPositioningTest {
         // Calculate hex center position - odd row should have X offset
         val offsetXHex = if (row % 2 == 1) hexWidth / 2 else 0.0f
         val centerX = offsetXCanvas + col * hexWidth + offsetXHex + hexWidth / 2
-        val centerY = offsetYCanvas + row * verticalSpacing + hexHeight / 2
 
         // For odd row, offsetXHex should be hexWidth/2
         assertEquals(hexWidth / 2, offsetXHex, 0.001f, "Odd rows should have horizontal offset of hexWidth/2")

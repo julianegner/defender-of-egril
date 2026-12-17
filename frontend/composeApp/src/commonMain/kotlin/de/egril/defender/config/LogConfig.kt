@@ -61,12 +61,6 @@ object LogConfig {
     var ENABLE_TOWER_LOGGING = false
 
     /**
-     * Enable performance debug logs.
-     * Shows timing information, frame rates, render performance.
-     */
-    var ENABLE_PERFORMANCE_LOGGING = false
-
-    /**
      * Enable EditorJsonSerializer initial-data parsing debug logs.
      * Shows step-by-step parsing of initialData sections (defenders, attackers, traps, barricades)
      * and intermediate values during level deserialization.

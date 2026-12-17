@@ -16,7 +16,7 @@ import de.egril.defender.model.*
 import defender_of_egril.composeapp.generated.resources.*
 
 @Composable
-internal fun ColumnScope.GamePlayControlsArea(
+internal fun GamePlayControlsArea(
     state: GamePlayScreenState,
     gameState: GameState,
     showMagicPanel: Boolean,

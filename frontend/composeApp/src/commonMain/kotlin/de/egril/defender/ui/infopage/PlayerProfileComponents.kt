@@ -452,8 +452,6 @@ internal fun StatsAndAbilitiesContent(
  */
 @Composable
 private fun AchievementItem(achievement: Achievement) {
-    val info = AchievementDefinitions.getInfo(achievement.id)
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors =

@@ -20,7 +20,7 @@ object QrCodeGenerator {
         val dataCodewords = encodeData(bytes, version)
         val allCodewords = addErrorCorrection(dataCodewords, version)
         val (matrix, reserved) = buildMatrix(version, allCodewords)
-        return applyBestMask(matrix, reserved, version)
+        return applyBestMask(matrix, reserved)
     }
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -394,7 +394,6 @@ object QrCodeGenerator {
     private fun applyBestMask(
         baseMatrix: Array<BooleanArray>,
         reserved: Array<BooleanArray>,
-        version: Int,
     ): Array<BooleanArray> {
         var best: Array<BooleanArray> = baseMatrix
         var bestScore = Int.MAX_VALUE

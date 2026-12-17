@@ -19,7 +19,6 @@ fun DrawScope.drawSpiderlingSymbol(
 ) {
     val bodyColor = Color(0xFF2F1B0C)
     val eyeColor = Color(0xFFB6FF6A)
-    val pathOutlineWidth = 3f
     val bodyCenterY = centerY - size * 0.02f
 
     withTransform({ scale(headScale, headScale, Offset(centerX, bodyCenterY)) }) {

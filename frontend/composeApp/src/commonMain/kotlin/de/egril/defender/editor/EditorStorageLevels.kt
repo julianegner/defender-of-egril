@@ -126,7 +126,7 @@ fun EditorStorage.getLevel(id: String): EditorLevel? {
     return null
 }
 
-private fun EditorStorage.applyOfficialFlags(
+private fun applyOfficialFlags(
     level: EditorLevel,
     isOfficial: Boolean,
 ): EditorLevel = level.copy(isOfficial = level.isOfficial || isOfficial)

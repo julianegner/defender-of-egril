@@ -1,6 +1,5 @@
 package de.egril.defender.ui
 
-import de.egril.defender.model.*
 import de.egril.defender.ui.settings.AppSettings
 
 fun GameViewModel.navigateToMainMenu() {

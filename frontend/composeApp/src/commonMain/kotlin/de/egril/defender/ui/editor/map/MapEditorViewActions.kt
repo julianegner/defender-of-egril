@@ -8,49 +8,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-internal fun MapEditorViewState.refreshMapPreviewImage(
-    currentMap: EditorMap,
-    coroutineScope: CoroutineScope,
-) {
-    coroutineScope.launch {
-        mapPreviewError = null
-        val preferredIds = listOf(currentMap.id, map.id).distinct().filter { it.isNotBlank() }
-        val existingPreviewBytes =
-            preferredIds.firstNotNullOfOrNull { id ->
-                MapImageProvider.loadMapImageBytes(id)
-            }
-        var nextPreviewBytes = existingPreviewBytes
-
-        if (nextPreviewBytes == null) {
-            try {
-                val (pixels, width, height) =
-                    withContext(Dispatchers.Default) {
-                        EditorStorage.generateMapPixels(currentMap)
-                    }
-                withContext(Dispatchers.Default) {
-                    EditorStorage.compressAndSaveMapImage(currentMap, pixels, width, height)
-                }
-                nextPreviewBytes =
-                    preferredIds.firstNotNullOfOrNull { id ->
-                        MapImageProvider.loadMapImageBytes(id)
-                    }
-            } catch (e: Exception) {
-                mapPreviewError = e.message ?: "Failed to generate map preview"
-                nextPreviewBytes = null
-            }
-        }
-
-        val decodedPainter =
-            nextPreviewBytes?.let { bytes ->
-                val bitmap = MapImageProvider.decodeImageBitmap(bytes)
-                bitmap?.let { BitmapPainter(it) }
-            }
-
-        mapPreviewBytes = nextPreviewBytes
-        mapPreviewPainter = decodedPainter
-    }
-}
-
 internal suspend fun MapEditorViewState.loadMapPreviewFromDisk(currentMap: EditorMap): BitmapPainter? =
     withContext(Dispatchers.Default) {
         val preferredIds = listOf(currentMap.id, map.id).distinct().filter { it.isNotBlank() }

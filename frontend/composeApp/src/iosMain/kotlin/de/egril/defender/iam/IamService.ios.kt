@@ -35,7 +35,6 @@ private const val TOKEN_REFRESH_BUFFER_SECONDS = 30L
 private var refreshCoroutineRunning = false
 
 private const val DEFAULT_TOKEN_EXPIRY_SECONDS = 300L
-private const val FALLBACK_USERNAME = "unknown"
 
 /** Single factory instance – ASWebAuthenticationSession, no additional setup required. */
 private val iosAuthFlowFactory = IosCodeAuthFlowFactory()

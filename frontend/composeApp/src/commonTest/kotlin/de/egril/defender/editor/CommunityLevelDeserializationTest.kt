@@ -28,7 +28,6 @@ class CommunityLevelDeserializationTest {
     private fun buildMapJson(
         id: String,
         name: String = "Test Map",
-        isCommunity: Boolean = false,
         isOfficial: Boolean = false,
         author: String = "",
     ): String {
@@ -69,7 +68,6 @@ class CommunityLevelDeserializationTest {
         id: String,
         mapId: String,
         title: String = "Test Level",
-        isCommunity: Boolean = false,
     ): String {
         val data = """{
   "id": "$id",
@@ -112,7 +110,7 @@ class CommunityLevelDeserializationTest {
 
     @Test
     fun testDeserializeCommunityMapJson() {
-        val json = buildMapJson("community_map_1", isCommunity = true, author = "test_user")
+        val json = buildMapJson("community_map_1", author = "test_user")
         val map = EditorJsonSerializer.deserializeMap(json)
         assertNotNull(map, "Community map should deserialize successfully")
         assertEquals("community_map_1", map.id)
