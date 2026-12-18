@@ -48,7 +48,6 @@ private const val TOKEN_REFRESH_BUFFER_SECONDS = 30L
 private var refreshCoroutineRunning = false
 
 private const val DEFAULT_TOKEN_EXPIRY_SECONDS = 300L
-private const val FALLBACK_USERNAME = "unknown"
 private const val ANDROID_TOKEN_HTTP_TIMEOUT_MS = 10_000
 private const val MIN_DEVICE_POLL_INTERVAL_SECONDS = 5L
 

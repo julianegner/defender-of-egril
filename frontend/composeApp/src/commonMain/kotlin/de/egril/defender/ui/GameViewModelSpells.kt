@@ -13,16 +13,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Toggle magic panel display
- */
-fun GameViewModel.toggleMagicPanel() {
-    _showMagicPanel.value = !_showMagicPanel.value
-    if (LogConfig.ENABLE_SPELL_LOGGING) {
-        println("=== SPELL: Magic panel toggled - now ${if (_showMagicPanel.value) "OPEN" else "CLOSED"}")
-    }
-}
-
-/**
  * Open magic panel
  */
 fun GameViewModel.openMagicPanel() {

@@ -341,7 +341,7 @@ private fun ImageWorldMapContent(
  * Roads are rendered as light brown curved lines, sea routes as dark blue dashed lines
  */
 @Composable
-private fun BoxScope.RoadConnectionsOverlay(
+private fun RoadConnectionsOverlay(
     roads: List<WorldMapRoad>,
     containerSize: IntSize,
     isDarkMode: Boolean,
@@ -445,7 +445,7 @@ private fun BoxScope.RoadConnectionsOverlay(
  * Overlay that draws location markers on top of the map
  */
 @Composable
-private fun BoxScope.LocationMarkersOverlay(
+private fun LocationMarkersOverlay(
     locations: List<WorldMapLocation>,
     worldLevels: List<WorldLevel>,
     containerSize: IntSize,

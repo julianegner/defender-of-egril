@@ -165,18 +165,6 @@ object GamePlayConstants {
         /** Icon size for trap preview when hovering during placement mode */
         val TrapPreview = 48.dp
 
-        /** Icon size for static healing effect overlay (shown when animations are disabled) */
-        val HealingEffect = 24.dp
-
-        /** Icon size for static damage effect overlay (shown when animations are disabled) */
-        val DamageEffect = 24.dp
-
-        /** Icon size for spider web background rendered on web-affected tiles */
-        val SpiderWebBackground = 44.dp
-
-        /** Icon size for Baron Ratterzahn scrap piles waiting to hatch */
-        val ScrapPile = 40.dp
-
         /** Overlay size for Morvath's shadow fog tiles */
         val ShadowFogOverlay = 40.dp
     }

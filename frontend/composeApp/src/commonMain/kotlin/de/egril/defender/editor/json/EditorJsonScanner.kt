@@ -1,7 +1,5 @@
 package de.egril.defender.editor
 
-import de.egril.defender.utils.JsonUtils
-
 /**
  * Shared JSON scanning helpers used by the editor codecs.
  */

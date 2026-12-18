@@ -59,9 +59,6 @@ private const val IMAGE_HOLD_MS = 8_000
 /** How long each image fades out (ms). */
 private const val IMAGE_FADE_OUT_MS = 1_200
 
-/** Total lifetime of one image (ms). */
-private const val IMAGE_TOTAL_MS = (IMAGE_FADE_IN_MS + IMAGE_HOLD_MS + IMAGE_FADE_OUT_MS).toLong()
-
 /** How often a new image slot is started (ms). Keeps 1-3 images visible simultaneously. */
 private const val IMAGE_SPAWN_INTERVAL_MS = 2_500L
 
@@ -151,7 +148,6 @@ private fun drawableResourceByName(name: String): DrawableResource? =
 private class AnimatedBackgroundImage(
     val resource: DrawableResource,
     val slot: ImageSlot,
-    val id: Int,
 ) {
     val alpha = Animatable(0f)
 }
@@ -311,13 +307,12 @@ private fun CreditsAnimatedBackground() {
     LaunchedEffect(imageResources) {
         var imageIndex = 0
         var slotIndex = 0
-        var nextId = 0
 
         while (true) {
             if (activeImages.size < MAX_SIMULTANEOUS_IMAGES && imageResources.isNotEmpty()) {
                 val resource = imageResources[imageIndex % imageResources.size]
                 val slot = IMAGE_SLOTS[slotIndex % IMAGE_SLOTS.size]
-                val display = AnimatedBackgroundImage(resource, slot, nextId++)
+                val display = AnimatedBackgroundImage(resource, slot)
 
                 activeImages.add(display)
                 imageIndex++

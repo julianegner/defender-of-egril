@@ -197,7 +197,7 @@ object PlayerProfileStorage {
      */
     fun deleteProfile(playerId: String): Boolean {
         val profiles = getAllProfiles()
-        val profile = profiles.profiles.find { it.id == playerId } ?: return false
+        if (profiles.profiles.none { it.id == playerId }) return false
 
         // Delete player directory and all contents
         fileStorage.deleteDirectory("$PLAYERS_DIR/$playerId")
@@ -218,11 +218,6 @@ object PlayerProfileStorage {
 
         return true
     }
-
-    /**
-     * Get the directory path for a player's data
-     */
-    fun getPlayerDirectory(playerId: String): String = "$PLAYERS_DIR/$playerId"
 
     /**
      * Get the directory path for a player's save files
@@ -274,7 +269,7 @@ object PlayerProfileStorage {
         value: Boolean,
     ) {
         val profiles = getAllProfiles()
-        val profile = profiles.profiles.find { it.id == playerId } ?: return
+        if (profiles.profiles.none { it.id == playerId }) return
         val updatedProfiles =
             profiles.copy(
                 profiles =

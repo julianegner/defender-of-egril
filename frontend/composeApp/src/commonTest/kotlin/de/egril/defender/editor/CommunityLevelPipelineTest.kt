@@ -576,7 +576,6 @@ $tileEntries
         val targets = map.getTargets()
         val spawnPoints = map.getSpawnPoints()
         val pathCells = map.getPathCells()
-        val buildAreas = map.getBuildAreas()
 
         assertFalse(targets.isEmpty(), "Map must have targets")
         assertFalse(spawnPoints.isEmpty(), "Map must have spawn points")

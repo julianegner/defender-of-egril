@@ -324,40 +324,6 @@ internal class WitchAbilities(
     }
 
     /**
-     * Find the nearest active tower for Red Witch to target
-     */
-    fun findNearestActiveTower(witch: Attacker): Defender? {
-        val eligibleTowers =
-            state.defenders.filter { tower ->
-                tower.isReady && !tower.isDisabled.value && tower.level.value <= witch.effectiveLevel
-            }
-
-        if (eligibleTowers.isEmpty()) return null
-
-        return eligibleTowers.minByOrNull { tower ->
-            tower.position.value.distanceTo(witch.position.value)
-        }
-    }
-
-    /**
-     * Find a position on the path near the target tower for Red Witch to move towards
-     */
-    fun findPathPositionNearTower(towerPosition: Position): Position {
-        // Find all path positions adjacent to the tower
-        val adjacentPathPositions =
-            towerPosition.getHexNeighbors().filter { pos ->
-                pos.x >= 0 &&
-                    pos.x < state.level.gridWidth &&
-                    pos.y >= 0 &&
-                    pos.y < state.level.gridHeight &&
-                    state.level.isOnPath(pos)
-            }
-
-        // Return the first adjacent path position, or tower position if none found
-        return adjacentPathPositions.firstOrNull() ?: towerPosition
-    }
-
-    /**
      * Find the nearest damaged enemy for Green Witch to move towards and heal.
      * Prioritizes Ewhad if he exists and has damaged health.
      */

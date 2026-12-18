@@ -32,11 +32,6 @@ object LocationIconUtils {
     }
 
     /**
-     * Check if an icon resource name exists and is valid.
-     */
-    fun isValidIcon(iconResourceName: String?): Boolean = iconResourceName != null && getIconResource(iconResourceName) != null
-
-    /**
      * Get a display name for an icon resource name.
      */
     fun getIconDisplayName(iconResourceName: String): String = iconResourceName

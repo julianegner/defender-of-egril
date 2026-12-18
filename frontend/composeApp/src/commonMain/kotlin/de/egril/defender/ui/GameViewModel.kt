@@ -1,10 +1,7 @@
 package de.egril.defender.ui
 
 import androidx.compose.runtime.mutableStateOf
-import de.egril.defender.audio.GlobalSoundManager
-import de.egril.defender.audio.SoundEvent
 import de.egril.defender.config.LogConfig
-import de.egril.defender.editor.EditorJsonSerializer
 import de.egril.defender.editor.EditorLevel
 import de.egril.defender.editor.InitialDefender
 import de.egril.defender.editor.convertToGameLevel
@@ -19,13 +16,8 @@ import de.egril.defender.editor.isLevelUnlocked
 import de.egril.defender.editor.reloadLevel
 import de.egril.defender.game.GameEngine
 import de.egril.defender.game.LevelData
-import de.egril.defender.game.isProtectedByObsidianProtector
-import de.egril.defender.game.isProtectedByRuneGlyphWard
-import de.egril.defender.game.runeGlyphWardArmor
 import de.egril.defender.model.*
-import de.egril.defender.ui.animations.SKY_IS_FALLING_DURATION_MS
 import de.egril.defender.ui.infopage.NewVersionInfo
-import de.egril.defender.ui.infopage.checkForNewerVersions
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.utils.DeepLink
 import de.egril.defender.utils.checkCurrentDeepLink
@@ -471,7 +463,6 @@ class GameViewModel {
         }
 
         // Load community levels from community directory (skip any already present as user levels)
-        val userLevelIds = userSequence.sequence.toSet()
         // Pre-populate community maps cache from disk before processing community levels.
         // This ensures isLevelReadyToPlay → getMap() finds community maps in the cache rather than
         // relying on a lazy per-map disk read that can be disrupted by a concurrent clearCommunityCache()

@@ -1,9 +1,6 @@
 package de.egril.defender.game
 
-import androidx.compose.runtime.mutableStateOf
-import de.egril.defender.config.LogConfig
 import de.egril.defender.model.*
-import kotlin.math.min
 import kotlin.random.Random
 
 /**

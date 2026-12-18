@@ -1101,7 +1101,6 @@ class BackendIntegrationTest {
         withRealDatabase {
             val token = fakeToken("user-map-img-update", "mapper2")
             val mapData1 = minimalMapJson("img-map-update")
-            val mapData2 = minimalMapJson("img-map-update").replace("5,\"height\":5", "6,\"height\":6")
 
             client
                 .post("/api/community/files") {
@@ -1110,7 +1109,7 @@ class BackendIntegrationTest {
                     setBody("""{"fileType":"MAP","fileId":"img-map-update","data":${jsonString(mapData1)}}""")
                 }.apply { assertEquals(HttpStatusCode.OK, status) }
 
-            val firstImageSize = client.get("/api/community/files/MAP/img-map-update/image").readBytes().size
+            client.get("/api/community/files/MAP/img-map-update/image").readBytes()
 
             // Re-upload with same data – image should still be present
             client

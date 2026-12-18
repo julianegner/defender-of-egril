@@ -130,7 +130,7 @@ class RepositoryLoaderCommonTest {
         runTest {
             // This test verifies that repository files are detected
             // Works on all platforms including WASM
-            val hasFiles = RepositoryLoader.hasRepositoryFiles()
+            RepositoryLoader.hasRepositoryFiles()
 
             // Don't fail the test if resources aren't available
             // The functionality will work in the actual app

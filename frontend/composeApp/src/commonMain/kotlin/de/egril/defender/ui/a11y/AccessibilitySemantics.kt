@@ -29,14 +29,3 @@ fun Modifier.a11ySemantics(
             this.liveRegion = liveRegionMode
         }
     }
-
-fun Modifier.requireContentDescription(
-    contentDescription: String?,
-    decorative: Boolean = false,
-): Modifier {
-    // Intentionally debug-only check; no-op in release builds.
-    if (!decorative && contentDescription.isNullOrBlank()) {
-        println("WARNING: A non-decorative image/icon is missing a contentDescription.")
-    }
-    return this
-}

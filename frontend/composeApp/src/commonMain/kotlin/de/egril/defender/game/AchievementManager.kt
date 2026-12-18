@@ -221,10 +221,6 @@ class AchievementManager(
     }
 
     // Bridge and barricade achievements
-    fun onDestroyBridge() {
-        checkAndAward(AchievementId.DESTROY_BRIDGE)
-    }
-
     fun onBuildBarricade() {
         checkAndAward(AchievementId.BUILD_BARRICADE)
     }

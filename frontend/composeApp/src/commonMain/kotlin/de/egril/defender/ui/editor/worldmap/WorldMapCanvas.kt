@@ -226,7 +226,7 @@ internal fun WorldMapCanvas(
                             val waypointRadius = 20f // pixels
                             var foundWaypoint = false
                             for (path in worldMapData.paths) {
-                                for ((index, waypoint) in path.controlPoints.withIndex()) {
+                                for (waypoint in path.controlPoints) {
                                     val wpScreenX = imageOffsetX + (waypoint.x / 1000f) * imageWidth
                                     val wpScreenY = imageOffsetY + (waypoint.y / 1000f) * imageHeight
                                     val dist =

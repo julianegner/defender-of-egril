@@ -70,7 +70,6 @@ class HexagonOrientationTest {
     @Test
     fun testPointyTopHasVertexAtTop() {
         // For pointy-top hexagons, there should be a vertex at 90° (straight up)
-        val centerX = 0f
         val centerY = 0f
         val radius = 1f
 

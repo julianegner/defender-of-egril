@@ -155,7 +155,7 @@ internal fun GameViewModel.restoreBackgroundSaveIfExists() {
  * Delete the background save file, if it exists.
  * Called when the player explicitly leaves the game (back to map, level complete).
  */
-internal fun GameViewModel.deleteBackgroundSave() {
+internal fun deleteBackgroundSave() {
     de.egril.defender.save.SaveFileStorage
         .deleteSavedGame(BACKGROUND_SAVE_ID)
 }
@@ -163,7 +163,7 @@ internal fun GameViewModel.deleteBackgroundSave() {
 /**
  * Create a snapshot of the current game state for change detection
  */
-internal fun GameViewModel.createGameStateSnapshot(state: GameState): String {
+internal fun createGameStateSnapshot(state: GameState): String {
     // Create a simple hash/snapshot of key game state properties
     return buildString {
         append("turn:${state.turnNumber.value}")

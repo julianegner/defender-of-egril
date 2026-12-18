@@ -56,7 +56,6 @@ data class PlayerAbilities(
         // Construction levels unlock specific abilities
         const val CONSTRUCTION_LEVEL_1 = 1 // Spear level 10 barricade, Spike level 10 spike with barb
         const val CONSTRUCTION_LEVEL_2 = 2 // Spike level 20 barricade
-        const val CONSTRUCTION_LEVEL_3 = 3 // Tower base (barricade level 100+ can hold tower)
 
         fun calculateLevel(xp: Int): Int {
             var level = 1
@@ -86,20 +85,6 @@ data class PlayerAbilities(
             }
 
         fun getXPForNextLevel(currentLevel: Int): Int = getXPForLevel(currentLevel + 1)
-
-        fun getXPProgressInCurrentLevel(
-            totalXP: Int,
-            currentLevel: Int,
-        ): Int {
-            val currentLevelXP = getXPForLevel(currentLevel)
-            return totalXP - currentLevelXP
-        }
-
-        fun getXPRequiredForCurrentLevel(currentLevel: Int): Int {
-            val currentLevelXP = getXPForLevel(currentLevel)
-            val nextLevelXP = getXPForNextLevel(currentLevel)
-            return nextLevelXP - currentLevelXP
-        }
     }
 
     /**
@@ -124,19 +109,9 @@ data class PlayerAbilities(
     fun getMaxMana(): Int = manaAbility * 5
 
     /**
-     * Check if a construction level is unlocked
-     */
-    fun isConstructionLevelUnlocked(level: Int): Boolean = constructionAbility >= level
-
-    /**
      * Check if a spell is unlocked
      */
     fun isSpellUnlocked(spell: SpellType): Boolean = unlockedSpells.contains(spell)
-
-    /**
-     * Check if player has unlocked any spells
-     */
-    fun hasAnySpellUnlocked(): Boolean = unlockedSpells.isNotEmpty()
 
     /**
      * Add XP and return updated abilities with new level and ability points if leveled up

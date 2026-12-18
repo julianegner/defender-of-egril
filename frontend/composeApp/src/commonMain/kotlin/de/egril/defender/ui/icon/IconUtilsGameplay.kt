@@ -426,32 +426,6 @@ fun BookIcon(
 }
 
 /**
- * Displays a chevron right icon (simple arrow)
- */
-@Composable
-fun ChevronRightIcon(
-    modifier: Modifier = Modifier.Companion,
-    size: Dp = 16.dp,
-    tint: Color = Color.Black,
-) {
-    Canvas(modifier = modifier.size(size)) {
-        val width = size.toPx()
-        val height = size.toPx()
-        val arrowPath =
-            Path().apply {
-                moveTo(width * 0.3f, height * 0.2f)
-                lineTo(width * 0.7f, height * 0.5f)
-                lineTo(width * 0.3f, height * 0.8f)
-            }
-        drawPath(
-            path = arrowPath,
-            color = tint,
-            style = Stroke(width = width * 0.15f, cap = StrokeCap.Round, join = StrokeJoin.Round),
-        )
-    }
-}
-
-/**
  * Displays a simple tower icon using drawTowerBase
  * Represents a generic tower for level header, without type-specific icon inside
  */

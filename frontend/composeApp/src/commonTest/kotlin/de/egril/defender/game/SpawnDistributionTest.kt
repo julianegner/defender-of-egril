@@ -102,7 +102,6 @@ class SpawnDistributionTest {
 
         for (level in levels) {
             val spawnPlan = level.directSpawnPlan ?: continue
-            val spawnPoints = level.startPositions
 
             // Group spawns by turn and verify none exceed a reasonable limit
             val spawnsByTurn = spawnPlan.groupBy { it.spawnTurn }

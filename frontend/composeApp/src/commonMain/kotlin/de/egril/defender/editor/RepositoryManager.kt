@@ -1,7 +1,6 @@
 package de.egril.defender.editor
 
 import de.egril.defender.config.LogConfig
-import de.egril.defender.utils.runBlockingCompat
 
 /**
  * Manages repository data operations, including detection and restoration.
@@ -102,15 +101,6 @@ object RepositoryManager {
     }
 
     /**
-     * Restore game data from repository synchronously.
-     * This is a blocking wrapper around the suspending function.
-     */
-    fun restoreFromRepositoryBlocking(): String? =
-        runBlockingCompat {
-            restoreFromRepository()
-        }
-
-    /**
      * Copy user and community subdirectories from a backup folder to the current gamedata
      * directory. This preserves player-created maps/levels and community-downloaded content
      * after a repository restore replaces the official content.
@@ -144,11 +134,6 @@ object RepositoryManager {
         }
         return "$GAMEDATA_BACKUP_PREFIX$counter"
     }
-
-    /**
-     * Check if repository files exist
-     */
-    suspend fun hasRepositoryFiles(): Boolean = RepositoryLoader.hasRepositoryFiles()
 
     /**
      * Data class to hold information about new repository files
@@ -393,20 +378,4 @@ object RepositoryManager {
             return false
         }
     }
-
-    /**
-     * Sync new files from repository synchronously.
-     */
-    fun syncNewRepositoryFilesBlocking(): Boolean =
-        runBlockingCompat {
-            syncNewRepositoryFiles()
-        }
-
-    /**
-     * Detect new repository files synchronously.
-     */
-    fun detectNewRepositoryFilesBlocking(): NewRepositoryData? =
-        runBlockingCompat {
-            detectNewRepositoryFiles()
-        }
 }

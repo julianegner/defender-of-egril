@@ -33,8 +33,6 @@ fun ControlPad(
     onRight: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val coroutineScope = rememberCoroutineScope()
-
     Box(
         modifier =
             modifier
@@ -121,8 +119,6 @@ fun ZoomControls(
     onZoomOut: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val coroutineScope = rememberCoroutineScope()
-
     Column(
         modifier =
             modifier

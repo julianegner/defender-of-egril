@@ -483,7 +483,6 @@ class EnemyMovementSystem(
         // For flying, calculate the target position using BFS
         if (dragon.isFlying.value) {
             val currentPos = startPos
-            val currentDistToTarget = currentPos.distanceTo(target)
 
             // Get all positions on path within flying range (up to 5 tiles away)
             // Also include mine position if it's the target, and destroyed mine positions

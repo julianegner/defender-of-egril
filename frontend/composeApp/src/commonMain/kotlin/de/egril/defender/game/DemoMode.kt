@@ -50,9 +50,6 @@ object DemoMode {
     /** Delay in ms between polls while the enemy turn is being processed */
     const val ENEMY_TURN_POLL_MS = 300L
 
-    /** Delay in ms to show the final game state before loading the next demo level */
-    const val LEVEL_END_DELAY_MS = 2000L
-
     /** Delay in ms after level start before any showing info dialogs are dismissed */
     const val INFO_DISMISS_DELAY_MS = 3000L
 

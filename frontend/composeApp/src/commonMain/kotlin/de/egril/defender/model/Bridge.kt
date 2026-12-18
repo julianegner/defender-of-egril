@@ -8,11 +8,10 @@ import androidx.compose.runtime.mutableStateOf
  */
 enum class BridgeType(
     val displayName: String,
-    val maxSpan: Int, // Maximum number of river tiles this bridge can span
 ) {
-    WOODEN("Wooden Bridge", maxSpan = 1), // Built by Orks
-    STONE("Stone Bridge", maxSpan = 2), // Built by Ogres
-    MAGICAL("Magical Bridge", maxSpan = 1), // Built by Evil Wizards and Ewhad (temporary)
+    WOODEN("Wooden Bridge"), // Built by Orks
+    STONE("Stone Bridge"), // Built by Ogres
+    MAGICAL("Magical Bridge"), // Built by Evil Wizards and Ewhad (temporary)
 }
 
 /**

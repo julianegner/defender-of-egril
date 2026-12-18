@@ -30,8 +30,6 @@ data class SpawnTurnTemplateDefinition(
     val description: String,
     val variants: List<SpawnTurnTemplateVariant>,
 ) {
-    fun supportedKinds(): List<EditorEnemyTemplateKind> = variants.map { it.kind }
-
     fun variantFor(kind: EditorEnemyTemplateKind): SpawnTurnTemplateVariant? =
         variants.firstOrNull { it.kind == kind }
             ?: variants.firstOrNull { it.kind == EditorEnemyTemplateKind.MIXED }

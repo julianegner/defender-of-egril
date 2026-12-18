@@ -381,8 +381,6 @@ data class GameState(
             defender.actionsRemaining.value > 0 &&
             !defender.isChanneling.value
 
-    fun hasActionsRemaining(): Boolean = actionsRemainingThisTurn.value > 0
-
     fun getRemainingPlannedEnemySpawns(): List<PlannedEnemySpawn> =
         if (spawnGroups != null) {
             forecastRemainingGroupSpawns() ?: emptyList()
@@ -450,11 +448,6 @@ data class GameState(
         spawnGroupCursor.value = SpawnSequenceRunner.stop(root, cursor, groupId, cursor.lastProcessedTurn + 1)
     }
 
-    private fun shouldLoop(
-        group: SpawnGroup,
-        repetition: Int,
-    ): Boolean = SpawnLoopOps.shouldLoop(this, group, repetition)
-
     /**
      * Best-effort forecast of all remaining scripted spawns for spawn-loop levels, used for UI
      * previews and guaranteed-win detection. Returns `null` when the remaining schedule is unbounded
@@ -493,11 +486,6 @@ data class GameState(
      * Check if a position has a raft
      */
     fun isRaftAt(position: Position): Boolean = QueryOps.isRaftAt(this, position)
-
-    /**
-     * Get the raft at a position, if any
-     */
-    fun getRaftAt(position: Position): Raft? = QueryOps.getRaftAt(this, position)
 
     /**
      * Effective attack range for a defender, accounting for the DOUBLE_TOWER_REACH spell buff

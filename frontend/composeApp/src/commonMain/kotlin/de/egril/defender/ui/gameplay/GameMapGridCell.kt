@@ -1,124 +1,18 @@
 package de.egril.defender.ui.gameplay
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
-import com.hyperether.resources.stringResource
-import de.egril.defender.audio.GlobalSoundManager
-import de.egril.defender.audio.SoundEvent
-import de.egril.defender.config.LogConfig
-import de.egril.defender.game.BridgeSystem
-import de.egril.defender.game.EnemyMovementSystem
-import de.egril.defender.game.PathfindingSystem
-import de.egril.defender.game.freyaShieldWallArcs
-import de.egril.defender.game.isProtectedByObsidianProtector
-import de.egril.defender.game.obsidianProtectorAuraPositions
 import de.egril.defender.model.*
 import de.egril.defender.model.getHexNeighbors
 import de.egril.defender.ui.*
-import de.egril.defender.ui.animations.AlchemyAttackOverlay
-import de.egril.defender.ui.animations.AlchemyIdleAnimation
-import de.egril.defender.ui.animations.ArrowAttackAnimation
-import de.egril.defender.ui.animations.BallistaAttackOverlay
-import de.egril.defender.ui.animations.BarricadeDamageAnimation
-import de.egril.defender.ui.animations.BombExplosionAnimation
-import de.egril.defender.ui.animations.BowAttackOverlay
-import de.egril.defender.ui.animations.CoinFlightController
-import de.egril.defender.ui.animations.CoinGainAnimation
-import de.egril.defender.ui.animations.DragonLevelChangeAnimation
-import de.egril.defender.ui.animations.DragonTargetAnimation
-import de.egril.defender.ui.animations.EnemyDeathAnimation
-import de.egril.defender.ui.animations.EnemyMoveAnimation
-import de.egril.defender.ui.animations.EnemySpawnAnimation
-import de.egril.defender.ui.animations.FearSpellAnimation
-import de.egril.defender.ui.animations.FreezeSpellAnimation
-import de.egril.defender.ui.animations.GarokkWarCryOverlay
-import de.egril.defender.ui.animations.GreenWitchHealingAnimation
-import de.egril.defender.ui.animations.InstantTowerSpellAnimation
-import de.egril.defender.ui.animations.MineDigAnimation
-import de.egril.defender.ui.animations.MushroomBuffAnimation
-import de.egril.defender.ui.animations.PikeAttackOverlay
-import de.egril.defender.ui.animations.RocketAttackOverlay
-import de.egril.defender.ui.animations.SkyIsFallingAnimation
-import de.egril.defender.ui.animations.SnotlingCannonThrowOverlay
-import de.egril.defender.ui.animations.SpearAttackOverlay
 import de.egril.defender.ui.animations.SpellDoubleReachColor
-import de.egril.defender.ui.animations.TowerAttackImpactAnimation
-import de.egril.defender.ui.animations.TowerConstructionCompleteAnimation
-import de.egril.defender.ui.animations.TowerReadyPulseAnimation
-import de.egril.defender.ui.animations.TrapTriggerAnimation
-import de.egril.defender.ui.animations.WaterFlowAnimation
-import de.egril.defender.ui.animations.WizardAttackOverlay
-import de.egril.defender.ui.animations.WizardIdleAnimation
-import de.egril.defender.ui.editor.RiverFlowIndicator
-import de.egril.defender.ui.editor.map.MapControlState
-import de.egril.defender.ui.editor.map.MapControls
-import de.egril.defender.ui.hexagon.HexagonMinimap
-import de.egril.defender.ui.hexagon.HexagonShape
-import de.egril.defender.ui.hexagon.HexagonalGridConstants
-import de.egril.defender.ui.hexagon.HexagonalMapConfig
-import de.egril.defender.ui.hexagon.HexagonalMapView
-import de.egril.defender.ui.hexagon.MinimapConfig
-import de.egril.defender.ui.icon.BombIcon
-import de.egril.defender.ui.icon.CrossIcon
-import de.egril.defender.ui.icon.ExplosionIcon
-import de.egril.defender.ui.icon.FisherBoatIcon
-import de.egril.defender.ui.icon.GateIcon
-import de.egril.defender.ui.icon.MushroomIcon
-import de.egril.defender.ui.icon.PentagramIcon
-import de.egril.defender.ui.icon.TestTubeIcon
-import de.egril.defender.ui.icon.TrapIcon
-import de.egril.defender.ui.icon.WebIcon
-import de.egril.defender.ui.icon.WoodIcon
-import de.egril.defender.ui.icon.enemy.EnemyAttackPreview
-import de.egril.defender.ui.icon.enemy.EnemyAttackPreviewIcon
-import de.egril.defender.ui.icon.enemy.EnemyIcon
-import de.egril.defender.ui.icon.enemy.EnemyTypeIcon
-import de.egril.defender.ui.icon.enemy.GargoyleIcon
-import de.egril.defender.ui.icon.enemy.shouldShowSeafaringPirateBarge
 import de.egril.defender.ui.mousepointer.manualAttackPointerIcon
-import de.egril.defender.ui.rememberMapImageState
-import de.egril.defender.ui.rememberMapTileZoneImageState
 import de.egril.defender.ui.settings.AppSettings
 import de.egril.defender.ui.settings.MousePointerSource
-import defender_of_egril.composeapp.generated.resources.*
-import org.jetbrains.compose.resources.painterResource
-import kotlin.math.abs
-import kotlin.math.atan2
-import kotlin.math.roundToInt
-import kotlin.math.sqrt
 
 @Composable
 internal fun rememberDisplayedEnemyHealth(attacker: Attacker?): MutableState<Int> = remember(attacker?.id) { mutableStateOf(attacker?.currentHealth?.value ?: 0) }
@@ -222,8 +116,6 @@ fun GridCell(
     isInWizardAttackArea: Boolean = false,
     isInAlchemyAttackArea: Boolean = false,
 ) {
-    val isDarkMode = de.egril.defender.ui.settings.AppSettings.isDarkMode.value
-
     val isSpawnPoint = gameState.level.isSpawnPoint(position)
     val isTarget = gameState.level.isTargetPosition(position)
     val isNextOrderedTarget = gameState.getNextSingleHitTargetPosition() == position
@@ -460,7 +352,6 @@ fun GridCell(
         }
     }
 
-    val isDeathEffectActive = deathEffect != null && attacker == null
     val enemyBgSuppressed = suppressEnemyBackground
 
     // Apply slight tint for selection states, but keep base color visible

@@ -5,29 +5,6 @@ import com.hyperether.resources.currentLanguage
 import de.egril.defender.ui.a11y.ColorBlindPalette
 import de.egril.defender.utils.isPlatformMobile
 
-fun AppSettings.getDefaultShortcutBindings(): Map<String, String> =
-    mapOf(
-        KEY_SHORTCUT_ATTACK_SELECTED_TARGET to DEFAULT_SHORTCUT_ATTACK_SELECTED_TARGET,
-        KEY_SHORTCUT_SELECT_NEXT_TOWER to DEFAULT_SHORTCUT_SELECT_NEXT_TOWER,
-        KEY_SHORTCUT_SELECT_PREVIOUS_TOWER to DEFAULT_SHORTCUT_SELECT_PREVIOUS_TOWER,
-        KEY_SHORTCUT_AUTO_ATTACK_END_TURN to DEFAULT_SHORTCUT_AUTO_ATTACK_END_TURN,
-        KEY_SHORTCUT_CHEAT to DEFAULT_SHORTCUT_CHEAT,
-        KEY_SHORTCUT_TOGGLE_ENEMY_LIST to DEFAULT_SHORTCUT_TOGGLE_ENEMY_LIST,
-        KEY_SHORTCUT_END_TURN_START_BATTLE to DEFAULT_SHORTCUT_END_TURN_START_BATTLE,
-        KEY_SHORTCUT_SAVE_GAME to DEFAULT_SHORTCUT_SAVE_GAME,
-        KEY_SHORTCUT_PAN_UP to DEFAULT_SHORTCUT_PAN_UP,
-        KEY_SHORTCUT_PAN_DOWN to DEFAULT_SHORTCUT_PAN_DOWN,
-        KEY_SHORTCUT_PAN_LEFT to DEFAULT_SHORTCUT_PAN_LEFT,
-        KEY_SHORTCUT_PAN_RIGHT to DEFAULT_SHORTCUT_PAN_RIGHT,
-        KEY_SHORTCUT_CENTER_SELECTED_TOWER to DEFAULT_SHORTCUT_CENTER_SELECTED_TOWER,
-        KEY_SHORTCUT_CENTER_NEXT_SPAWN_POINT to DEFAULT_SHORTCUT_CENTER_NEXT_SPAWN_POINT,
-        KEY_SHORTCUT_UPGRADE_SELECTED_TOWER to DEFAULT_SHORTCUT_UPGRADE_SELECTED_TOWER,
-        KEY_SHORTCUT_UNDO_OR_SELL_SELECTED_TOWER to DEFAULT_SHORTCUT_UNDO_OR_SELL_SELECTED_TOWER,
-        KEY_SHORTCUT_TOGGLE_SPELL_MENU to DEFAULT_SHORTCUT_TOGGLE_SPELL_MENU,
-        KEY_SHORTCUT_SWITCH_TO_TOWER_MODE to DEFAULT_SHORTCUT_SWITCH_TO_TOWER_MODE,
-        KEY_SHORTCUT_TOGGLE_AUDIO to DEFAULT_SHORTCUT_TOGGLE_AUDIO,
-    )
-
 /**
  * Serialize all relevant (non-debug, non-hint) settings into a flat map for remote storage.
  * Keys match the internal KEY_* constants; values are String representations.
@@ -191,19 +168,19 @@ fun AppSettings.applyFromSettingsMap(map: Map<String, String>) {
     }
 }
 
-private fun AppSettings.parseMousePointerSource(name: String): MousePointerSource? =
+private fun parseMousePointerSource(name: String): MousePointerSource? =
     when (name) {
         "DEFAULT" -> MousePointerSource.GAME
         else -> MousePointerSource.entries.firstOrNull { it.name == name }
     }
 
-private fun AppSettings.parseMousePointerSize(name: String): MousePointerSize? =
+private fun parseMousePointerSize(name: String): MousePointerSize? =
     when (name) {
         "DEFAULT" -> MousePointerSize.DEFAULT
         else -> MousePointerSize.entries.firstOrNull { it.name == name }
     }
 
-private fun AppSettings.parseMousePointerDirection(name: String): MousePointerDirection? =
+private fun parseMousePointerDirection(name: String): MousePointerDirection? =
     when (name) {
         "DEFAULT" -> MousePointerDirection.DEFAULT
         else -> MousePointerDirection.entries.firstOrNull { it.name == name }

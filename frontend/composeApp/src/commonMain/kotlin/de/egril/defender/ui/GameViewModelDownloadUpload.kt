@@ -91,54 +91,6 @@ fun GameViewModel.downloadGameState() {
     }
 }
 
-/**
- * Upload save files and handle override conflicts
- * Returns a state flow with import results: (success count, conflicts)
- */
-suspend fun GameViewModel.uploadSaveGames(): Pair<Int, List<String>> {
-    val fileExportImport =
-        de.egril.defender.save
-            .getFileExportImport()
-    val importedFiles = fileExportImport.importFiles() ?: return Pair(0, emptyList())
-
-    var successCount = 0
-    val conflicts = mutableListOf<String>()
-
-    importedFiles.forEach { file ->
-        if (de.egril.defender.save.SaveFileStorage
-                .saveGameExists(file.filename)
-        ) {
-            conflicts.add(file.filename)
-        } else {
-            if (de.egril.defender.save.SaveFileStorage
-                    .importSaveGame(file.filename, file.content, overwrite = false)
-            ) {
-                successCount++
-            }
-        }
-    }
-
-    refreshSavedGames()
-    return Pair(successCount, conflicts)
-}
-
-/**
- * Import a specific file with override option
- */
-suspend fun GameViewModel.importSaveGameWithOverride(
-    filename: String,
-    content: String,
-    overwrite: Boolean,
-): Boolean {
-    val success =
-        de.egril.defender.save.SaveFileStorage
-            .importSaveGame(filename, content, overwrite)
-    if (success) {
-        refreshSavedGames()
-    }
-    return success
-}
-
 /** Public wrapper so App.kt can trigger a refresh when the IAM state changes (e.g. user logs in). */
 fun GameViewModel.onAuthStateChanged() {
     // When the user logs in, link their Keycloak username to the current player profile
@@ -376,8 +328,6 @@ private fun GameViewModel.downloadAndMergeUserData() {
                 println("Downloaded userdata for ${remote.localUsername}")
             }
 
-            var playerUpdated = false
-
             // Merge abilities: prefer remote when it has higher XP, or when XP is equal but
             // the ability distribution differs (spending points doesn't change XP, so the
             // remote is more recent in that case – last writer wins).
@@ -393,7 +343,6 @@ private fun GameViewModel.downloadAndMergeUserData() {
                 _currentPlayer.value = updatedPlayer
                 de.egril.defender.save.PlayerProfileStorage
                     .updateProfile(updatedPlayer)
-                playerUpdated = true
                 if (de.egril.defender.config.LogConfig.ENABLE_SAVE_LOAD_LOGGING) {
                     println("Merged remote abilities: totalXP=${remoteAbilities.totalXP}")
                 }

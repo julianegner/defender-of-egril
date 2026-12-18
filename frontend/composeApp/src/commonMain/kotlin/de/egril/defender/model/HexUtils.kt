@@ -1,7 +1,6 @@
 package de.egril.defender.model
 
 import kotlin.math.abs
-import kotlin.math.sqrt
 
 /**
  * Hexagon utilities based on Red Blob Games hexagon guide
@@ -108,26 +107,6 @@ fun Position.getHexNeighbor(directionIndex: Int): Position = getHexNeighbors()[d
  * adjacent. The index order matches [getHexNeighbors]: E, NE, NW, W, SW, SE.
  */
 fun Position.getHexDirectionTo(neighbor: Position): Int? = getHexNeighbors().indexOf(neighbor).takeIf { it >= 0 }
-
-/**
- * Convert axial coordinates to pixel position for rendering
- * @param hexSize the size of the hexagon (distance from center to corner)
- * @return Pair of (x, y) pixel coordinates
- */
-fun Position.hexToPixel(hexSize: Float): Pair<Float, Float> {
-    val x = hexSize * (sqrt(3.0).toFloat() * this.x + sqrt(3.0).toFloat() / 2 * this.y)
-    val y = hexSize * (3f / 2f * this.y)
-    return Pair(x, y)
-}
-
-/**
- * Calculate the offset for even-row or odd-row hexagon rendering
- * For pointy-top hexagons with axial coordinates
- */
-fun Position.getHexRowOffset(): Float {
-    // For pointy-top hexagons, odd rows are shifted right by half a hex width
-    return if (this.y % 2 == 1) sqrt(3.0).toFloat() / 2f else 0f
-}
 
 /**
  * Get all hexagons within a given radius from this position.

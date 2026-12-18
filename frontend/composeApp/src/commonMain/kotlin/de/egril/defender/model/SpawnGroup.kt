@@ -103,9 +103,6 @@ data class SpawnGroup(
 ) : SpawnSequenceEntry {
     /** Plain turns directly inside this group (not inside nested groups). */
     val directTurns: List<SpawnGroupTurn> get() = entries.filterIsInstance<SpawnGroupTurn>()
-
-    /** Nested groups directly inside this group. */
-    val directGroups: List<SpawnGroup> get() = entries.filterIsInstance<SpawnGroup>()
 }
 
 /** Id of the implicit, non-repeating root group that wraps a level's top-level spawn sequence. */

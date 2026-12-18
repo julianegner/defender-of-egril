@@ -146,8 +146,6 @@ internal fun BoxScope.GridCellContent(
     // the blast area but not the exact target position — those tiles have towerAttackEffect == null
     // but their enemy HP still changes as part of the AoE damage.
     val isDeathEffectActive = deathEffect != null && attacker == null
-    // suppressEnemyBackground already covers all cases (targeted, AoE, and non-targeted tiles).
-    val enemyBgSuppressed = suppressEnemyBackground
     val animationsEnabled = AppSettings.enableAnimations.value
     var displayedHealth by rememberDisplayedEnemyHealth(attacker)
     if (attacker != null) {

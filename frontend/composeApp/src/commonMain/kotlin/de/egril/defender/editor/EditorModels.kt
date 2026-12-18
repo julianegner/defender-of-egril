@@ -709,7 +709,6 @@ data class EditorLevel(
 
         // Build a map of waypoint position to next target
         val waypointMap = waypoints.associateBy { it.position }
-        val waypointPositions = waypointMap.keys
         val targetSet = targetPositions.toSet()
 
         // Check each waypoint can eventually reach a target
@@ -767,7 +766,6 @@ data class EditorLevel(
         }
 
         val waypointMap = waypoints.associateBy { it.position }
-        val waypointPositions = waypointMap.keys
         val circularDeps = mutableSetOf<Position>()
         val chains = mutableListOf<WaypointChain>()
         val targetSet = targetPositions.toSet()

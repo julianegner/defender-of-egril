@@ -46,7 +46,7 @@ internal fun levelEditorTabIndices(isSandbox: Boolean): LevelEditorTabIndices {
     val initialSetup = nextIndex++
     val placementArea = nextIndex++
     val supports = nextIndex++
-    val events = if (isSandbox) null else nextIndex++
+    val events = if (isSandbox) null else nextIndex
 
     return LevelEditorTabIndices(
         levelInfo = levelInfo,

@@ -34,16 +34,6 @@ object IamConfig {
     val deviceAuthUrl: String get() = "$baseUrl/realms/$REALM/protocol/openid-connect/auth/device"
 
     /**
-     * Keycloak "restart login" URL. Opening this URL in the browser with
-     * `skip_logout=false` terminates the current SSO session and presents a
-     * completely blank login form (no pre-filled username). Use this when
-     * switching to a local player that has no linked remote account, so that
-     * a subsequent manual login cannot silently re-authenticate as the previous
-     * Keycloak user via an active browser session cookie.
-     */
-    val restartLoginUrl: String get() = "$baseUrl/realms/$REALM/login-actions/restart"
-
-    /**
      * Keycloak user account console URL. Opening this URL allows the user to manage
      * their account: change credentials, update their username, or delete their account.
      */

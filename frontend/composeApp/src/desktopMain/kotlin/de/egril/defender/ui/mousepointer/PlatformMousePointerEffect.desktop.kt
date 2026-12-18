@@ -26,15 +26,13 @@ import javax.swing.Timer
 
 private enum class ManagedPointerRole(
     val awtType: Int,
-    val hotspotX: Int,
-    val hotspotY: Int,
 ) {
-    DEFAULT(Cursor.DEFAULT_CURSOR, 148, 12),
-    TEXT(Cursor.TEXT_CURSOR, 132, 52),
-    HAND(Cursor.HAND_CURSOR, 148, 12),
+    DEFAULT(Cursor.DEFAULT_CURSOR),
+    TEXT(Cursor.TEXT_CURSOR),
+    HAND(Cursor.HAND_CURSOR),
 
     // Marker: Compose requests CROSSHAIR for attackable selected targets (see manualAttackPointerIcon).
-    ATTACK(Cursor.CROSSHAIR_CURSOR, 540, 540),
+    ATTACK(Cursor.CROSSHAIR_CURSOR),
     ;
 
     companion object {

@@ -42,7 +42,6 @@ class LinkFocusManager {
     private var _currentIndex = -1
 
     val size: Int get() = _requesters.size
-    val currentIndex: Int get() = _currentIndex
 
     fun resetRegistration() {
         _requesters.clear()

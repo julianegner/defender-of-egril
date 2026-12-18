@@ -1,11 +1,6 @@
 package de.egril.defender.ui
 
-import androidx.compose.runtime.mutableStateOf
-import de.egril.defender.editor.EditorLevel
-import de.egril.defender.game.GameEngine
-import de.egril.defender.model.*
 import de.egril.defender.ui.settings.AppSettings
-import kotlin.math.absoluteValue
 
 fun GameViewModel.navigateToMainMenu() {
     stopTimeTracking()

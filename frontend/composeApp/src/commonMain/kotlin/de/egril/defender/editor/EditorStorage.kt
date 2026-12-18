@@ -46,9 +46,6 @@ object EditorStorage {
     internal val LEGACY_SEQUENCE_FILE = "gamedata/sequence.json"
     internal val LEGACY_WORLDMAP_FILE = "gamedata/worldmap.json"
 
-    private val VERSION_FILE = "gamedata/version.txt"
-    private val CURRENT_VERSION = "10" // Increment when level data format changes - v10: added metadata wrapper to all JSON files
-
     internal var worldMapDataCache: WorldMapData? = null
     private var initialized = false
 
@@ -261,63 +258,4 @@ object EditorStorage {
             }
             false
         }
-
-    /**
-     * Check if the gamedata directory contains any existing user files
-     * @return true if any user data files exist, false if directory is empty
-     */
-    private fun hasExistingGamedataFiles(): Boolean {
-        // Check official sequence file
-        if (fileStorage.fileExists(OFFICIAL_SEQUENCE_FILE)) {
-            return true
-        }
-
-        // Check legacy sequence file (for backward compatibility)
-        if (fileStorage.fileExists(LEGACY_SEQUENCE_FILE)) {
-            return true
-        }
-
-        // Check if any official maps exist
-        if (fileStorage.listFiles(OFFICIAL_MAPS_DIR).isNotEmpty()) {
-            return true
-        }
-
-        // Check if any user maps exist
-        if (fileStorage.listFiles(USER_MAPS_DIR).isNotEmpty()) {
-            return true
-        }
-
-        // Check legacy maps directory
-        if (fileStorage.listFiles(LEGACY_MAPS_DIR).isNotEmpty()) {
-            return true
-        }
-
-        // Check if any official levels exist
-        if (fileStorage.listFiles(OFFICIAL_LEVELS_DIR).isNotEmpty()) {
-            return true
-        }
-
-        // Check if any user levels exist
-        if (fileStorage.listFiles(USER_LEVELS_DIR).isNotEmpty()) {
-            return true
-        }
-
-        // Check legacy levels directory
-        if (fileStorage.listFiles(LEGACY_LEVELS_DIR).isNotEmpty()) {
-            return true
-        }
-
-        // Check official worldmap file
-        if (fileStorage.fileExists(OFFICIAL_WORLDMAP_FILE)) {
-            return true
-        }
-
-        // Check legacy worldmap file (for backward compatibility)
-        if (fileStorage.fileExists(LEGACY_WORLDMAP_FILE)) {
-            return true
-        }
-
-        // No user data found
-        return false
-    }
 }

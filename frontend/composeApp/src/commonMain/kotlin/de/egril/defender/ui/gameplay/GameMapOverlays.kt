@@ -2,7 +2,6 @@ package de.egril.defender.ui.gameplay
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -14,16 +13,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import de.egril.defender.game.EnemyMovementSystem
 import de.egril.defender.game.FreyaShieldWallArc
 import de.egril.defender.game.PathfindingSystem
 import de.egril.defender.model.*
 import de.egril.defender.model.getHexNeighbors
-import de.egril.defender.ui.*
 import de.egril.defender.ui.hexagon.HexagonalGridConstants
-import de.egril.defender.ui.hexagon.HexagonalMapView
 import de.egril.defender.ui.icon.wunjoRunePath
-import defender_of_egril.composeapp.generated.resources.*
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.sqrt
@@ -683,7 +678,7 @@ internal fun plannedEnemyPathForDisplay(
     val visitedWaypointTargets = mutableSetOf<Position>()
     val maxSegments = 200 // Safety guard against pathological waypoint loops
 
-    for (segmentIndex in 0 until maxSegments) {
+    for (_ in 0 until maxSegments) {
         // Use the unweighted BFS search (not findPath's cost-inflated A*) so a long / winding
         // segment can never silently fall back to a single-step path (see findSimplePath kdoc).
         // Prefer the real, barricade-respecting route first (what the enemy can actually walk

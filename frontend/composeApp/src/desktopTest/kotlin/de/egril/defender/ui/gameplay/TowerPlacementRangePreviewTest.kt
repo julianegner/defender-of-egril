@@ -192,7 +192,6 @@ class TowerPlacementRangePreviewTest {
             return
         }
         val level = levels.first()
-        val gameState = GameState(level)
 
         // Find a build area tile
         var buildAreaFound = false

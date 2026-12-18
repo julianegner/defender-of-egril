@@ -269,11 +269,6 @@ class GameEngine(
 
     private fun processDragonGreed(dragon: Attacker) = dragonLogic.processDragonGreed(dragon)
 
-    private fun recordDragonLevelChange(
-        dragon: Attacker,
-        oldLevel: Int,
-    ) = dragonLogic.recordDragonLevelChange(dragon, oldLevel)
-
     private fun findClosestTargetPosition(from: Position): Position = spawnLogic.findClosestTargetPosition(from)
 
     private fun updateDragonMineTargeting(dragon: Attacker) = mineLogic.updateDragonMineTargeting(dragon)
@@ -364,11 +359,6 @@ class GameEngine(
         level: Int = 1,
         preferredSpawnPoint: Position? = null,
     ) = spawnLogic.spawnEnemy(type, level, preferredSpawnPoint)
-
-    /**
-     * Cheat code to spawn a dragon from a random dwarven mine
-     */
-    fun spawnDragonCheat(): Boolean = dragonLogic.spawnDragonCheat()
 
     /**
      * Set callback for combat results (for achievements)
