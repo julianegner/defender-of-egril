@@ -130,10 +130,10 @@ object EditorStorage {
     }
 
     /**
-     * Async initialization that loads the first level in the sequence and its map first, then
+     * Async initialization that loads the tutorial level and its map first, then
      * invokes [onFirstLevelReady] before loading the rest of the repository in the background.
      *
-     * Use this when the player arrives via a deep link that targets the first level (e.g. /tutorial)
+     * Use this when the player arrives via a deep link that targets the tutorial level (e.g. /tutorial)
      * so they can start playing immediately while the remaining game data loads.
      *
      * If storage is already up-to-date [onFirstLevelReady] is called right away (fast path).

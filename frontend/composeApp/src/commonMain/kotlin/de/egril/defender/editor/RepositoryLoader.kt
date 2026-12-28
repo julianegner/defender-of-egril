@@ -476,9 +476,9 @@ object RepositoryLoader {
     }
 
     /**
-     * Loads the first level in the sequence and its map first, calls [onFirstLevelReady] once that
-     * minimal data is available, then continues loading the remaining levels and maps in the
-     * background (within the same coroutine).
+     * Loads the tutorial level ([OfficialContent.TUTORIAL_LEVEL_ID]) and its map first, calls
+     * [onFirstLevelReady] once that minimal data is available, then continues loading the remaining
+     * levels and maps in the background (within the same coroutine).
      *
      * This is used when the user arrives via the /tutorial deep link so the tutorial level becomes
      * playable as soon as possible, while the rest of the game data loads in the background.
@@ -569,7 +569,7 @@ object RepositoryLoader {
             var loaded = 0
 
             // --- Priority phase: load the first level and its map ---
-            val priorityLevelId = sequence.sequence.first()
+            val priorityLevelId = OfficialContent.TUTORIAL_LEVEL_ID
             val priorityLevel = loadLevel(priorityLevelId)
             var priorityMapId: String? = null
             if (priorityLevel != null) {
@@ -606,7 +606,7 @@ object RepositoryLoader {
 
             var successCount = if (priorityLevel != null) 1 else 0
             val extraLevelIds = EXTRA_REPOSITORY_LEVEL_IDS.filter { it !in sequence.sequence }
-            for (levelId in sequence.sequence.drop(1) + extraLevelIds) {
+            for (levelId in sequence.sequence.filter { it != priorityLevelId } + extraLevelIds) {
                 val level = loadLevel(levelId)
                 if (level != null) {
                     val officialLevel = level.copy(isOfficial = true)
