@@ -26,7 +26,9 @@ external fun setMusicAudioVolume(
     volume: Double,
 )
 
-@JsFun("(audio) => audio.play()")
+// play() returns a Promise that rejects with NotAllowedError when the browser blocks autoplay;
+// the rejection must be handled, otherwise it surfaces as an unhandled promise rejection.
+@JsFun("(audio) => { audio.play().catch((e) => console.debug('Background music playback blocked:', e)); }")
 external fun playMusicAudio(audio: JsAny)
 
 @JsFun("(audio) => audio.pause()")
