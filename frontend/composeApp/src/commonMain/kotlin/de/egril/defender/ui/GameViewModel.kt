@@ -699,9 +699,6 @@ class GameViewModel {
         /** Mana granted by the Deep Mana Well power. */
         internal const val DEEP_MANA_WELL_MANA = 50
 
-        /** Level ID of the tutorial level ("Welcome to Defender of Egril"). */
-        const val TUTORIAL_LEVEL_ID = 1
-
         internal fun calculateAwardedXpForLevelCompletion(
             rawXpEarned: Int,
             won: Boolean,

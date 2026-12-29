@@ -88,8 +88,8 @@ data class GameState(
     val difficulty: DifficultyLevel = DifficultyLevel.MEDIUM, // Track difficulty for this game session
     val tutorialState: MutableState<TutorialState> =
         mutableStateOf(
-            // Enable tutorial only for the tutorial level (id=1, title contains "Welcome")
-            if (level.id == 1 && level.name.contains("Welcome", ignoreCase = true)) {
+            // Enable tutorial only for the tutorial level, identified by its editor level ID
+            if (level.editorLevelId == de.egril.defender.editor.OfficialContent.TUTORIAL_LEVEL_ID) {
                 TutorialState(isActive = true, currentStep = TutorialStep.WELCOME)
             } else {
                 TutorialState(isActive = false, currentStep = TutorialStep.NONE)

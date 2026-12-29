@@ -11,6 +11,12 @@ object OfficialContent {
     const val FINAL_LEVEL_ID = "the_final_stand"
 
     /**
+     * The editor level ID of the tutorial level ("Welcome to Defender of Egril").
+     * Identifies the tutorial by content, not by its position in the sequence or its numeric game ID.
+     */
+    const val TUTORIAL_LEVEL_ID = "welcome_to_defender_of_egril"
+
+    /**
      * Set of official map IDs from the repository
      */
     val OFFICIAL_MAP_IDS =

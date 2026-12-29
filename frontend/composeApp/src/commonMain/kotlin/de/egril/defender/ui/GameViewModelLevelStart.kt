@@ -452,10 +452,15 @@ fun GameViewModel.clearPendingSettingsDeepLink() {
 }
 
 /**
- * Starts the tutorial (first) level. Called when the user visits /tutorial on web.
- * Resets the pending tutorial flag and starts level 1.
+ * Starts the tutorial level. Called when the user visits /tutorial on web.
+ * Resets the pending tutorial flag and starts the world level backed by the tutorial editor level.
  */
 fun GameViewModel.startTutorialLevel() {
     _pendingTutorialDeepLink.value = false
-    startLevel(GameViewModel.TUTORIAL_LEVEL_ID)
+    val tutorialLevelId =
+        _worldLevels.value
+            .find { it.level.editorLevelId == de.egril.defender.editor.OfficialContent.TUTORIAL_LEVEL_ID }
+            ?.level
+            ?.id ?: return
+    startLevel(tutorialLevelId)
 }
