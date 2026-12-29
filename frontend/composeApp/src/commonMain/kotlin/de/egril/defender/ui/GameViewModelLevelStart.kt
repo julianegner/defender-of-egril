@@ -460,6 +460,7 @@ fun GameViewModel.startTutorialLevel() {
     val tutorialLevelId =
         _worldLevels.value
             .find { it.level.editorLevelId == de.egril.defender.editor.OfficialContent.TUTORIAL_LEVEL_ID }
-            ?.level?.id ?: return
+            ?.level
+            ?.id ?: return
     startLevel(tutorialLevelId)
 }
