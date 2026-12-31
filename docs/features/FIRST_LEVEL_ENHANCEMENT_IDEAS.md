@@ -83,7 +83,8 @@ frontend/composeApp/src/commonMain/composeResources/files/repository/
 └── levels/gribnaks_ambush.json
 ```
 
-`sequence.json` lists `gribnaks_ambush` right after `the_first_wave`, and the world‑map location that
+`sequence.json` lists `the_first_wave` right after `sandbox` and then `welcome_to_defender_of_egril`, `gribnaks_ambush`.
+The next level after the tutorial is therefore Gribnak's Ambush. The world‑map location that
 used to be *The Beginning* now carries the name *Gribnak's Ambush* and holds this level only.
 *The First Wave* remains available as a level file but is no longer part of the world map; the levels
 that used to require it (`prison_break`, `the_creek`) now require `gribnaks_ambush`. Title, subtitle,
