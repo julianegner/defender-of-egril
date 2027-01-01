@@ -213,9 +213,6 @@ object GamePlayConstants {
         /** Delay before the wizard fireball hit animation so the fireball visibly arrives first. */
         const val WIZARD_FLIGHT_DELAY_MS = 1000L
 
-        /** Delay for Xarithon's shadow spew fireball flight animation. */
-        const val SHADOW_SPEW_FLIGHT_DELAY_MS = 1100L
-
         /** Delay for Morvath's shadow orb flight animation to a distant fog tile. */
         const val MORVATH_ORB_FLIGHT_DELAY_MS = 1000L
 

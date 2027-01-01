@@ -11,8 +11,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.egril.defender.model.*
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
 /**
  * Visualize a bridge over a river tile
@@ -147,27 +145,4 @@ fun BridgeVisualization(
             Spacer(modifier = Modifier.height(10.dp))
         }
     }
-}
-
-/**
- * Returns true if [pos] lies on the straight-line path between [source] and [target]
- * (excluding the source and target tiles themselves).
- * Uses linear interpolation over grid coordinates to determine intermediate tiles.
- */
-internal fun isOnArrowLinePath(
-    source: Position,
-    target: Position,
-    pos: Position,
-): Boolean {
-    val dx = target.x - source.x
-    val dy = target.y - source.y
-    val steps = maxOf(abs(dx), abs(dy))
-    if (steps <= 1) return false
-    for (step in 1 until steps) {
-        val t = step.toFloat() / steps
-        val ix = (source.x + dx * t).roundToInt()
-        val iy = (source.y + dy * t).roundToInt()
-        if (ix == pos.x && iy == pos.y) return true
-    }
-    return false
 }
