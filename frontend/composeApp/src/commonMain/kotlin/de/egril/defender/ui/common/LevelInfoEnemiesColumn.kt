@@ -32,8 +32,6 @@ import defender_of_egril.composeapp.generated.resources.Res
 import defender_of_egril.composeapp.generated.resources.level_info_endless_loop
 import defender_of_egril.composeapp.generated.resources.villain
 import defender_of_egril.composeapp.generated.resources.villains
-import kotlin.collections.component1
-import kotlin.collections.component2
 
 data class LevelInfoEnemiesLevelData(
     val id: String,
