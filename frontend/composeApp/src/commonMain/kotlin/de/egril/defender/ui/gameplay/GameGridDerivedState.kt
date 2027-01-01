@@ -713,8 +713,6 @@ internal fun rememberGameGridDerivedState(
         }
     }
     // Pre-compute map of position -> ArrowAttackEffect covering source, target, and path tiles.
-    // Uses the same linear-interpolation algorithm as the private isOnArrowLinePath() function so
-    // the set of covered tiles is identical to the original per-tile computation.
     val arrowAttackEffectsByAffectedPosition by remember {
         derivedStateOf {
             val result = mutableMapOf<Position, ArrowAttackEffect>()
